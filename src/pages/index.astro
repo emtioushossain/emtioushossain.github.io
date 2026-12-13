@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import portrait from '../assets/portrait.jpg';
 import Base from '../layouts/Base.astro';
 import Roadmap from '../components/Roadmap.astro';
 import Contact from '../components/Contact.astro';
@@ -32,9 +34,7 @@ const topCerts = certifications.slice(0, 3);
       </div>
 
       <aside class="id-card reveal" style="--d:2" aria-label="At a glance">
-        <div class="id-art" aria-hidden="true">
-          <span class="id-mono">{profile.initials}</span>
-        </div>
+        <Image class="id-photo" src={portrait} alt={`Portrait of ${profile.name}`} width={540} loading="eager" fetchpriority="high" />
         <ul class="creds" aria-label="Certifications">
           {profile.credentials.map((c) => <li>{c}</li>)}
         </ul>
@@ -174,21 +174,7 @@ const topCerts = certifications.slice(0, 3);
     background: var(--card); border: 1px solid var(--line); border-radius: 22px;
     box-shadow: var(--shadow); padding: 0.75rem; display: flex; flex-direction: column; gap: 0.9rem;
   }
-  .id-art {
-    position: relative; aspect-ratio: 4 / 4.2; border-radius: 15px; overflow: hidden;
-    display: grid; place-items: center;
-    background:
-      radial-gradient(120% 90% at 0% 0%, #60a5fa 0%, transparent 55%),
-      radial-gradient(110% 90% at 100% 100%, #a78bfa 0%, transparent 55%),
-      radial-gradient(80% 70% at 100% 0%, #f9a8d4 0%, transparent 60%),
-      #1e3a8a;
-  }
-  .id-art::after {
-    content: ''; position: absolute; inset: 0;
-    background-image: radial-gradient(rgb(255 255 255 / 0.25) 1px, transparent 1.2px);
-    background-size: 14px 14px;
-  }
-  .id-mono { position: relative; z-index: 1; font-size: 4.5rem; font-weight: 700; letter-spacing: -0.06em; color: #fff; text-shadow: 0 6px 30px rgb(0 0 0 / 0.25); }
+  .id-photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 4.2; object-fit: cover; border-radius: 15px; }
   .creds { display: flex; gap: 0.4rem; list-style: none; padding-inline: 0.25rem; }
   .creds li { flex: 1; text-align: center; font-family: var(--mono); font-size: 0.75rem; font-weight: 600; padding: 0.35em 0; border-radius: 8px; background: var(--card-2); border: 1px solid var(--line); }
   .facts { margin: 0; padding: 0 0.4rem 0.3rem; }
@@ -230,8 +216,8 @@ const topCerts = certifications.slice(0, 3);
   @media (max-width: 960px) { .lgrid { grid-template-columns: repeat(3, 1fr); } }
   @media (max-width: 760px) {
     .hero { grid-template-columns: 1fr; }
-    .id-card { max-width: none; }
-    .id-art { display: none; }
+    .id-card { display: grid; grid-template-columns: 8rem 1fr; align-items: center; gap: 0.6rem 0.9rem; }
+    .id-photo { grid-row: 1 / span 2; height: 100%; aspect-ratio: auto; min-height: 8.5rem; }
     .lgrid, .sgrid { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 480px) { .lgrid, .sgrid, .stats { grid-template-columns: 1fr; } }
