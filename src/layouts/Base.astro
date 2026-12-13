@@ -31,12 +31,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta name="twitter:card" content="summary" />
-    <meta name="theme-color" content="#070a17" />
+    <meta name="theme-color" content="#f5f3ee" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1a1d" media="(prefers-color-scheme: dark)" />
     <script is:inline>
       (() => {
         const saved = new URLSearchParams(location.search).get('theme') || localStorage.getItem('theme');
-        // dark is the house theme; light only when the visitor picked it
-        const dark = saved !== 'light';
+        // an explicit choice wins; otherwise follow the visitor's system
+        const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
         document.documentElement.dataset.theme = dark ? 'dark' : 'light';
       })();
     </script>

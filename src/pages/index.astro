@@ -118,6 +118,8 @@ const rails = ['c1', 'c2', 'c3', 'c4', 'c5'];
   .hero h1 { font-size: clamp(3rem, 8vw, 5.8rem); letter-spacing: -0.05em; font-weight: 750; margin: 1.3rem 0 1rem; line-height: 0.95; max-width: 12ch; }
   .tagline { font-family: var(--display); font-size: clamp(1.35rem, 2.6vw, 1.85rem); font-weight: 600; letter-spacing: -0.025em; margin-bottom: 1rem; }
   .swap { display: inline-block; color: var(--accent-2); }
+  .swap { transition: opacity .2s ease, transform .2s ease; }
+  .swap:global(.out) { opacity: 0; transform: translateY(-0.3em); }
   .intro { color: var(--ink-3); font-size: 1.1rem; max-width: 38rem; margin-bottom: 2rem; }
   .hero .btn { padding: 0.75em 1.25em; }
   .clients { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: 2.25rem; }
@@ -130,7 +132,7 @@ const rails = ['c1', 'c2', 'c3', 'c4', 'c5'];
   .float {
     position: absolute; z-index: 2; margin: 0; padding: 0.55rem 0.85rem; border-radius: 14px; white-space: nowrap;
     font-size: 0.8rem; color: var(--ink-2); background: var(--card); border: 1px solid var(--line-2);
-    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 16px 34px -18px rgb(0 0 0 / .6);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 16px 34px -22px rgb(0 0 0 / .45);
   }
   .float b { font-family: var(--display); font-size: 1.15rem; margin-right: 0.3rem; color: var(--ink); }
   .f1 { left: -3.25rem; top: 18%; border-left: 3px solid var(--c1); }

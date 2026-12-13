@@ -92,11 +92,14 @@ if (swap && !still) {
   const final = swap.textContent!;
   const words = [...swap.dataset.swap!.split('|'), final];
   let i = 0;
-  const next = async () => {
-    await swap.animate({ opacity: [1, 0], transform: ['none', 'translateY(-0.35em)'] }, { duration: 180, easing: 'ease-in' }).finished;
-    swap.textContent = words[i++];
-    swap.animate({ opacity: [0, 1], transform: ['translateY(0.35em)', 'none'] }, { duration: 260, easing: 'ease-out' });
-    if (i < words.length) setTimeout(next, 1300);
+  // Class toggles rather than awaited animations, so the word can never be left hidden.
+  const next = () => {
+    swap.classList.add('out');
+    setTimeout(() => {
+      swap.textContent = words[i++];
+      swap.classList.remove('out');
+      if (i < words.length) setTimeout(next, 1500);
+    }, 200);
   };
   setTimeout(next, 1500);
 }
