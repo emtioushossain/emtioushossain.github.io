@@ -1,0 +1,71 @@
+---
+import { products } from '../data/profile';
+const colors = ['var(--c1)', 'var(--c2)', 'var(--c3)', 'var(--c4)', 'var(--c5)', 'var(--c2)', 'var(--c3)'];
+---
+<section class="card span-6 prail reveal" aria-labelledby="products-h">
+  <div class="card-label">Products <span class="end faint">{products.length} products, 3 employers</span></div>
+  <div class="r-head">
+    <h2 id="products-h">What I've helped build.</h2>
+    <div class="r-ctrl">
+      <button class="btn btn-ghost btn-sm" type="button" data-dir="-1" aria-label="Previous products">←</button>
+      <button class="btn btn-ghost btn-sm" type="button" data-dir="1" aria-label="Next products">→</button>
+    </div>
+  </div>
+  <ul class="track" tabindex="0" aria-label="Products, scroll sideways">
+    {products.map((p, i) => (
+      <li class="p" style={`--c:${colors[i]}`}>
+        <p class="p-kind mono">{p.kind}</p>
+        <h3>{p.name}</h3>
+        <p class="p-text">{p.text}</p>
+        {p.metric ? <p class="p-metric">{p.metric}</p> : <p class="p-metric soft">{p.categories.join(', ')}</p>}
+        <p class="p-ctx">{p.context}</p>
+      </li>
+    ))}
+  </ul>
+  <div class="card-foot"><a class="link" href="/projects/">Browse and filter all products</a></div>
+</section>
+
+<style>
+  .r-head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 1.4rem; }
+  .r-head h2 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); letter-spacing: -0.035em; }
+  .r-ctrl { display: flex; gap: 0.4rem; }
+  .r-ctrl .btn { width: 2.4rem; height: 2.4rem; justify-content: center; font-size: 1rem; }
+  .track {
+    list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(17rem, 1fr);
+    gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 2px;
+    padding: 2px 2px 0.75rem; margin: 0 -2px; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent;
+  }
+  @media (min-width: 961px) { .track { grid-auto-columns: calc((100% - 2rem) / 3); } }
+  .p {
+    scroll-snap-align: start; display: flex; flex-direction: column; position: relative; overflow: hidden;
+    padding: 1.3rem 1.3rem 1.1rem; border-radius: 18px; background: var(--card-2); border: 1px solid var(--line);
+    transition: transform .25s var(--ease), border-color .25s;
+  }
+  .p::before {
+    content: ''; position: absolute; inset: 0 0 auto; height: 7rem; pointer-events: none;
+    background: radial-gradient(14rem 7rem at 0% 0%, color-mix(in srgb, var(--c) 26%, transparent), transparent 70%);
+  }
+  .p:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--c) 55%, var(--line)); }
+  .p > * { position: relative; margin: 0; }
+  .p-kind { color: var(--c); font-size: 0.72rem; margin-bottom: 0.5rem; }
+  h3 { font-family: var(--display); font-size: 1.35rem; letter-spacing: -0.03em; margin-bottom: 0.6rem; }
+  .p-text { color: var(--ink-3); font-size: 0.9rem; flex: 1; margin-bottom: 1rem; }
+  .p-metric {
+    font-weight: 600; font-size: 0.88rem; padding: 0.45rem 0.7rem; border-radius: 10px; margin-bottom: 0.8rem;
+    background: color-mix(in srgb, var(--c) 14%, transparent); color: var(--ink);
+  }
+  .p-metric.soft { font-weight: 500; color: var(--ink-3); background: transparent; border: 1px dashed var(--line-2); }
+  .p-ctx { font-size: 0.8rem; color: var(--ink-4); }
+  @media (max-width: 640px) { .r-ctrl { display: none; } }
+</style>
+
+<script>
+  const track = document.querySelector<HTMLElement>('.prail .track');
+  document.querySelectorAll<HTMLButtonElement>('.prail [data-dir]').forEach((b) => b.addEventListener('click', () => {
+    if (!track) return;
+    const item = track.querySelector<HTMLElement>('.p');
+    const step = item ? item.offsetWidth + 16 : track.clientWidth;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    track.scrollBy({ left: Number(b.dataset.dir) * step, behavior: still ? 'auto' : 'smooth' });
+  }));
+</script>

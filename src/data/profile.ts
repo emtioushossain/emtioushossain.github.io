@@ -132,6 +132,24 @@ export const impact = [
   { value: '10+', unit: 'global clients', text: 'using Orchestrated Analytics for one view of their market' },
 ];
 
+// Percentage results for the homepage gauges. Each one is a bullet in the PDF.
+export const gauges = [
+  { pct: 92, value: '92%', label: 'Sprint success', where: 'Streams Tech', text: 'Reworked backlog prioritization around high-impact features, with clear acceptance criteria and sprint readiness checks.' },
+  { pct: 50, value: '50%+', label: 'Faster reports', where: 'Orchestrated Analytics', text: 'Built AI into the reporting workflow of an analytics platform used by commercial and medical teams at 10+ global clients.' },
+  { pct: 35, value: '35%', label: 'Fewer defects', where: 'Streams Tech', text: 'Introduced TDD/BDD practices and aligned engineering and UX/UI on user needs before development started.' },
+  { pct: 94, value: '94%', label: 'On-time delivery', where: 'BRAC', text: 'Owned end-to-end delivery of 3+ web and mobile applications from discovery to iteration, with 25% faster time-to-market.' },
+];
+
+// Scale of the work, also from the PDF.
+export const counters = [
+  { value: '9+', label: 'years in SaaS product development' },
+  { value: '100+', label: 'people across 9 global Scrum teams' },
+  { value: '500+', label: 'BRAC field staff using BMMS' },
+  { value: '64', label: 'districts reached by the national health survey' },
+];
+
+export const clients = ['IQVIA', 'UNICEF', 'BRAC', 'UNDP'];
+
 export type Product = {
   name: string;
   kind: string;

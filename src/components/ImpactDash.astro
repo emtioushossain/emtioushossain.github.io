@@ -1,0 +1,127 @@
+---
+import { gauges, counters } from '../data/profile';
+const first = gauges[0];
+---
+<section class="card span-6 dash reveal" aria-labelledby="impact-h">
+  <div class="card-label">Impact <span class="end faint">Select a result to see how it happened</span></div>
+  <h2 id="impact-h" class="dash-title">Results that shipped, not slideware.</h2>
+
+  <div class="dash-grid">
+    <div class="gauges">
+      {gauges.map((g, i) => (
+        <button class="gauge" type="button" style={`--c:var(--c${i + 1});--v:${g.pct}`}
+          aria-pressed={i === 0 ? 'true' : 'false'}
+          data-value={g.value} data-label={g.label} data-where={g.where} data-text={g.text}>
+          <span class="ring">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="track" cx="60" cy="60" r="50" pathLength="100" />
+              <circle class="val" cx="60" cy="60" r="50" pathLength="100" />
+            </svg>
+            <span class="g-num" data-count>{g.value}</span>
+          </span>
+          <span class="g-label">{g.label}</span>
+        </button>
+      ))}
+    </div>
+
+    <div class="story" aria-live="polite">
+      <p class="s-where mono">{first.where}</p>
+      <p class="s-head"><span class="s-value">{first.value}</span> <span class="s-label">{first.label.toLowerCase()}</span></p>
+      <p class="s-text">{first.text}</p>
+    </div>
+  </div>
+
+  <dl class="counters">
+    {counters.map((c) => (
+      <div><dt data-count>{c.value}</dt><dd>{c.label}</dd></div>
+    ))}
+  </dl>
+</section>
+
+<style>
+  .dash-title { font-size: clamp(1.6rem, 3.4vw, 2.3rem); letter-spacing: -0.035em; margin-bottom: 1.6rem; max-width: 30ch; }
+  .dash-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 1.25rem; align-items: stretch; }
+  .gauges { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; }
+  .gauge {
+    position: relative; display: grid; justify-items: center; gap: 0.35rem; padding: 1rem 0.5rem 0.9rem;
+    font: inherit; color: var(--ink); text-align: center; cursor: pointer;
+    background: var(--card-2); border: 1px solid var(--line); border-radius: 16px;
+    transition: border-color .2s, background-color .2s, transform .2s var(--ease);
+  }
+  .gauge:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--c) 50%, var(--line)); }
+  .gauge[aria-pressed='true'] {
+    border-color: var(--c);
+    background: color-mix(in srgb, var(--c) 12%, var(--card-2));
+    box-shadow: 0 10px 30px -16px var(--c);
+  }
+  .ring { display: grid; place-items: center; width: 100%; max-width: 7.5rem; }
+  .ring > * { grid-area: 1 / 1; }
+  .gauge svg { width: 100%; transform: rotate(-90deg); }
+  .gauge circle { fill: none; stroke-width: 9; stroke-linecap: round; }
+  .track { stroke: color-mix(in srgb, var(--c) 14%, transparent); }
+  .val {
+    stroke: var(--c); stroke-dasharray: 100; stroke-dashoffset: calc(100 - var(--v));
+    filter: drop-shadow(0 0 6px color-mix(in srgb, var(--c) 60%, transparent));
+    transition: stroke-dashoffset 1.4s .15s var(--ease);
+  }
+  :global(.pre) .val { stroke-dashoffset: 100; transition: none; }
+  .g-num {
+    font-family: var(--display); font-size: 1.45rem; font-weight: 700; letter-spacing: -0.04em; line-height: 1.5rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .g-label { font-size: 0.8rem; color: var(--ink-3); line-height: 1.25; }
+
+  .story {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 1.4rem 1.5rem; border-radius: 16px;
+    background: linear-gradient(160deg, var(--accent-soft), transparent 75%), var(--card-2);
+    border: 1px solid var(--line);
+  }
+  .story p { margin: 0; }
+  .s-where { color: var(--accent-2); margin-bottom: 0.6rem !important; }
+  .s-head { font-family: var(--display); font-size: 1.5rem; font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 0.75rem !important; }
+  .s-value { font-size: 2.4rem; font-weight: 750; }
+  .s-text { color: var(--ink-2); font-size: 0.95rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    .story.swap > * { animation: fadeup .35s var(--ease) backwards; }
+    .story.swap > :nth-child(2) { animation-delay: 40ms; }
+    .story.swap > :nth-child(3) { animation-delay: 80ms; }
+    @keyframes fadeup { from { opacity: 0; transform: translateY(6px); } }
+  }
+
+  .counters {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 1.5rem 0 0;
+    padding-top: 1.4rem; border-top: 1px dashed var(--line-2);
+  }
+  .counters dt {
+    font-family: var(--display); font-size: clamp(1.9rem, 3.4vw, 2.6rem); font-weight: 700; letter-spacing: -0.045em; line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .counters dd { margin: 0.4rem 0 0; color: var(--ink-3); font-size: 0.85rem; line-height: 1.35; }
+
+  @media (max-width: 960px) {
+    .dash-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .gauges, .counters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .card-label .end { display: none; }
+  }
+</style>
+
+<script>
+  const story = document.querySelector<HTMLElement>('.dash .story');
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('.dash .gauge')];
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    if (!story) return;
+    buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const d = b.dataset;
+    story.querySelector('.s-where')!.textContent = d.where!;
+    story.querySelector('.s-value')!.textContent = d.value!;
+    story.querySelector('.s-label')!.textContent = d.label!.toLowerCase();
+    story.querySelector('.s-text')!.textContent = d.text!;
+    story.style.setProperty('--c', getComputedStyle(b).getPropertyValue('--c'));
+    story.classList.remove('swap');
+    void story.offsetWidth;
+    story.classList.add('swap');
+  }));
+</script>

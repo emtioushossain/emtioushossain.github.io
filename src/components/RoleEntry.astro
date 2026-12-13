@@ -3,7 +3,7 @@ import { md, type Role } from '../data/profile';
 interface Props { role: Role; color: string; delay?: number; }
 const { role, color, delay = 0 } = Astro.props;
 ---
-<div class="entry reveal" style={`--c:${color};--d:${delay}`}>
+<div class="entry reveal" id={role.id} style={`--c:${color};--d:${delay}`}>
   <span class:list={['dot', { current: role.current }]} aria-hidden="true"></span>
   <article class="card role">
     <header class="top">

@@ -1,0 +1,90 @@
+---
+import { roles, md } from '../data/profile';
+const colors = ['var(--c1)', 'var(--c2)', 'var(--c3)'];
+---
+<section class="card span-6 career reveal" aria-labelledby="career-h">
+  <div class="card-label">Experience <span class="end faint">2016 to now</span></div>
+  <h2 id="career-h" class="c-title">From writing the code to owning the roadmap.</h2>
+
+  <div class="c-grid" data-tabs>
+    <div class="c-tabs" role="tablist" aria-label="Roles" aria-orientation="vertical">
+      {roles.map((r, i) => (
+        <button role="tab" type="button" id={`tab-${r.id}`} aria-controls={`panel-${r.id}`}
+          aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} style={`--c:${colors[i]}`}>
+          <span class="t-when mono">{r.start} to {r.end}</span>
+          <span class="t-stage">{r.stage}{r.current && <span class="now">Now</span>}</span>
+          <span class="t-org">{r.company.replace(' (Head Office)', '')}</span>
+        </button>
+      ))}
+    </div>
+
+    <div class="c-panels">
+    {roles.map((r, i) => (
+      <div class="c-panel" role="tabpanel" id={`panel-${r.id}`} aria-labelledby={`tab-${r.id}`} tabindex="0" style={`--c:${colors[i]}`}>
+        <h3>{r.title}</h3>
+        <p class="p-org">{r.company}{r.client ? `, client ${r.client}` : ''}, {r.location}</p>
+        <ul class="p-list">{r.bullets.slice(0, 4).map((b) => <li set:html={md(b)} />)}</ul>
+        <div class="p-foot">
+          <ul class="chips">{r.tags.slice(0, 5).map((t) => <li><span class="chip">{t}</span></li>)}</ul>
+          <a class="link" href={`/experience/#${r.id}`}>All {r.bullets.length} highlights</a>
+        </div>
+      </div>
+    ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .c-title { font-size: clamp(1.6rem, 3.4vw, 2.3rem); letter-spacing: -0.035em; margin-bottom: 1.6rem; max-width: 30ch; }
+  .c-grid { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+  .c-tabs { display: flex; flex-direction: column; gap: 0.5rem; position: relative; }
+  [role='tab'] {
+    display: grid; gap: 0.15rem; text-align: left; padding: 0.9rem 1rem 0.9rem 1.15rem;
+    font: inherit; color: var(--ink-3); cursor: pointer; position: relative;
+    background: transparent; border: 1px solid var(--line); border-radius: 14px;
+    transition: background-color .2s, color .2s, border-color .2s;
+  }
+  [role='tab']::before {
+    content: ''; position: absolute; left: -1px; top: 18%; bottom: 18%; width: 3px; border-radius: 3px;
+    background: var(--c); opacity: 0.35; transition: opacity .2s, top .2s, bottom .2s;
+  }
+  [role='tab']:hover { color: var(--ink); background: var(--card-2); }
+  [role='tab'][aria-selected='true'] {
+    color: var(--ink); border-color: color-mix(in srgb, var(--c) 55%, var(--line));
+    background: color-mix(in srgb, var(--c) 11%, var(--card-2));
+  }
+  [role='tab'][aria-selected='true']::before { opacity: 1; top: 12%; bottom: 12%; box-shadow: 0 0 12px var(--c); }
+  .t-when { font-size: 0.72rem; color: var(--ink-4); }
+  .t-stage { font-family: var(--display); font-size: 1.15rem; font-weight: 650; letter-spacing: -0.02em; display: flex; align-items: center; gap: 0.5rem; }
+  .t-org { font-size: 0.85rem; }
+  .now {
+    font-family: var(--font); font-size: 0.68rem; font-weight: 600; color: var(--accent-ink);
+    background: var(--live); padding: 0.1em 0.5em; border-radius: 999px; letter-spacing: 0;
+  }
+
+  .c-panel {
+    padding: 1.4rem 1.5rem; border-radius: 16px; background: var(--card-2); border: 1px solid var(--line);
+    border-top: 2px solid var(--c);
+  }
+  .c-panel + .c-panel { margin-top: 1rem; }
+  .c-panel[hidden] { display: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .c-panel:not([hidden]) { animation: panel .4s var(--ease); }
+    @keyframes panel { from { opacity: 0; transform: translateX(10px); } }
+  }
+  .c-panel h3 { font-family: var(--display); font-size: 1.45rem; letter-spacing: -0.03em; }
+  .p-org { color: var(--ink-3); font-size: 0.9rem; margin: 0.3rem 0 1rem; }
+  .p-list { padding-left: 1.1rem; color: var(--ink-2); font-size: 0.93rem; }
+  .p-list li + li { margin-top: 0.5rem; }
+  .p-list li::marker { color: var(--c); }
+  .p-list :global(strong) { color: var(--c); font-weight: 650; }
+  .p-foot { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center; margin-top: 1.25rem; padding-top: 1rem; border-top: 1px dashed var(--line-2); font-size: 0.88rem; }
+
+  @media (max-width: 760px) {
+    .c-grid { grid-template-columns: minmax(0, 1fr); }
+    .c-tabs { flex-direction: row; overflow-x: auto; scrollbar-width: none; }
+    [role='tab'] { flex: 0 0 auto; min-width: 11rem; }
+  }
+</style>
+
+<script>import '../scripts/tabs';</script>

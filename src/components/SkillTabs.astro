@@ -1,0 +1,50 @@
+---
+import { skillGroups } from '../data/profile';
+const slug = (s: string) => 'sk-' + s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+const total = skillGroups.reduce((n, g) => n + g.items.length, 0);
+---
+<section class="card span-4 skills reveal" aria-labelledby="skills-h" data-tabs>
+  <div class="card-label">Skills <span class="end faint">{total} in {skillGroups.length} groups</span></div>
+  <h2 id="skills-h" class="visually-hidden">Skills</h2>
+  <div class="seg" role="tablist" aria-label="Skill groups">
+    {skillGroups.map((g, i) => (
+      <button role="tab" type="button" id={`${slug(g.name)}-t`} aria-controls={slug(g.name)}
+        aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} style={`--c:var(--c${i + 1})`}>
+        {g.name}<span class="n">{g.items.length}</span>
+      </button>
+    ))}
+  </div>
+  {skillGroups.map((g, i) => (
+    <div class="s-panel" role="tabpanel" id={slug(g.name)} aria-labelledby={`${slug(g.name)}-t`} style={`--c:var(--c${i + 1})`}>
+      <p class="s-note">{g.note}</p>
+      <ul class="chips">
+        {g.items.map((s, j) => <li style={`--j:${j}`}><span class="chip">{s}</span></li>)}
+      </ul>
+    </div>
+  ))}
+  <div class="card-foot"><a class="link" href="/skills/">Skills page</a><span class="faint">Use arrow keys to switch groups</span></div>
+</section>
+
+<style>
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .seg { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0.35rem; border-radius: 14px; background: var(--card-2); border: 1px solid var(--line); margin-bottom: 1.25rem; }
+  [role='tab'] {
+    display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.45rem 0.8rem;
+    font: inherit; font-size: 0.86rem; font-weight: 500; color: var(--ink-3); cursor: pointer;
+    background: transparent; border: 0; border-radius: 10px; transition: background-color .2s, color .2s;
+  }
+  [role='tab']:hover { color: var(--ink); }
+  [role='tab'][aria-selected='true'] { background: var(--c); color: var(--accent-ink); box-shadow: 0 6px 18px -8px var(--c); }
+  .n { font-family: var(--mono); font-size: 0.7rem; opacity: 0.7; }
+  .s-panel { flex: 1; }
+  .s-panel + .s-panel { margin-top: 1.25rem; }
+  .s-panel[hidden] { display: none; }
+  .s-note { font-family: var(--display); font-size: 1.3rem; font-weight: 600; letter-spacing: -0.025em; margin-bottom: 1rem; }
+  .chip { font-size: 0.85rem; padding: 0.4em 0.8em; border-color: color-mix(in srgb, var(--c) 30%, var(--line)); color: var(--ink-2); }
+  @media (prefers-reduced-motion: no-preference) {
+    .s-panel:not([hidden]) li { animation: chip .35s var(--ease) backwards; animation-delay: calc(var(--j) * 22ms); }
+    @keyframes chip { from { opacity: 0; transform: translateY(6px) scale(.96); } }
+  }
+</style>
+
+<script>import '../scripts/tabs';</script>
