@@ -1,9 +1,9 @@
 ---
 import type { Product } from '../data/profile';
-interface Props { product: Product; color: string; }
-const { product: p, color } = Astro.props;
+interface Props { product: Product; color: string; delay?: number; }
+const { product: p, color, delay = 0 } = Astro.props;
 ---
-<article class="card product" data-categories={p.categories.join('|')} style={`--c:${color}`}>
+<article class="card product reveal" data-categories={p.categories.join('|')} style={`--c:${color};--d:${delay}`}>
   <p class="card-label">{p.kind}</p>
   <h2>{p.name}</h2>
   <p class="text">{p.text}</p>
@@ -15,7 +15,8 @@ const { product: p, color } = Astro.props;
 <style>
   .product[hidden] { display: none; }
   .product .card-label::before { background: var(--c); }
-  h2 { font-size: 1.2rem; letter-spacing: -0.025em; margin-bottom: 0.6rem; }
+  h2 { font-size: 1.2rem; letter-spacing: -0.025em; margin-bottom: 0.6rem; transition: color .15s; }
+  @media (hover: hover) { .product:hover h2 { color: var(--accent); } }
   .text { color: var(--ink-3); font-size: 0.92rem; flex: 1; }
   .metric {
     font-size: 0.88rem; font-weight: 500; border-left: 2px solid var(--c);

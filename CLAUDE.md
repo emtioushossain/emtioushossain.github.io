@@ -31,5 +31,6 @@ corepack pnpm preview     # serve dist/
 - **Design:** the look follows the reference site cosmicray001.com: a bento grid of rounded cards on a dot-grid background, set in Geist and Geist Mono (fontsource), with a blue accent.
   - `src/styles/global.css` holds the tokens, the light/dark themes, and the shared classes `.bento`, `.card`, `.card-label`, `.rail`, `.chip` and `.btn`.
   - Shared pieces: `Palette.astro` (the ⌘K / `/` command palette), `PageHead.astro` (breadcrumb and title for subpages), `Roadmap.astro` (the career path), `RoleEntry.astro` (an experience card on the timeline) and `Contact.astro`.
+- **Motion:** `src/scripts/motion.ts` (loaded by `Base.astro`) runs scroll reveals (`.reveal`), count-ups (`data-count`), the card spotlight, portrait tilt and touch highlighting. Hover rings and rail washes are in `global.css`; add `.no-glow` to a card to opt out. Content must stay visible without JS, in print and with `prefers-reduced-motion`.
 - **Deploy:** `.github/workflows/deploy.yml` builds with `withastro/action` and publishes with `actions/deploy-pages` on every push to `main`. Repo Settings → Pages → Source must be set to "GitHub Actions".
 - There is no linter or test suite. Use `pnpm build` as the check.

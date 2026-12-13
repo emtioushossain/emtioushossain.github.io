@@ -32,8 +32,9 @@ const { role, color, delay = 0 } = Astro.props;
   .entry:last-child::before { display: none; }
   .dot {
     position: absolute; left: 0.05rem; top: 1.6rem; width: 0.75rem; height: 0.75rem; border-radius: 50%;
-    background: var(--c); box-shadow: 0 0 0 4px var(--bg);
+    background: var(--c); box-shadow: 0 0 0 4px var(--bg); transition: box-shadow .2s;
   }
+  .entry:hover .dot { box-shadow: 0 0 0 4px var(--bg), 0 0 0 8px color-mix(in srgb, var(--c) 35%, transparent); }
   .role { padding: clamp(1.25rem, 3vw, 2rem); }
   .top { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
   .top p { margin: 0; }

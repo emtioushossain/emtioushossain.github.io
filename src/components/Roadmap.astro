@@ -21,13 +21,20 @@ const colors = ['var(--c1)', 'var(--c2)', 'var(--accent)'];
   .roadmap::before {
     content: ''; position: absolute; left: 0.45rem; right: 0; top: 0.45rem; height: 2px;
     background: linear-gradient(90deg, var(--c1), var(--c2) 50%, var(--accent) 85%, var(--line) 100%);
-    border-radius: 2px;
+    border-radius: 2px; transform-origin: 0 0;
+    transition: transform 1.3s .25s var(--ease);
   }
+  /* the path draws itself when its card scrolls into view */
+  :global(.pre) .roadmap::before { transform: scaleX(0); transition: none; }
   .stop { position: relative; }
   .stop p { margin: 0; }
   .node {
     display: block; width: 0.95rem; height: 0.95rem; border-radius: 50%;
     background: var(--card); border: 2px solid var(--c); position: relative; margin-bottom: 1rem;
+    transition: box-shadow .2s, background-color .2s;
+  }
+  @media (hover: hover) {
+    .stop:hover .node { background: var(--c); box-shadow: 0 0 0 5px color-mix(in srgb, var(--c) 22%, transparent); }
   }
   .live .node { background: var(--accent); box-shadow: 0 0 0 5px var(--accent-soft); }
   @media (prefers-reduced-motion: no-preference) {
@@ -46,6 +53,7 @@ const colors = ['var(--c1)', 'var(--c2)', 'var(--accent)'];
   @media (max-width: 640px) {
     .roadmap { grid-template-columns: 1fr; padding-left: 1.75rem; }
     .roadmap::before { left: 0.4rem; right: auto; top: 0.3rem; bottom: 0.3rem; width: 2px; height: auto; background: linear-gradient(180deg, var(--c1), var(--c2), var(--accent)); }
+    :global(.pre) .roadmap::before { transform: scaleY(0); }
     .node { position: absolute; left: -1.75rem; top: 0.1rem; margin: 0; }
   }
 </style>

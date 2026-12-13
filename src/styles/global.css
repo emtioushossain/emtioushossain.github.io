@@ -22,6 +22,12 @@
   --c4: #fbbf24;
   --c5: #34d399;
 
+  /* hover: gradient ring, glow and pointer spotlight on cards */
+  --ring: linear-gradient(135deg, #06b8ff, #5b55ff 60%, #a855f7);
+  --glow: 0 10px 30px -16px rgb(6 184 255 / 0.35), 0 0 18px -10px rgb(91 85 255 / 0.3);
+  --spot: rgb(20 99 255 / 0.06);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+
   --font: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'Geist Mono Variable', ui-monospace, 'SFMono-Regular', Consolas, monospace;
 
@@ -48,6 +54,8 @@
   --accent-soft: #14213d;
   --live: #22c55e;
   --shadow: 0 1px 2px rgb(0 0 0 / 0.4);
+  --glow: 0 10px 36px -14px rgb(6 184 255 / 0.45), 0 0 24px -10px rgb(91 85 255 / 0.5);
+  --spot: rgb(76 141 255 / 0.11);
   color-scheme: dark;
 }
 
@@ -116,6 +124,31 @@ ul { margin: 0; padding: 0; }
   box-shadow: var(--shadow);
   padding: 1.5rem;
 }
+
+/* ring and spotlight are pseudo-elements so they can fade */
+.card, .id-card { position: relative; isolation: isolate; transition: box-shadow .25s; }
+:is(.card, .id-card):not(.no-glow)::before,
+:is(.card, .id-card):not(.no-glow)::after {
+  content: ''; position: absolute; inset: -1px; z-index: -1;
+  border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .25s;
+}
+:is(.card, .id-card):not(.no-glow)::before {
+  padding: 1.5px; background: var(--ring);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+:is(.card, .id-card):not(.no-glow)::after {
+  background: radial-gradient(22rem circle at var(--mx, 50%) var(--my, 0%), var(--spot), transparent 70%);
+}
+:is(.card, .id-card):not(.no-glow):is([data-lit], :has(:focus-visible)) { box-shadow: var(--shadow), var(--glow); }
+:is(.card, .id-card):not(.no-glow):is([data-lit], :has(:focus-visible))::before,
+:is(.card, .id-card):not(.no-glow):is([data-lit], :has(:focus-visible))::after { opacity: 1; }
+@media (hover: hover) {
+  :is(.card, .id-card):not(.no-glow):hover { box-shadow: var(--shadow), var(--glow); }
+  :is(.card, .id-card):not(.no-glow):hover::before,
+  :is(.card, .id-card):not(.no-glow):hover::after { opacity: 1; }
+}
 .card-label {
   display: flex; align-items: center; gap: 0.5rem;
   font-family: var(--mono); font-size: 0.7rem; font-weight: 500;
@@ -132,13 +165,26 @@ ul { margin: 0; padding: 0; }
 }
 .link { color: var(--accent); font-weight: 500; }
 .link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.link::after { content: '→' / ''; display: inline-block; margin-left: 0.3em; transition: transform .2s var(--ease); }
+.link:hover::after { transform: translateX(3px); }
 
 /* coloured rail items */
-.rail { border-left: 2px solid var(--c1); padding: 0.1rem 0 0.1rem 0.85rem; }
-.rail.c2 { border-color: var(--c2); }
-.rail.c3 { border-color: var(--c3); }
-.rail.c4 { border-color: var(--c4); }
-.rail.c5 { border-color: var(--c5); }
+.rail {
+  --r: var(--c1);
+  position: relative; border-left: 2px solid var(--r);
+  padding: 0.3rem 0.5rem 0.3rem 0.8rem; border-radius: 0 8px 8px 0;
+}
+.rail.c2 { --r: var(--c2); }
+.rail.c3 { --r: var(--c3); }
+.rail.c4 { --r: var(--c4); }
+.rail.c5 { --r: var(--c5); }
+.rail::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--r) 18%, transparent), color-mix(in srgb, var(--r) 5%, transparent) 60%, transparent);
+  opacity: 0; transition: opacity .18s;
+}
+.rail:is(:focus-visible, [data-lit])::before { opacity: 1; }
+@media (hover: hover) { .rail:hover::before { opacity: 1; } }
 
 /* chips */
 .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; padding: 0; margin: 0; }
@@ -148,6 +194,10 @@ ul { margin: 0; padding: 0; }
   padding: 0.28em 0.65em;
   border: 1px solid var(--line); border-radius: 7px;
   background: var(--card-2); color: var(--ink-3);
+  transition: color .15s, border-color .15s, background-color .15s;
+}
+@media (hover: hover) {
+  .chip:hover { color: var(--ink); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); background: var(--accent-soft); }
 }
 
 /* status pill */
@@ -169,9 +219,10 @@ ul { margin: 0; padding: 0; }
   font: inherit; font-size: 0.9rem; font-weight: 500;
   padding: 0.6em 1.05em; border-radius: var(--radius-s);
   border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink);
-  cursor: pointer; transition: filter .15s, background .15s;
+  cursor: pointer; transition: filter .15s, background .15s, color .15s, border-color .15s, transform .15s var(--ease);
 }
 .btn:hover { filter: brightness(1.08); }
+.btn:active { transform: scale(0.97); }
 .btn-ghost { background: var(--card); color: var(--ink); border-color: var(--line-2); }
 .btn-ghost:hover { background: var(--card-2); filter: none; }
 .btn-sm { font-size: 0.78rem; padding: 0.3em 0.7em; border-radius: 7px; }
@@ -189,8 +240,17 @@ ul { margin: 0; padding: 0; }
 
 /* entrance: one orchestrated stagger for cards */
 @media (prefers-reduced-motion: no-preference) {
-  .reveal { animation: rise .55s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--d, 0) * 60ms); }
-  @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+  .reveal { animation: rise .55s var(--ease) backwards; animation-delay: calc(var(--d, 0) * 60ms); }
+  /* below the fold: motion.ts holds these back until they scroll into view */
+  .reveal.pre { animation: none; opacity: 0; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+
+  /* pages cross-fade while the header stays put */
+  @view-transition { navigation: auto; }
+  ::view-transition-group(*) { animation-duration: .28s; }
+  .site-header { view-transition-name: site-header; }
+  .theme-vt .site-header { view-transition-name: none; }
+  .theme-vt::view-transition-old(root), .theme-vt::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 }
 
 /* ---------- Print ---------- */
@@ -198,5 +258,7 @@ ul { margin: 0; padding: 0; }
   body { background: #fff; color: #000; font-size: 10pt; }
   .site-header, .site-footer, .no-print, .skip-link, .palette { display: none !important; }
   .card { box-shadow: none; border: 0; padding: 0; }
+  .card::before, .card::after { display: none !important; }
+  .reveal { animation: none !important; opacity: 1 !important; }
   .page { padding: 0; }
 }

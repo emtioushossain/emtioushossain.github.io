@@ -21,8 +21,8 @@ const colors = ['var(--accent)', 'var(--c2)', 'var(--c3)', 'var(--c1)', 'var(--c
     </div>
     <p class="faint count" aria-live="polite" id="count">Showing all {products.length} products</p>
 
-    <div class="grid reveal" style="--d:2">
-      {products.map((p, i) => <ProductCard product={p} color={colors[i]} />)}
+    <div class="grid">
+      {products.map((p, i) => <ProductCard product={p} color={colors[i]} delay={i + 2} />)}
     </div>
   </div>
 </Base>
@@ -47,16 +47,27 @@ const colors = ['var(--accent)', 'var(--c2)', 'var(--c3)', 'var(--c1)', 'var(--c
   const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
   const cards = document.querySelectorAll<HTMLElement>('[data-categories]');
   const count = document.getElementById('count')!;
+  let current: ViewTransition | undefined;
   buttons.forEach((btn) =>
     btn.addEventListener('click', () => {
       const f = btn.dataset.filter!;
       buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-      let shown = 0;
-      cards.forEach((c) => {
-        const match = f === 'all' || c.dataset.categories!.split('|').includes(f);
-        c.hidden = !match;
-        if (match) shown++;
+      const matches = (c: HTMLElement) => f === 'all' || c.dataset.categories!.split('|').includes(f);
+      const shown = [...cards].filter(matches).length;
+      const apply = () => cards.forEach((c) => {
+        c.classList.remove('reveal', 'pre');
+        c.hidden = !matches(c);
       });
+      // Cards glide to their new places where the browser supports it.
+      if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        cards.forEach((c, i) => c.style.setProperty('view-transition-name', `product-${i}`));
+        const vt = document.startViewTransition(apply);
+        vt.ready.catch(() => {});
+        current = vt;
+        vt.finished.finally(() => {
+          if (current === vt) cards.forEach((c) => c.style.removeProperty('view-transition-name'));
+        });
+      } else apply();
       count.textContent = f === 'all' ? `Showing all ${shown} products` : `Showing ${shown} ${f} product${shown === 1 ? '' : 's'}`;
     }),
   );
