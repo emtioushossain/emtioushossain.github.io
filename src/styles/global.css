@@ -1,38 +1,39 @@
 /* ---------- Tokens ---------- */
-/* Theme: "Teal & Sand". Calm slate-teal surfaces, a desaturated teal accent and a
-   warm sand highlight. No pure black or white. The default follows the visitor's system. */
+/* Theme: "Cloud & Cobalt". Blue is the world's favourite and most trusted colour
+   (YouGov, Adobe); the light base echoes Pantone 2026 Cloud Dancer. Calm periwinkle on
+   deep navy in dark mode. No pure black or white. The default follows the visitor's system. */
 :root {
-  --bg: #0f1a1d;
-  --bg-2: #13211f;
-  --grid: rgb(180 220 210 / 0.035);
-  --aura-1: rgb(94 196 182 / 0.14);
-  --aura-2: rgb(232 184 107 / 0.09);
-  --aura-3: rgb(127 178 217 / 0.07);
-  --card: rgb(21 36 42 / 0.8);
-  --card-2: rgb(28 46 52 / 0.7);
-  --card-solid: #15242a;
-  --ink: #e6ece9;
-  --ink-2: #c3cfcb;
-  --ink-3: #93a39f;
-  --ink-4: #7a8b87;
-  --line: rgb(180 220 210 / 0.10);
-  --line-2: rgb(180 220 210 / 0.18);
-  --accent: #5ec4b6;
-  --accent-2: #e8b86b;
-  --accent-ink: #0d1a1c;
-  --accent-soft: rgb(94 196 182 / 0.13);
+  --bg: #0d1526;
+  --bg-2: #111a2e;
+  --grid: rgb(170 190 230 / 0.035);
+  --aura-1: rgb(91 133 230 / 0.14);
+  --aura-2: rgb(138 169 240 / 0.08);
+  --aura-3: rgb(169 193 222 / 0.06);
+  --card: rgb(19 29 51 / 0.82);
+  --card-2: rgb(27 39 66 / 0.7);
+  --card-solid: #131d33;
+  --ink: #e4e8f1;
+  --ink-2: #c3cbdb;
+  --ink-3: #95a0b8;
+  --ink-4: #7f8aa3;
+  --line: rgb(170 190 230 / 0.10);
+  --line-2: rgb(170 190 230 / 0.18);
+  --accent: #8aa9f0;
+  --accent-2: #a9c1de;
+  --accent-ink: #0d1526;
+  --accent-soft: rgb(138 169 240 / 0.13);
   --live: #7fd6a0;
-  --grad: linear-gradient(100deg, #6fd0c2 0%, #5ec4b6 40%, #e8b86b 100%);
+  --grad: linear-gradient(100deg, #9db7f4 0%, #8aa9f0 45%, #a9c1de 100%);
 
-  --c1: #5ec4b6;
-  --c2: #e8b86b;
-  --c3: #7fb2d9;
-  --c4: #e39a8b;
-  --c5: #a3c98a;
+  --c1: #8aa9f0;
+  --c2: #6cc4c2;
+  --c3: #a9c1de;
+  --c4: #e0b77a;
+  --c5: #b3a8ef;
 
-  --ring: linear-gradient(135deg, #6fd0c2, #5ec4b6 50%, #e8b86b);
-  --glow: 0 16px 40px -22px rgb(94 196 182 / 0.4), 0 0 22px -14px rgb(232 184 107 / 0.25);
-  --spot: rgb(94 196 182 / 0.08);
+  --ring: linear-gradient(135deg, #9db7f4, #8aa9f0 50%, #a9c1de);
+  --glow: 0 16px 40px -22px rgb(138 169 240 / 0.4), 0 0 22px -14px rgb(138 169 240 / 0.25);
+  --spot: rgb(138 169 240 / 0.08);
   --ease: cubic-bezier(.2, .7, .2, 1);
 
   --font: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -47,36 +48,36 @@
 }
 
 :root[data-theme='light'] {
-  --bg: #f5f3ee;
-  --bg-2: #ffffff;
-  --grid: rgb(30 60 60 / 0.045);
-  --aura-1: rgb(23 118 108 / 0.12);
-  --aura-2: rgb(232 184 107 / 0.16);
-  --aura-3: rgb(51 112 159 / 0.07);
-  --card: rgb(255 255 255 / 0.9);
-  --card-2: #f2efe7;
-  --card-solid: #ffffff;
-  --ink: #1d2b2f;
-  --ink-2: #3a4a4e;
-  --ink-3: #5c6b6c;
-  --ink-4: #657170;
-  --line: #e5e1d6;
-  --line-2: #d3cec0;
-  --accent: #17766c;
-  --accent-2: #8f5c0e;
+  --bg: #f0eee9;
+  --bg-2: #fbfaf7;
+  --grid: rgb(15 29 54 / 0.045);
+  --aura-1: rgb(43 89 195 / 0.10);
+  --aura-2: rgb(138 169 240 / 0.14);
+  --aura-3: rgb(74 109 150 / 0.07);
+  --card: rgb(251 250 247 / 0.92);
+  --card-2: #f5f3ee;
+  --card-solid: #fbfaf7;
+  --ink: #0f1d36;
+  --ink-2: #2c3a55;
+  --ink-3: #56627a;
+  --ink-4: #5f6a80;
+  --line: #e2dfd7;
+  --line-2: #d0ccc2;
+  --accent: #2b59c3;
+  --accent-2: #4a6d96;
   --accent-ink: #ffffff;
-  --accent-soft: #e2f1ee;
-  --live: #2f8a55;
-  --grad: linear-gradient(100deg, #17766c 0%, #1f8a7e 45%, #8f5c0e 100%);
-  --c1: #17766c;
-  --c2: #8f5c0e;
-  --c3: #33709f;
-  --c4: #a84e42;
-  --c5: #4c7238;
-  --ring: linear-gradient(135deg, #1f8a7e, #17766c 50%, #b7832f);
-  --glow: 0 14px 34px -24px rgb(23 118 108 / 0.4), 0 0 20px -16px rgb(143 92 14 / 0.25);
-  --spot: rgb(23 118 108 / 0.05);
-  --shadow: 0 1px 2px rgb(29 43 47 / 0.04), 0 14px 30px -24px rgb(29 43 47 / 0.25);
+  --accent-soft: #e6ecfa;
+  --live: #1f8a5b;
+  --grad: linear-gradient(100deg, #2b59c3 0%, #3566d0 50%, #4a6d96 100%);
+  --c1: #2b59c3;
+  --c2: #0c7276;
+  --c3: #4a6d96;
+  --c4: #94621f;
+  --c5: #5f55a8;
+  --ring: linear-gradient(135deg, #3566d0, #2b59c3 50%, #4a6d96);
+  --glow: 0 14px 34px -24px rgb(43 89 195 / 0.4), 0 0 20px -16px rgb(43 89 195 / 0.25);
+  --spot: rgb(43 89 195 / 0.05);
+  --shadow: 0 1px 2px rgb(15 29 54 / 0.04), 0 14px 30px -24px rgb(15 29 54 / 0.25);
   color-scheme: light;
 }
 
