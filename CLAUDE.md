@@ -1,0 +1,32 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Repository purpose
+
+This is a GitHub Pages **user site** repo (`emtioushossain.github.io`) for a personal portfolio/resume website. GitHub Pages serves the root of the `main` branch at `https://emtioushossain.github.io/`, so the homepage must be `index.html` at the repo root (or a Jekyll setup that produces one). Pushing to `main` publishes.
+
+## Source of truth for content
+
+`base_resume/ATS_Emtious_Md_Sazzad_Hossain_Resume.pdf` is the authoritative source for all portfolio content: name, headline, contact links, summary, skills, experience, metrics, education, certifications, and leadership/volunteering. Read it before writing or changing site copy.
+
+- Do not invent roles, projects, metrics, dates, or certifications. Every number on the site (e.g. "50%+ faster", "92% sprint success") must trace back to the PDF.
+- Positioning to preserve: **Product Manager / Agile Project Manager focused on AI and analytics SaaS** (CSPO, CSM, PMP), with a career path from full-stack engineer to product leadership. Current work (Streams Tech, client IQVIA) centers on AI analytics, AI assistant, agentic AI and data-service products.
+- Keep the PDF in the repo and link it from the site as the downloadable resume.
+
+## Development
+
+The site is built with **Astro** (static output) and uses **pnpm**, which is pinned in `package.json` under `packageManager`. On this machine the global npm install is broken, so run pnpm through corepack:
+
+```
+corepack pnpm install     # install dependencies
+corepack pnpm dev         # dev server at http://localhost:4321
+corepack pnpm build       # static build into dist/
+corepack pnpm preview     # serve dist/
+```
+
+- **Content:** every piece of copy lives in `src/data/profile.ts`, and pages and components only render it. Edit that file to change content, and keep it in line with the resume PDF.
+- **Résumé download:** `public/resume.pdf` is a copy of the base resume. Re-copy it whenever the PDF changes.
+- **Pages:** `src/pages/` holds index, about, experience, projects, skills, resume and 404. The layout is `src/layouts/Base.astro`, the design tokens and light/dark themes are in `src/styles/global.css`, and the hero's career roadmap is `src/components/Roadmap.astro`.
+- **Deploy:** `.github/workflows/deploy.yml` builds with `withastro/action` and publishes with `actions/deploy-pages` on every push to `main`. Repo Settings → Pages → Source must be set to "GitHub Actions".
+- There is no linter or test suite. Use `pnpm build` as the check.

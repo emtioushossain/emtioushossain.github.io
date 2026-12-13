@@ -1,0 +1,190 @@
+---
+import Base from '../layouts/Base.astro';
+import Roadmap from '../components/Roadmap.astro';
+import ProductCard from '../components/ProductCard.astro';
+import Contact from '../components/Contact.astro';
+import {
+  profile, roles, impact, products, skillGroups, education, certifications, leadership, md,
+} from '../data/profile';
+
+const now = roles[0];
+const before = roles.slice(1);
+const nowBullets = [now.bullets[0], now.bullets[5], now.bullets[6]];
+---
+<Base>
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="wrap">
+      <p class="badge-live">{profile.roleLine}</p>
+      <h1 id="hero-h">{profile.name}</h1>
+      <p class="headline">{profile.headline}, with {profile.credentials.join(', ')}.</p>
+      <p class="intro">{profile.intro}</p>
+      <div class="btn-row">
+        <a class="btn" href={profile.resumePdf} download>Download résumé</a>
+        <a class="btn btn-ghost" href="#contact">Get in touch</a>
+      </div>
+      <div class="hero-map"><Roadmap /></div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="about-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="about-h">About</h2>
+        <div class="prose">
+          <p>{profile.summary}</p>
+          <p><a href="/about/">More about how I work</a></p>
+        </div>
+      </div>
+      <ul class="focus">
+        {profile.focus.slice(0, 3).map((f) => (
+          <li><h3>{f.title}</h3><p class="muted">{f.text}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="now-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="now-h">Now</h2>
+        <p>What I'm working on today.</p>
+      </div>
+      <article class="panel now">
+        <div class="now-top">
+          <div>
+            <h3>{now.title}</h3>
+            <p class="muted">{now.company}, client {now.client}</p>
+          </div>
+          <p class="faint">{now.start} to {now.end}</p>
+        </div>
+        <ul class="now-list">
+          {nowBullets.map((b) => <li set:html={md(b)} />)}
+        </ul>
+        <ul class="tags">{now.tags.map((t) => <li><span class="tag">{t}</span></li>)}</ul>
+        <p class="faint before">
+          Before: {before.map((r, i) => <>{r.title} at {r.company}{i < before.length - 1 ? '; ' : ' '}</>)}
+          <a href="/experience/">Full experience</a>
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="impact-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="impact-h">Impact</h2>
+        <p>Results from the teams and products I've led.</p>
+      </div>
+      <dl class="ledger">
+        {impact.map((m) => (
+          <div>
+            <dt><span class="num">{m.value}</span> <span class="unit">{m.unit}</span></dt>
+            <dd>{m.text}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="products-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="products-h">Products</h2>
+        <p>AI, data and SaaS products I've led or built. <a href="/projects/">See all products</a></p>
+      </div>
+      <div class="grid">
+        {products.slice(0, 4).map((p) => <ProductCard product={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="skills-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="skills-h">Skills</h2>
+        <p>Product craft first, backed by an engineering foundation. <a href="/skills/">All skills</a></p>
+      </div>
+      <div class="skills">
+        {skillGroups.map((g) => (
+          <div>
+            <h3>{g.name}</h3>
+            <ul class="tags">{g.items.slice(0, 8).map((s) => <li><span class="tag">{s}</span></li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="edu-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="edu-h">Education and certifications</h2>
+        <div>
+          <p><strong>{education.degree}</strong></p>
+          <p class="muted">{education.school}, {education.location}, {education.years}</p>
+        </div>
+      </div>
+      <ul class="certs">
+        {certifications.map((c) => (
+          <li><span class="cert-name">{c.name}</span><span class="faint">{c.issuer}, {c.year}</span></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="lead-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="lead-h">Leadership and volunteering</h2>
+        <p>At KUET, I led student societies alongside my engineering degree.</p>
+      </div>
+      <ul class="certs">
+        {leadership.map((l) => (
+          <li><span class="cert-name">{l.role}, {l.org}</span><span class="faint">{l.years}</span></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Contact />
+</Base>
+
+<style>
+  .hero { padding-block: clamp(3.5rem, 9vw, 7rem) clamp(3rem, 7vw, 5rem); }
+  .hero h1 { font-size: var(--step-5); max-width: 14ch; margin: 1.25rem 0 1rem; letter-spacing: -0.03em; font-weight: 700; }
+  .headline { font-family: var(--font-display); font-size: var(--step-2); line-height: 1.25; color: var(--accent); max-width: 30ch; margin-bottom: 1.25rem; font-weight: 500; }
+  .intro { font-size: var(--step-1); line-height: 1.5; color: var(--ink-soft); max-width: 48ch; margin-bottom: 2rem; }
+  .hero-map { margin-top: clamp(3rem, 7vw, 4.5rem); padding-top: 2rem; border-top: 1px solid var(--line); }
+
+  .focus { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .focus li { margin: 0; padding-top: 1rem; border-top: 2px solid var(--accent); }
+  .focus h3 { font-size: var(--step-1); margin-bottom: 0.5rem; }
+  .focus p { font-size: 0.97rem; margin: 0; }
+
+  .now-top { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+  .now h3 { font-size: var(--step-2); margin-bottom: 0.3rem; }
+  .now-top p { margin: 0; }
+  .now-list { color: var(--ink-soft); max-width: var(--measure); margin-bottom: 1.25rem; }
+  .before { margin: 1.25rem 0 0; padding-top: 1rem; border-top: 1px solid var(--line); }
+
+  .ledger { margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 4rem; }
+  .ledger > div { display: grid; grid-template-columns: 11rem 1fr; gap: 1.5rem; padding: 1.1rem 0; border-top: 1px solid var(--line); align-items: baseline; }
+  .ledger dt { white-space: nowrap; }
+  .num { font-family: var(--font-display); font-size: var(--step-3); font-weight: 700; letter-spacing: -0.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .unit { color: var(--accent); font-size: 0.93rem; font-weight: 500; display: block; }
+  .ledger dd { margin: 0; color: var(--ink-soft); }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1.25rem; }
+
+  .skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr)); gap: 2rem 3rem; }
+  .skills h3 { font-size: var(--step-1); margin-bottom: 0.8rem; }
+
+  .certs { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 4rem; }
+  .certs li { margin: 0; padding: 0.85rem 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 0.15rem; }
+  .cert-name { font-weight: 500; }
+
+  @media (max-width: 860px) {
+    .focus, .ledger, .certs { grid-template-columns: 1fr; }
+    .ledger > div { grid-template-columns: 8rem 1fr; }
+  }
+</style>

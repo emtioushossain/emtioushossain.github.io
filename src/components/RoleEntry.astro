@@ -1,0 +1,51 @@
+---
+import { md, type Role } from '../data/profile';
+interface Props { role: Role; }
+const { role } = Astro.props;
+---
+<article class:list={['role', { current: role.current }]}>
+  <div class="meta">
+    <p class="dates">{role.start} to {role.end}</p>
+    {role.current && <span class="badge-live">Current</span>}
+  </div>
+  <div class="body">
+    <h3>{role.title}</h3>
+    <p class="org">{role.company}{role.client && <> <span class="muted">for client {role.client}</span></>}<span class="faint">, {role.location}</span></p>
+    <ul class="bullets">
+      {role.bullets.map((b) => <li set:html={md(b)} />)}
+    </ul>
+    <ul class="tags">
+      {role.tags.map((t) => <li><span class="tag">{t}</span></li>)}
+    </ul>
+  </div>
+</article>
+
+<style>
+  .role {
+    display: grid; grid-template-columns: 11rem 1fr; gap: 0.5rem 2.5rem;
+    position: relative; padding-bottom: 3rem;
+  }
+  .role::before {
+    content: ''; position: absolute; left: 12.25rem; top: 0.55rem; bottom: 0;
+    width: 1px; background: var(--line);
+  }
+  .role::after {
+    content: ''; position: absolute; left: calc(12.25rem - 5px); top: 0.4rem;
+    width: 11px; height: 11px; border-radius: 50%;
+    background: var(--paper); border: 2px solid var(--accent);
+  }
+  .current::after { background: var(--live); border-color: var(--live); }
+  .meta { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+  .dates { margin: 0; color: var(--ink-faint); font-size: 0.93rem; font-variant-numeric: tabular-nums; }
+  .body { padding-left: 1rem; }
+  h3 { font-size: var(--step-2); }
+  .org { margin: 0.35rem 0 1rem; }
+  .bullets { color: var(--ink-soft); max-width: var(--measure); margin-bottom: 1.25rem; }
+  @media (max-width: 720px) {
+    .role { grid-template-columns: 1fr; padding-left: 1.5rem; }
+    .role::before { left: 0.3rem; }
+    .role::after { left: -0.05rem; }
+    .meta { flex-direction: row; align-items: center; }
+    .body { padding-left: 0; }
+  }
+</style>

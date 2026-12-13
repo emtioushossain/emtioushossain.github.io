@@ -1,0 +1,29 @@
+---
+import type { Product } from '../data/profile';
+interface Props { product: Product; }
+const { product: p } = Astro.props;
+---
+<article class="product" data-categories={p.categories.join('|')}>
+  <p class="kind">{p.kind}</p>
+  <h3>{p.name}</h3>
+  <p class="text">{p.text}</p>
+  {p.metric && <p class="metric">{p.metric}</p>}
+  <p class="ctx faint">{p.context}</p>
+</article>
+
+<style>
+  .product {
+    display: flex; flex-direction: column;
+    padding: 1.5rem 1.5rem 1.25rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--accent);
+    border-radius: 4px var(--radius-s) var(--radius-s) var(--radius-s);
+  }
+  .product[hidden] { display: none; }
+  .kind { color: var(--accent); font-size: var(--step--1); font-weight: 500; margin-bottom: 0.4rem; }
+  h3 { font-size: var(--step-1); margin-bottom: 0.6rem; }
+  .text { color: var(--ink-soft); font-size: 0.97rem; flex: 1; }
+  .metric { font-weight: 600; margin-bottom: 0.6rem; }
+  .ctx { margin: 0; padding-top: 0.75rem; border-top: 1px solid var(--line); }
+</style>

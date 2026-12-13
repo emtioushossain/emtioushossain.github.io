@@ -1,0 +1,29 @@
+---
+import { profile } from '../data/profile';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div>
+      <p class="who">{profile.name}</p>
+      <p class="muted">{profile.headline}. {profile.credentials.join(', ')}.</p>
+    </div>
+    <ul class="links">
+      <li><a href={`mailto:${profile.email}`}>Email</a></li>
+      <li><a href={profile.linkedin} rel="me noopener" target="_blank">LinkedIn</a></li>
+      <li><a href={profile.github} rel="me noopener" target="_blank">GitHub</a></li>
+      <li><a href={profile.resumePdf} download>Résumé (PDF)</a></li>
+    </ul>
+    <p class="faint copy">© {year} {profile.name}. Built with Astro, hosted on GitHub Pages.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer { border-top: 1px solid var(--line); padding-block: 2.5rem 3rem; background: var(--surface); }
+  .foot { display: grid; grid-template-columns: 1fr auto; gap: 1.5rem 2rem; align-items: start; }
+  .who { font-family: var(--font-display); font-weight: 650; font-size: var(--step-1); margin-bottom: 0.25rem; }
+  .links { display: flex; flex-wrap: wrap; gap: 1.25rem; list-style: none; padding: 0; margin: 0; }
+  .links li { margin: 0; }
+  .copy { grid-column: 1 / -1; margin: 0; }
+  @media (max-width: 640px) { .foot { grid-template-columns: 1fr; } }
+</style>

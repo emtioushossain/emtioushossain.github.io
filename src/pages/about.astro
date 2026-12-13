@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import Roadmap from '../components/Roadmap.astro';
+import { profile } from '../data/profile';
+---
+<Base title="About" description={profile.summary}>
+  <header class="wrap page-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / About</nav>
+    <h1>I build AI products the way I used to build software: carefully.</h1>
+    <p class="lede">{profile.intro}</p>
+  </header>
+
+  <section class="section">
+    <div class="wrap two">
+      <div class="prose">
+        <h2>Summary</h2>
+        <p>{profile.summary}</p>
+        <p>{profile.summaryExtra}</p>
+      </div>
+      <div class="prose">
+        <h2>From engineer to product leader</h2>
+        <p>I started in 2016 as a full-stack software engineer at mPower Social Enterprises. There I built 10+ SaaS web applications for UNICEF, BRAC and UNDP, including a national health survey used in 64 districts.</p>
+        <p>In 2019 I moved to BRAC's head office as a Technical Project Manager and owned end-to-end delivery of web and mobile applications, from discovery to iteration.</p>
+        <p>Since December 2022 I've led 9 global Scrum teams at Streams Tech building AI, data and analytics SaaS products for IQVIA and its life sciences clients. I own the product roadmap and backlog with engineering, UX/UI and data leads.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap"><Roadmap /></div>
+  </section>
+
+  <section class="section" aria-labelledby="focus-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="focus-h">What I focus on</h2>
+        <p>The parts of product work I care most about.</p>
+      </div>
+      <dl class="focus">
+        {profile.focus.map((f) => (
+          <div><dt>{f.title}</dt><dd>{f.text}</dd></div>
+        ))}
+      </dl>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 4rem; }
+  .two h2 { font-size: var(--step-2); margin-bottom: 1rem; }
+  .focus { margin: 0; }
+  .focus > div { display: grid; grid-template-columns: minmax(0, 18rem) 1fr; gap: 0.5rem 3rem; padding: 1.25rem 0; border-top: 1px solid var(--line); }
+  .focus dt { font-family: var(--font-display); font-size: var(--step-1); font-weight: 650; }
+  .focus dd { margin: 0; color: var(--ink-soft); max-width: var(--measure); }
+  @media (max-width: 760px) {
+    .two, .focus > div { grid-template-columns: 1fr; }
+  }
+</style>
