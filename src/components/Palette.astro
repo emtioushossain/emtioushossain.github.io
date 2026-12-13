@@ -1,0 +1,132 @@
+---
+import { nav, profile } from '../data/profile';
+
+type Item = { label: string; hint: string; group: string; href?: string; action?: string; value?: string; download?: boolean };
+const items: Item[] = [
+  { label: 'Home', hint: '/', group: 'Pages', href: '/' },
+  ...nav.map((n) => ({ label: n.label, hint: n.href, group: 'Pages', href: n.href })),
+  { label: 'Contact', hint: 'Home', group: 'Pages', href: '/#contact' },
+  { label: 'Download résumé (PDF)', hint: 'PDF', group: 'Actions', href: profile.resumePdf, download: true },
+  { label: 'Copy email address', hint: profile.email, group: 'Actions', action: 'copy', value: profile.email },
+  { label: 'Copy phone number', hint: profile.phone, group: 'Actions', action: 'copy', value: profile.phone },
+  { label: 'Switch light or dark theme', hint: 'Theme', group: 'Actions', action: 'theme' },
+  { label: 'Open LinkedIn', hint: profile.linkedinLabel, group: 'Links', href: profile.linkedin },
+  { label: 'Open GitHub', hint: profile.githubLabel, group: 'Links', href: profile.github },
+];
+---
+<dialog class="palette" aria-label="Search and quick actions">
+  <div class="p-search">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input type="text" placeholder="Search pages and actions" aria-label="Search pages and actions"
+      role="combobox" aria-expanded="true" aria-controls="p-list" autocomplete="off" />
+    <kbd>Esc</kbd>
+  </div>
+  <ul id="p-list" role="listbox">
+    {items.map((it, i) => (
+      <li role="option" id={`p-${i}`} aria-selected="false"
+        data-label={it.label.toLowerCase() + ' ' + it.hint.toLowerCase()}
+        data-group={it.group}
+        data-href={it.href} data-action={it.action} data-value={it.value} data-download={it.download ? '1' : undefined}>
+        <span class="g">{it.group}</span>
+        <span class="l">{it.label}</span>
+        <span class="h">{it.hint}</span>
+      </li>
+    ))}
+  </ul>
+  <p class="p-empty" hidden>No matches. Try "experience" or "email".</p>
+  <p class="p-foot"><span><kbd>↑</kbd><kbd>↓</kbd> to move</span><span><kbd>Enter</kbd> to open</span><span class="p-status" aria-live="polite"></span></p>
+</dialog>
+
+<style>
+  .palette {
+    width: min(36rem, calc(100% - 2rem)); padding: 0; margin: 12vh auto auto;
+    border: 1px solid var(--line-2); border-radius: 16px;
+    background: var(--card); color: var(--ink);
+    box-shadow: 0 24px 60px -12px rgb(0 0 0 / 0.3);
+  }
+  .palette::backdrop { background: rgb(10 10 12 / 0.35); backdrop-filter: blur(3px); }
+  .p-search { display: flex; align-items: center; gap: 0.6rem; padding: 0.9rem 1rem; border-bottom: 1px solid var(--line); color: var(--ink-4); }
+  input { flex: 1; font: inherit; font-size: 1rem; border: 0; outline: 0; background: transparent; color: var(--ink); }
+  ul { list-style: none; max-height: 22rem; overflow: auto; padding: 0.4rem; }
+  li {
+    display: grid; grid-template-columns: 4.5rem 1fr auto; gap: 0.75rem; align-items: center;
+    padding: 0.6rem 0.75rem; border-radius: 10px; cursor: pointer; font-size: 0.92rem;
+  }
+  li[aria-selected='true'] { background: var(--accent-soft); }
+  li[hidden] { display: none; }
+  .g { font-family: var(--mono); font-size: 0.68rem; color: var(--ink-4); }
+  .h { font-size: 0.78rem; color: var(--ink-4); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 14rem; }
+  .p-empty { padding: 1rem 1.25rem; color: var(--ink-3); margin: 0; }
+  .p-foot { display: flex; gap: 1rem; margin: 0; padding: 0.6rem 1rem; border-top: 1px solid var(--line); font-size: 0.75rem; color: var(--ink-4); }
+  .p-status { margin-left: auto; color: var(--live); }
+  kbd { font-family: var(--mono); font-size: 0.68rem; border: 1px solid var(--line); border-radius: 5px; padding: 0.05em 0.35em; margin-right: 0.2em; color: var(--ink-3); }
+</style>
+
+<script>
+  const dlg = document.querySelector<HTMLDialogElement>('dialog.palette')!;
+  const input = dlg.querySelector('input')!;
+  const opts = [...dlg.querySelectorAll<HTMLLIElement>('li[role=option]')];
+  const empty = dlg.querySelector<HTMLElement>('.p-empty')!;
+  const status = dlg.querySelector<HTMLElement>('.p-status')!;
+  let active = 0;
+
+  const visible = () => opts.filter((o) => !o.hidden);
+  const select = (i: number) => {
+    const v = visible();
+    if (!v.length) return;
+    active = (i + v.length) % v.length;
+    opts.forEach((o) => o.setAttribute('aria-selected', 'false'));
+    v[active].setAttribute('aria-selected', 'true');
+    input.setAttribute('aria-activedescendant', v[active].id);
+    v[active].scrollIntoView({ block: 'nearest' });
+  };
+  const filter = () => {
+    const q = input.value.trim().toLowerCase();
+    opts.forEach((o) => (o.hidden = !!q && !o.dataset.label!.includes(q)));
+    empty.hidden = visible().length > 0;
+    select(0);
+  };
+  const open = () => {
+    input.value = '';
+    status.textContent = '';
+    filter();
+    dlg.showModal();
+    input.focus();
+  };
+  const run = async (o: HTMLLIElement) => {
+    const { href, action, value, download } = o.dataset;
+    if (action === 'copy' && value) {
+      try { await navigator.clipboard.writeText(value); status.textContent = 'Copied'; }
+      catch { status.textContent = 'Copy failed'; }
+      return;
+    }
+    if (action === 'theme') { document.dispatchEvent(new Event('toggle-theme')); dlg.close(); return; }
+    if (href) {
+      dlg.close();
+      if (download) { const a = document.createElement('a'); a.href = href; a.download = ''; a.click(); }
+      else if (href.startsWith('http')) window.open(href, '_blank', 'noopener');
+      else location.href = href;
+    }
+  };
+
+  document.querySelectorAll('[data-open-palette]').forEach((b) => b.addEventListener('click', open));
+  document.addEventListener('keydown', (e) => {
+    const t = e.target as HTMLElement;
+    const typing = t.closest('input, textarea, [contenteditable]') && !dlg.contains(t);
+    if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !typing && !dlg.open)) {
+      e.preventDefault();
+      dlg.open ? dlg.close() : open();
+    }
+  });
+  input.addEventListener('input', filter);
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); select(active + 1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); select(active - 1); }
+    else if (e.key === 'Enter') { e.preventDefault(); const v = visible()[active]; if (v) run(v); }
+  });
+  opts.forEach((o) => {
+    o.addEventListener('click', () => run(o));
+    o.addEventListener('mousemove', () => select(visible().indexOf(o)));
+  });
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+</script>

@@ -1,190 +1,238 @@
 ---
 import Base from '../layouts/Base.astro';
 import Roadmap from '../components/Roadmap.astro';
-import ProductCard from '../components/ProductCard.astro';
 import Contact from '../components/Contact.astro';
 import {
-  profile, roles, impact, products, skillGroups, education, certifications, leadership, md,
+  profile, roles, impact, products, skillGroups, education, certifications, leadership,
 } from '../data/profile';
 
 const now = roles[0];
 const before = roles.slice(1);
-const nowBullets = [now.bullets[0], now.bullets[5], now.bullets[6]];
+const stats = [impact[2], impact[3], impact[4], impact[1]];
+const rails = ['c1', 'c2', 'c3', 'c4', 'c5'];
+const featured = products.slice(0, 4);
+const topCerts = certifications.slice(0, 3);
 ---
 <Base>
-  <section class="hero" aria-labelledby="hero-h">
-    <div class="wrap">
-      <p class="badge-live">{profile.roleLine}</p>
-      <h1 id="hero-h">{profile.name}</h1>
-      <p class="headline">{profile.headline}, with {profile.credentials.join(', ')}.</p>
-      <p class="intro">{profile.intro}</p>
-      <div class="btn-row">
-        <a class="btn" href={profile.resumePdf} download>Download résumé</a>
-        <a class="btn btn-ghost" href="#contact">Get in touch</a>
-      </div>
-      <div class="hero-map"><Roadmap /></div>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="about-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="about-h">About</h2>
-        <div class="prose">
-          <p>{profile.summary}</p>
-          <p><a href="/about/">More about how I work</a></p>
+  <div class="wrap home">
+    <section class="hero" aria-labelledby="hero-h">
+      <div class="hero-text reveal">
+        <p class="pill"><span class="dot" aria-hidden="true"></span>{profile.roleLine}</p>
+        <h1 id="hero-h">{profile.name}</h1>
+        <p class="tagline">I turn AI and data into products teams trust.</p>
+        <p class="intro">{profile.intro}</p>
+        <div class="btn-row">
+          <a class="btn" href={profile.resumePdf} download>Download résumé</a>
+          <a class="btn btn-ghost" href="#contact">Get in touch</a>
+          <button class="btn btn-ghost" type="button" data-open-palette>
+            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            Quick search
+          </button>
         </div>
       </div>
-      <ul class="focus">
-        {profile.focus.slice(0, 3).map((f) => (
-          <li><h3>{f.title}</h3><p class="muted">{f.text}</p></li>
-        ))}
-      </ul>
-    </div>
-  </section>
 
-  <section class="section" aria-labelledby="now-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="now-h">Now</h2>
-        <p>What I'm working on today.</p>
-      </div>
-      <article class="panel now">
-        <div class="now-top">
-          <div>
-            <h3>{now.title}</h3>
-            <p class="muted">{now.company}, client {now.client}</p>
-          </div>
-          <p class="faint">{now.start} to {now.end}</p>
+      <aside class="id-card reveal" style="--d:2" aria-label="At a glance">
+        <div class="id-art" aria-hidden="true">
+          <span class="id-mono">{profile.initials}</span>
         </div>
-        <ul class="now-list">
-          {nowBullets.map((b) => <li set:html={md(b)} />)}
+        <ul class="creds" aria-label="Certifications">
+          {profile.credentials.map((c) => <li>{c}</li>)}
         </ul>
-        <ul class="tags">{now.tags.map((t) => <li><span class="tag">{t}</span></li>)}</ul>
-        <p class="faint before">
-          Before: {before.map((r, i) => <>{r.title} at {r.company}{i < before.length - 1 ? '; ' : ' '}</>)}
-          <a href="/experience/">Full experience</a>
-        </p>
-      </article>
-    </div>
-  </section>
+        <dl class="facts">
+          <div><dt>Experience</dt><dd>9+ years</dd></div>
+          <div><dt>Teams</dt><dd>9 Scrum teams</dd></div>
+          <div><dt>Based in</dt><dd>{profile.location}</dd></div>
+        </dl>
+      </aside>
+    </section>
 
-  <section class="section" aria-labelledby="impact-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="impact-h">Impact</h2>
-        <p>Results from the teams and products I've led.</p>
-      </div>
-      <dl class="ledger">
-        {impact.map((m) => (
-          <div>
-            <dt><span class="num">{m.value}</span> <span class="unit">{m.unit}</span></dt>
-            <dd>{m.text}</dd>
-          </div>
-        ))}
-      </dl>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="products-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="products-h">Products</h2>
-        <p>AI, data and SaaS products I've led or built. <a href="/projects/">See all products</a></p>
-      </div>
-      <div class="grid">
-        {products.slice(0, 4).map((p) => <ProductCard product={p} />)}
-      </div>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="skills-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="skills-h">Skills</h2>
-        <p>Product craft first, backed by an engineering foundation. <a href="/skills/">All skills</a></p>
-      </div>
-      <div class="skills">
-        {skillGroups.map((g) => (
-          <div>
-            <h3>{g.name}</h3>
-            <ul class="tags">{g.items.slice(0, 8).map((s) => <li><span class="tag">{s}</span></li>)}</ul>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="edu-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="edu-h">Education and certifications</h2>
-        <div>
-          <p><strong>{education.degree}</strong></p>
-          <p class="muted">{education.school}, {education.location}, {education.years}</p>
+    <div class="bento">
+      <article class="card span-4 reveal" style="--d:3">
+        <p class="card-label">About</p>
+        <div class="card-body">
+          <p class="lead">I lead AI, data and analytics SaaS products end to end: from voice-of-the-customer research and roadmaps to backlogs that 9 global Scrum teams can ship.</p>
+          <ul class="chips">
+            <li><span class="chip">AI analytics and AI assistants</span></li>
+            <li><span class="chip">Agentic AI with human review points</span></li>
+            <li><span class="chip">PRDs, user stories, acceptance criteria</span></li>
+            <li><span class="chip">KPIs, OKRs and A/B testing</span></li>
+          </ul>
         </div>
-      </div>
-      <ul class="certs">
-        {certifications.map((c) => (
-          <li><span class="cert-name">{c.name}</span><span class="faint">{c.issuer}, {c.year}</span></li>
-        ))}
-      </ul>
-    </div>
-  </section>
+        <div class="card-foot"><a class="link" href="/about/">Details</a><span class="faint">Engineer turned product leader</span></div>
+      </article>
 
-  <section class="section" aria-labelledby="lead-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="lead-h">Leadership and volunteering</h2>
-        <p>At KUET, I led student societies alongside my engineering degree.</p>
-      </div>
-      <ul class="certs">
-        {leadership.map((l) => (
-          <li><span class="cert-name">{l.role}, {l.org}</span><span class="faint">{l.years}</span></li>
-        ))}
-      </ul>
-    </div>
-  </section>
+      <article class="card span-2 reveal" style="--d:4">
+        <p class="card-label">Now <span class="end"><span class="live-dot" aria-label="Current role"></span></span></p>
+        <div class="card-body">
+          <p class="faint">{now.start} to present</p>
+          <h2 class="h3">{now.title}</h2>
+          <p class="muted sm">{now.company}, client {now.client}</p>
+          <ul class="chips">
+            {now.tags.slice(0, 4).map((t) => <li><span class="chip">{t}</span></li>)}
+          </ul>
+          <p class="faint before">Before: {before.map((r) => r.company.replace(' (Head Office)', '')).join(', ')} (2016 to 2021)</p>
+        </div>
+        <div class="card-foot"><a class="link" href="/experience/">Details</a></div>
+      </article>
 
-  <Contact />
+      <article class="card span-2 reveal" style="--d:5">
+        <p class="card-label">Impact</p>
+        <div class="card-body stats">
+          {stats.map((s, i) => (
+            <div class:list={['rail', rails[i]]}>
+              <p class="stat">{s.value}</p>
+              <p class="faint">{s.unit}: {s.text}</p>
+            </div>
+          ))}
+        </div>
+      </article>
+
+      <article class="card span-2 reveal" style="--d:6">
+        <p class="card-label">Education</p>
+        <div class="card-body">
+          <p class="faint">{education.years}</p>
+          <h2 class="h3">B.Sc. in Computer Science and Engineering</h2>
+          <p class="muted sm">{education.school}</p>
+          <ul class="dots">
+            {topCerts.map((c) => <li>{c.name}, {c.year}</li>)}
+          </ul>
+        </div>
+        <div class="card-foot"><a class="link" href="#certifications">All certifications</a></div>
+      </article>
+
+      <article class="card span-2 reveal" style="--d:7">
+        <p class="card-label">Products</p>
+        <div class="card-body plist">
+          {featured.map((p, i) => (
+            <a class:list={['rail', rails[i], 'pitem']} href="/projects/">
+              <span class="pname">{p.name}</span>
+              <span class="faint ellipsis">{p.kind}: {p.text}</span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          ))}
+        </div>
+        <div class="card-foot"><a class="link" href="/projects/">All {products.length} products</a></div>
+      </article>
+
+      <article class="card span-6 reveal" style="--d:8">
+        <p class="card-label">Career path <span class="end faint">2016 to now</span></p>
+        <Roadmap />
+      </article>
+
+      <article class="card span-4 reveal" style="--d:9">
+        <p class="card-label">Skills</p>
+        <div class="card-body sgrid">
+          {skillGroups.map((g, i) => (
+            <div class:list={['rail', rails[i]]}>
+              <h3 class="h4">{g.name}</h3>
+              <p class="faint">{g.items.slice(0, 6).join(', ')}</p>
+            </div>
+          ))}
+        </div>
+        <div class="card-foot"><a class="link" href="/skills/">Details</a><span class="faint">{skillGroups.reduce((n, g) => n + g.items.length, 0)} skills in {skillGroups.length} groups</span></div>
+      </article>
+
+      <article class="card span-2 reveal" style="--d:10" id="certifications">
+        <p class="card-label">Certifications</p>
+        <div class="card-body certs">
+          {certifications.map((c, i) => (
+            <div class:list={['rail', rails[i % 5]]}>
+              <p class="faint">{c.issuer.replace(/ \(.*\)/, '')}, {c.year}</p>
+              <p class="cname">{c.name}</p>
+            </div>
+          ))}
+        </div>
+      </article>
+
+      <article class="card span-6 reveal" style="--d:11">
+        <p class="card-label">Leadership and volunteering <span class="end faint">KUET, 2012 to 2016</span></p>
+        <div class="card-body lgrid">
+          {leadership.map((l, i) => (
+            <div class:list={['rail', rails[i]]}>
+              <p class="faint">{l.years}</p>
+              <p class="cname">{l.role}</p>
+              <p class="muted sm">{l.org}</p>
+            </div>
+          ))}
+        </div>
+      </article>
+
+      <Contact />
+    </div>
+  </div>
 </Base>
 
 <style>
-  .hero { padding-block: clamp(3.5rem, 9vw, 7rem) clamp(3rem, 7vw, 5rem); }
-  .hero h1 { font-size: var(--step-5); max-width: 14ch; margin: 1.25rem 0 1rem; letter-spacing: -0.03em; font-weight: 700; }
-  .headline { font-family: var(--font-display); font-size: var(--step-2); line-height: 1.25; color: var(--accent); max-width: 30ch; margin-bottom: 1.25rem; font-weight: 500; }
-  .intro { font-size: var(--step-1); line-height: 1.5; color: var(--ink-soft); max-width: 48ch; margin-bottom: 2rem; }
-  .hero-map { margin-top: clamp(3rem, 7vw, 4.5rem); padding-top: 2rem; border-top: 1px solid var(--line); }
+  .home { padding-block: clamp(2.5rem, 7vw, 5rem) 4rem; }
 
-  .focus { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
-  .focus li { margin: 0; padding-top: 1rem; border-top: 2px solid var(--accent); }
-  .focus h3 { font-size: var(--step-1); margin-bottom: 0.5rem; }
-  .focus p { font-size: 0.97rem; margin: 0; }
+  .hero { display: grid; grid-template-columns: 1fr 17rem; gap: 3rem; align-items: center; margin-bottom: clamp(2.5rem, 6vw, 4rem); }
+  .hero h1 { font-size: clamp(2.6rem, 6.5vw, 4.4rem); letter-spacing: -0.045em; font-weight: 650; margin: 1.1rem 0 0.9rem; line-height: 1.02; }
+  .tagline { font-size: clamp(1.2rem, 2.2vw, 1.45rem); font-weight: 500; letter-spacing: -0.015em; margin-bottom: 0.9rem; }
+  .intro { color: var(--ink-3); font-size: 1.05rem; max-width: 36rem; margin-bottom: 1.75rem; }
 
-  .now-top { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
-  .now h3 { font-size: var(--step-2); margin-bottom: 0.3rem; }
-  .now-top p { margin: 0; }
-  .now-list { color: var(--ink-soft); max-width: var(--measure); margin-bottom: 1.25rem; }
-  .before { margin: 1.25rem 0 0; padding-top: 1rem; border-top: 1px solid var(--line); }
-
-  .ledger { margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 4rem; }
-  .ledger > div { display: grid; grid-template-columns: 11rem 1fr; gap: 1.5rem; padding: 1.1rem 0; border-top: 1px solid var(--line); align-items: baseline; }
-  .ledger dt { white-space: nowrap; }
-  .num { font-family: var(--font-display); font-size: var(--step-3); font-weight: 700; letter-spacing: -0.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
-  .unit { color: var(--accent); font-size: 0.93rem; font-weight: 500; display: block; }
-  .ledger dd { margin: 0; color: var(--ink-soft); }
-
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1.25rem; }
-
-  .skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr)); gap: 2rem 3rem; }
-  .skills h3 { font-size: var(--step-1); margin-bottom: 0.8rem; }
-
-  .certs { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 4rem; }
-  .certs li { margin: 0; padding: 0.85rem 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 0.15rem; }
-  .cert-name { font-weight: 500; }
-
-  @media (max-width: 860px) {
-    .focus, .ledger, .certs { grid-template-columns: 1fr; }
-    .ledger > div { grid-template-columns: 8rem 1fr; }
+  .id-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 22px;
+    box-shadow: var(--shadow); padding: 0.75rem; display: flex; flex-direction: column; gap: 0.9rem;
   }
+  .id-art {
+    position: relative; aspect-ratio: 4 / 4.2; border-radius: 15px; overflow: hidden;
+    display: grid; place-items: center;
+    background:
+      radial-gradient(120% 90% at 0% 0%, #60a5fa 0%, transparent 55%),
+      radial-gradient(110% 90% at 100% 100%, #a78bfa 0%, transparent 55%),
+      radial-gradient(80% 70% at 100% 0%, #f9a8d4 0%, transparent 60%),
+      #1e3a8a;
+  }
+  .id-art::after {
+    content: ''; position: absolute; inset: 0;
+    background-image: radial-gradient(rgb(255 255 255 / 0.25) 1px, transparent 1.2px);
+    background-size: 14px 14px;
+  }
+  .id-mono { position: relative; z-index: 1; font-size: 4.5rem; font-weight: 700; letter-spacing: -0.06em; color: #fff; text-shadow: 0 6px 30px rgb(0 0 0 / 0.25); }
+  .creds { display: flex; gap: 0.4rem; list-style: none; padding-inline: 0.25rem; }
+  .creds li { flex: 1; text-align: center; font-family: var(--mono); font-size: 0.75rem; font-weight: 600; padding: 0.35em 0; border-radius: 8px; background: var(--card-2); border: 1px solid var(--line); }
+  .facts { margin: 0; padding: 0 0.4rem 0.3rem; }
+  .facts > div { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.82rem; padding: 0.35rem 0; border-top: 1px dashed var(--line); }
+  .facts dt { color: var(--ink-4); }
+  .facts dd { margin: 0; font-weight: 500; text-align: right; }
+
+  .lead { font-size: 1.2rem; line-height: 1.5; letter-spacing: -0.01em; font-weight: 450; margin-bottom: 1.25rem; max-width: 40rem; }
+  .h3 { font-size: 1.15rem; margin: 0.25rem 0 0.2rem; }
+  .h4 { font-size: 0.95rem; margin-bottom: 0.25rem; }
+  .sm { font-size: 0.9rem; margin-bottom: 0.9rem; }
+  .before { margin: 1rem 0 0; }
+  .live-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--live); box-shadow: 0 0 0 3px color-mix(in srgb, var(--live) 22%, transparent); }
+
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 1rem; align-content: start; }
+  .stat { font-size: 1.9rem; font-weight: 600; letter-spacing: -0.04em; line-height: 1; margin-bottom: 0.4rem; font-variant-numeric: tabular-nums; }
+  .stats .faint { margin: 0; line-height: 1.4; font-size: 0.76rem; }
+
+  .dots { list-style: none; margin-top: 0.25rem; }
+  .dots li { font-size: 0.84rem; color: var(--ink-3); padding-left: 0.9rem; position: relative; margin-bottom: 0.35rem; }
+  .dots li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 4px; height: 4px; border-radius: 50%; background: var(--ink-4); }
+
+  .plist { display: flex; flex-direction: column; gap: 1rem; }
+  .pitem { display: grid; grid-template-columns: 1fr auto; column-gap: 0.5rem; }
+  .pname { font-weight: 500; font-size: 0.93rem; }
+  .ellipsis { grid-column: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; min-width: 0; }
+  .arrow { grid-row: 1 / span 2; grid-column: 2; align-self: center; color: var(--ink-4); transition: transform .15s, color .15s; }
+  .pitem:hover .arrow { transform: translateX(3px); color: var(--accent); }
+  .pitem:hover .pname { color: var(--accent); }
+
+  .sgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 1.5rem; align-content: start; }
+  .sgrid .faint { margin: 0; }
+  .certs { display: flex; flex-direction: column; gap: 0.8rem; }
+  .certs p, .lgrid p { margin: 0; }
+  .cname { font-size: 0.88rem; font-weight: 500; line-height: 1.35; }
+  .lgrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.25rem; }
+  .lgrid .sm { font-size: 0.82rem; }
+
+  @media (max-width: 960px) { .lgrid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; }
+    .id-card { max-width: none; }
+    .id-art { display: none; }
+    .lgrid, .sgrid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 480px) { .lgrid, .sgrid, .stats { grid-template-columns: 1fr; } }
 </style>

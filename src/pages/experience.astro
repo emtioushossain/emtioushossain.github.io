@@ -1,17 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
 import RoleEntry from '../components/RoleEntry.astro';
 import { roles } from '../data/profile';
+const colors = ['var(--accent)', 'var(--c2)', 'var(--c1)'];
 ---
 <Base title="Experience" description="Nine years across engineering, delivery and product leadership.">
-  <header class="wrap page-head">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Experience</nav>
-    <h1>Where I've shipped.</h1>
-    <p class="lede">Nine years in three roles: engineering, then delivery, then product leadership.</p>
-  </header>
-  <section class="section">
-    <div class="wrap">
-      {roles.map((r) => <RoleEntry role={r} />)}
-    </div>
-  </section>
+  <div class="wrap page">
+    <PageHead crumb="Experience" eyebrow="Experience" title="Where I've shipped."
+      lede="Nine years in three roles: full-stack engineering, then delivery, and since 2022, product leadership for AI and analytics SaaS." />
+    {roles.map((r, i) => <RoleEntry role={r} color={colors[i]} delay={i + 1} />)}
+  </div>
 </Base>

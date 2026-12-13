@@ -1,0 +1,11 @@
+---
+interface Props { crumb: string; eyebrow: string; title: string; lede?: string; }
+const { crumb, eyebrow, title, lede } = Astro.props;
+---
+<header class="page-head reveal">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span>{crumb}</nav>
+  <p class="eyebrow">{eyebrow}</p>
+  <h1>{title}</h1>
+  {lede && <p class="lede">{lede}</p>}
+  <slot />
+</header>

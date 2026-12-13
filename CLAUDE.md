@@ -27,6 +27,9 @@ corepack pnpm preview     # serve dist/
 
 - **Content:** every piece of copy lives in `src/data/profile.ts`, and pages and components only render it. Edit that file to change content, and keep it in line with the resume PDF.
 - **Résumé download:** `public/resume.pdf` is a copy of the base resume. Re-copy it whenever the PDF changes.
-- **Pages:** `src/pages/` holds index, about, experience, projects, skills, resume and 404. The layout is `src/layouts/Base.astro`, the design tokens and light/dark themes are in `src/styles/global.css`, and the hero's career roadmap is `src/components/Roadmap.astro`.
+- **Pages:** `src/pages/` holds index, about, experience, projects, skills, resume and 404. The layout is `src/layouts/Base.astro`.
+- **Design:** the look follows the reference site cosmicray001.com: a bento grid of rounded cards on a dot-grid background, set in Geist and Geist Mono (fontsource), with a blue accent.
+  - `src/styles/global.css` holds the tokens, the light/dark themes, and the shared classes `.bento`, `.card`, `.card-label`, `.rail`, `.chip` and `.btn`.
+  - Shared pieces: `Palette.astro` (the ⌘K / `/` command palette), `PageHead.astro` (breadcrumb and title for subpages), `Roadmap.astro` (the career path), `RoleEntry.astro` (an experience card on the timeline) and `Contact.astro`.
 - **Deploy:** `.github/workflows/deploy.yml` builds with `withastro/action` and publishes with `actions/deploy-pages` on every push to `main`. Repo Settings → Pages → Source must be set to "GitHub Actions".
 - There is no linter or test suite. Use `pnpm build` as the check.

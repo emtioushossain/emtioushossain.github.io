@@ -3,27 +3,44 @@ import { profile } from '../data/profile';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
-  <div class="wrap foot">
-    <div>
-      <p class="who">{profile.name}</p>
-      <p class="muted">{profile.headline}. {profile.credentials.join(', ')}.</p>
+  <div class="wrap top">
+    <div class="about">
+      <a class="brand" href="/">
+        <span class="logo" aria-hidden="true">{profile.initials}</span>
+        {profile.shortName}
+      </a>
+      <p class="muted">{profile.headline}: AI analytics, AI assistants, agentic AI and data products for life sciences.</p>
+      <p class="faint">Built with Astro, hosted on GitHub Pages.</p>
     </div>
-    <ul class="links">
-      <li><a href={`mailto:${profile.email}`}>Email</a></li>
-      <li><a href={profile.linkedin} rel="me noopener" target="_blank">LinkedIn</a></li>
-      <li><a href={profile.github} rel="me noopener" target="_blank">GitHub</a></li>
-      <li><a href={profile.resumePdf} download>Résumé (PDF)</a></li>
-    </ul>
-    <p class="faint copy">© {year} {profile.name}. Built with Astro, hosted on GitHub Pages.</p>
+    <div class="right">
+      <ul class="chips">
+        <li><a class="chip" href={profile.linkedin} rel="me noopener" target="_blank">LinkedIn ↗</a></li>
+        <li><a class="chip" href={profile.github} rel="me noopener" target="_blank">GitHub ↗</a></li>
+        <li><a class="chip" href={`mailto:${profile.email}`}>Email</a></li>
+        <li><a class="chip" href={profile.resumePdf} download>Résumé (PDF)</a></li>
+      </ul>
+      <p class="faint">Press <kbd>⌘K</kbd> or <kbd>/</kbd> to navigate</p>
+    </div>
+  </div>
+  <div class="wrap bottom faint">
+    <span>© {year} {profile.name}</span>
+    <span>{profile.location}</span>
   </div>
 </footer>
 
 <style>
-  .site-footer { border-top: 1px solid var(--line); padding-block: 2.5rem 3rem; background: var(--surface); }
-  .foot { display: grid; grid-template-columns: 1fr auto; gap: 1.5rem 2rem; align-items: start; }
-  .who { font-family: var(--font-display); font-weight: 650; font-size: var(--step-1); margin-bottom: 0.25rem; }
-  .links { display: flex; flex-wrap: wrap; gap: 1.25rem; list-style: none; padding: 0; margin: 0; }
-  .links li { margin: 0; }
-  .copy { grid-column: 1 / -1; margin: 0; }
-  @media (max-width: 640px) { .foot { grid-template-columns: 1fr; } }
+  .site-footer { border-top: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 70%, transparent); margin-top: 2rem; }
+  .top { display: flex; justify-content: space-between; gap: 2rem; flex-wrap: wrap; padding-block: 2.5rem 2rem; }
+  .about { max-width: 26rem; }
+  .brand { display: inline-flex; align-items: center; gap: 0.55rem; font-weight: 600; margin-bottom: 0.9rem; }
+  .logo {
+    display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 8px;
+    background: linear-gradient(135deg, #1463ff, #7c3aed); color: #fff; font-size: 0.68rem; font-weight: 700;
+  }
+  .about .muted { font-size: 0.9rem; margin-bottom: 0.6rem; }
+  .right { display: flex; flex-direction: column; align-items: flex-end; justify-content: flex-end; gap: 0.9rem; }
+  .chip:hover { color: var(--ink); border-color: var(--line-2); }
+  kbd { font-family: var(--mono); font-size: 0.7rem; border: 1px solid var(--line); border-radius: 5px; padding: 0.05em 0.4em; background: var(--card); }
+  .bottom { display: flex; justify-content: space-between; padding-block: 1rem 1.5rem; border-top: 1px solid var(--line); }
+  @media (max-width: 640px) { .right { align-items: flex-start; } }
 </style>

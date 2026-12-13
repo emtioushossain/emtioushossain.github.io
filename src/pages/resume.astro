@@ -1,91 +1,123 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
 import {
   profile, roles, skillGroups, education, certifications, leadership, md,
 } from '../data/profile';
 ---
 <Base title="Résumé" description={`Résumé of ${profile.name}.`}>
-  <header class="wrap page-head no-print">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Résumé</nav>
-    <h1>Résumé</h1>
-    <div class="btn-row">
-      <a class="btn" href={profile.resumePdf} download>Download PDF</a>
-      <button class="btn btn-ghost" type="button" id="print">Print</button>
+  <div class="wrap page">
+    <div class="no-print">
+      <PageHead crumb="Résumé" eyebrow="Résumé" title="Résumé"
+        lede="The full résumé, readable here or as a PDF.">
+        <div class="btn-row actions">
+          <a class="btn" href={profile.resumePdf} download>Download PDF</a>
+          <button class="btn btn-ghost" type="button" id="print">Print</button>
+          <button class="btn btn-ghost" type="button" id="share">Share link</button>
+          <span class="faint" id="share-status" aria-live="polite"></span>
+        </div>
+      </PageHead>
     </div>
-  </header>
 
-  <section class="section">
-    <article class="wrap resume panel">
+    <article class="card resume reveal" style="--d:1">
       <header class="r-head">
         <h2>{profile.name}</h2>
-        <p class="accent">Product Manager | AI and Analytics SaaS | Agile Project Manager | {profile.credentials.join(', ')}</p>
-        <p class="muted">
-          {profile.location} | <a href={profile.phoneHref}>{profile.phone}</a> | <a href={`mailto:${profile.email}`}>{profile.email}</a> | <a href={profile.linkedin}>{profile.linkedinLabel}</a>
+        <p class="role">Product Manager | AI and Analytics SaaS | Agile Project Manager | {profile.credentials.join(', ')}</p>
+        <p class="faint contact">
+          <span>{profile.location}</span>
+          <a href={profile.phoneHref}>{profile.phone}</a>
+          <a href={`mailto:${profile.email}`}>{profile.email}</a>
+          <a href={profile.linkedin}>{profile.linkedinLabel}</a>
         </p>
       </header>
 
-      <h3>Summary</h3>
-      <p class="muted">{profile.summary} {profile.summaryExtra}</p>
+      <section>
+        <h3>Summary</h3>
+        <p class="txt">{profile.summary} {profile.summaryExtra}</p>
+      </section>
 
-      <h3>Skills</h3>
-      <dl class="r-skills">
-        {skillGroups.map((g) => (<div><dt>{g.name}</dt><dd>{g.items.join(', ')}</dd></div>))}
-      </dl>
+      <section>
+        <h3>Skills</h3>
+        <dl class="r-skills">
+          {skillGroups.map((g) => (<div><dt>{g.name}</dt><dd>{g.items.join(', ')}</dd></div>))}
+        </dl>
+      </section>
 
-      <h3>Work experience</h3>
-      {roles.map((r) => (
-        <div class="r-role">
-          <div class="r-line">
-            <h4>{r.title}{r.client ? ` (Client: ${r.client})` : ''}</h4>
-            <span class="faint">{r.start} to {r.end}</span>
+      <section>
+        <h3>Work experience</h3>
+        {roles.map((r) => (
+          <div class="r-role">
+            <div class="r-line">
+              <h4>{r.title}{r.client ? ` (Client: ${r.client})` : ''}</h4>
+              <span class="mono faint">{r.start} – {r.end}</span>
+            </div>
+            <p class="faint r-org">{r.company}, {r.location}</p>
+            <ul class="txt">{r.bullets.map((b) => <li set:html={md(b)} />)}</ul>
           </div>
-          <p class="faint r-org">{r.company}, {r.location}</p>
-          <ul class="muted">{r.bullets.map((b) => <li set:html={md(b)} />)}</ul>
+        ))}
+      </section>
+
+      <section>
+        <h3>Education</h3>
+        <div class="r-line">
+          <h4>{education.degree}</h4>
+          <span class="mono faint">{education.years}</span>
         </div>
-      ))}
+        <p class="faint r-org">{education.school}, {education.location}</p>
+      </section>
 
-      <h3>Education</h3>
-      <div class="r-line">
-        <h4>{education.degree}</h4>
-        <span class="faint">{education.years}</span>
-      </div>
-      <p class="faint r-org">{education.school}, {education.location}</p>
+      <section>
+        <h3>Certifications</h3>
+        <ul class="txt">{certifications.map((c) => <li>{c.name}, {c.issuer}, {c.year}</li>)}</ul>
+      </section>
 
-      <h3>Certifications</h3>
-      <ul class="muted">{certifications.map((c) => <li>{c.name}, {c.issuer}, {c.year}</li>)}</ul>
-
-      <h3>Leadership and volunteering</h3>
-      <ul class="muted">{leadership.map((l) => <li>{l.role}, {l.org} ({l.years})</li>)}</ul>
+      <section>
+        <h3>Leadership and volunteering</h3>
+        <ul class="txt">{leadership.map((l) => <li>{l.role}, {l.org} ({l.years})</li>)}</ul>
+      </section>
     </article>
-  </section>
+  </div>
 </Base>
 
 <style>
-  .resume { max-width: 56rem; }
-  .r-head { text-align: center; padding-bottom: 1rem; }
-  .r-head h2 { font-size: var(--step-3); margin-bottom: 0.5rem; }
-  .r-head p { margin: 0.2rem 0; }
-  .accent { color: var(--accent); font-weight: 500; }
+  .actions { margin-top: 1.5rem; align-items: center; }
+  .resume { max-width: 54rem; padding: clamp(1.5rem, 5vw, 3.25rem); }
+  .r-head { text-align: center; padding-bottom: 1.5rem; margin-bottom: 0.5rem; border-bottom: 1px solid var(--line); }
+  .r-head h2 { font-size: clamp(1.6rem, 3.5vw, 2.1rem); letter-spacing: -0.035em; }
+  .role { margin: 0.5rem 0 0.4rem; color: var(--ink-2); font-size: 0.95rem; }
+  .contact { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3rem 1.1rem; margin: 0; }
+  .contact a:hover { color: var(--accent); }
   h3 {
-    font-size: var(--step-1); color: var(--accent);
-    border-bottom: 1px solid var(--line); padding-bottom: 0.3rem; margin: 2rem 0 0.9rem;
+    font-family: var(--mono); font-size: 0.72rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--accent); margin: 1.75rem 0 0.75rem;
   }
-  h4 { font-family: var(--font-body); font-size: 1.02rem; font-weight: 600; letter-spacing: 0; }
+  h4 { font-size: 1rem; letter-spacing: -0.01em; }
+  .txt { color: var(--ink-2); font-size: 0.93rem; }
+  ul.txt { padding-left: 1.1rem; }
+  ul.txt li + li { margin-top: 0.35rem; }
   .r-line { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; align-items: baseline; }
-  .r-org { margin: 0.15rem 0 0.6rem; }
+  .r-org { margin: 0.1rem 0 0.6rem; }
   .r-role + .r-role { margin-top: 1.4rem; }
   .r-skills { margin: 0; }
-  .r-skills > div { margin-bottom: 0.5rem; }
+  .r-skills > div { margin-bottom: 0.45rem; font-size: 0.93rem; }
   .r-skills dt { display: inline; font-weight: 600; }
   .r-skills dt::after { content: ': '; }
-  .r-skills dd { display: inline; margin: 0; color: var(--ink-soft); }
+  .r-skills dd { display: inline; margin: 0; color: var(--ink-2); }
   @media print {
-    .resume { border: 0; padding: 0; max-width: none; }
-    h3 { color: #1f3a68; margin-top: 1rem; }
-    .accent { color: #000; }
+    .resume { max-width: none; }
+    h3 { color: #1f3a68; }
+    .txt, .r-skills dd, .role { color: #222; }
   }
 </style>
 
 <script>
   document.getElementById('print')?.addEventListener('click', () => window.print());
+  document.getElementById('share')?.addEventListener('click', async () => {
+    const status = document.getElementById('share-status')!;
+    const url = location.href;
+    try {
+      if (navigator.share) await navigator.share({ title: document.title, url });
+      else { await navigator.clipboard.writeText(url); status.textContent = 'Link copied'; }
+    } catch { /* share dismissed */ }
+  });
 </script>

@@ -1,70 +1,64 @@
 ---
 import { profile } from '../data/profile';
+const rows = [
+  { k: 'Email', v: profile.email, href: `mailto:${profile.email}`, copy: profile.email },
+  { k: 'Phone', v: profile.phone, href: profile.phoneHref, copy: profile.phone },
+  { k: 'LinkedIn', v: 'in/emshossain', href: profile.linkedin, open: true },
+  { k: 'GitHub', v: 'emtioushossain', href: profile.github, open: true },
+];
 ---
-<section class="section" id="contact" aria-labelledby="contact-h">
-  <div class="wrap contact">
+<section class="card span-6 contact reveal" style="--d:12" id="contact" aria-labelledby="contact-h">
+  <p class="card-label">Contact</p>
+  <div class="cgrid">
     <div>
       <h2 id="contact-h">Let's talk.</h2>
-      <p class="muted lede">Open to product management roles in AI, data and analytics SaaS. I'm based in {profile.location} ({profile.tzLabel}) and work with global teams.</p>
+      <p class="muted">Hiring for product management in AI, data or analytics SaaS, or building a team that needs one? Email is the fastest way to reach me.</p>
+      <p class="faint">Based in {profile.location} ({profile.tzLabel}), working with global teams.</p>
+      <div class="btn-row">
+        <a class="btn" href={profile.resumePdf} download>Résumé (PDF)</a>
+        <a class="btn btn-ghost" href="/resume/">View online</a>
+      </div>
     </div>
-    <dl class="channels">
-      <div>
-        <dt>Email</dt>
-        <dd><a href={`mailto:${profile.email}`}>{profile.email}</a> <button class="copy" type="button" data-copy={profile.email}>Copy</button></dd>
-      </div>
-      <div>
-        <dt>Phone</dt>
-        <dd><a href={profile.phoneHref}>{profile.phone}</a> <button class="copy" type="button" data-copy={profile.phone}>Copy</button></dd>
-      </div>
-      <div>
-        <dt>LinkedIn</dt>
-        <dd><a href={profile.linkedin} rel="me noopener" target="_blank">{profile.linkedinLabel}</a></dd>
-      </div>
-      <div>
-        <dt>GitHub</dt>
-        <dd><a href={profile.github} rel="me noopener" target="_blank">{profile.githubLabel}</a></dd>
-      </div>
-      <div>
-        <dt>Résumé</dt>
-        <dd><a href={profile.resumePdf} download>Download PDF</a></dd>
-      </div>
+    <dl class="table">
+      {rows.map((r) => (
+        <div>
+          <dt>{r.k}</dt>
+          <dd><a href={r.href} target={r.open ? '_blank' : undefined} rel={r.open ? 'me noopener' : undefined}>{r.v}</a></dd>
+          <dd class="act">
+            {r.copy
+              ? <button class="btn btn-ghost btn-sm" type="button" data-copy={r.copy} aria-label={`Copy ${r.k.toLowerCase()}`}>Copy</button>
+              : <a class="btn btn-ghost btn-sm" href={r.href} target="_blank" rel="me noopener" aria-label={`Open ${r.k}`}>Open ↗</a>}
+          </dd>
+        </div>
+      ))}
     </dl>
   </div>
 </section>
 
 <style>
-  .contact { display: grid; grid-template-columns: 1fr 1.2fr; gap: 2.5rem 4rem; }
-  h2 { font-size: var(--step-4); margin-bottom: 1rem; }
-  .lede { font-size: var(--step-1); line-height: 1.45; max-width: 32ch; }
-  .channels { margin: 0; border-top: 1px solid var(--line); }
-  .channels > div {
-    display: grid; grid-template-columns: 7rem 1fr; gap: 1rem;
-    padding: 0.9rem 0; border-bottom: 1px solid var(--line); align-items: baseline;
-  }
-  dt { color: var(--ink-faint); font-size: 0.93rem; }
-  dd { margin: 0; display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: baseline; overflow-wrap: anywhere; }
-  .copy {
-    font: inherit; font-size: var(--step--1); color: var(--ink-soft);
-    background: transparent; border: 1px solid var(--line); border-radius: var(--radius-s);
-    padding: 0.15em 0.6em; cursor: pointer;
-  }
-  .copy:hover { color: var(--ink); border-color: var(--ink-faint); }
+  .cgrid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 2rem 3rem; align-items: start; }
+  h2 { font-size: clamp(1.8rem, 3.5vw, 2.3rem); letter-spacing: -0.035em; margin-bottom: 0.75rem; }
+  .muted { max-width: 30rem; }
+  .btn-row { margin-top: 1.25rem; }
+  .table { margin: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .table > div { display: grid; grid-template-columns: 5.5rem 1fr auto; gap: 1rem; align-items: center; padding: 0.7rem 0.9rem; }
+  .table > div + div { border-top: 1px solid var(--line); }
+  dt { font-size: 0.8rem; color: var(--ink-4); }
+  dd { margin: 0; font-size: 0.93rem; overflow-wrap: anywhere; }
+  dd a:hover { color: var(--accent); }
   @media (max-width: 760px) {
-    .contact { grid-template-columns: 1fr; }
-    .channels > div { grid-template-columns: 1fr; gap: 0.2rem; }
+    .cgrid { grid-template-columns: 1fr; }
+    .table > div { grid-template-columns: 1fr auto; }
+    dt { grid-column: 1 / -1; }
   }
 </style>
 
 <script>
   document.querySelectorAll<HTMLButtonElement>('button[data-copy]').forEach((btn) => {
     btn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(btn.dataset.copy!);
-        btn.textContent = 'Copied';
-      } catch {
-        btn.textContent = 'Copy failed';
-      }
-      setTimeout(() => (btn.textContent = 'Copy'), 1800);
+      try { await navigator.clipboard.writeText(btn.dataset.copy!); btn.textContent = 'Copied'; }
+      catch { btn.textContent = 'Failed'; }
+      setTimeout(() => (btn.textContent = 'Copy'), 1600);
     });
   });
 </script>

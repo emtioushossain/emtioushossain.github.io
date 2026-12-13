@@ -1,29 +1,25 @@
 ---
 import type { Product } from '../data/profile';
-interface Props { product: Product; }
-const { product: p } = Astro.props;
+interface Props { product: Product; color: string; }
+const { product: p, color } = Astro.props;
 ---
-<article class="product" data-categories={p.categories.join('|')}>
-  <p class="kind">{p.kind}</p>
-  <h3>{p.name}</h3>
+<article class="card product" data-categories={p.categories.join('|')} style={`--c:${color}`}>
+  <p class="card-label">{p.kind}</p>
+  <h2>{p.name}</h2>
   <p class="text">{p.text}</p>
   {p.metric && <p class="metric">{p.metric}</p>}
-  <p class="ctx faint">{p.context}</p>
+  <ul class="chips">{p.categories.map((c) => <li><span class="chip">{c}</span></li>)}</ul>
+  <p class="card-foot faint">{p.context}</p>
 </article>
 
 <style>
-  .product {
-    display: flex; flex-direction: column;
-    padding: 1.5rem 1.5rem 1.25rem;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-top: 3px solid var(--accent);
-    border-radius: 4px var(--radius-s) var(--radius-s) var(--radius-s);
-  }
   .product[hidden] { display: none; }
-  .kind { color: var(--accent); font-size: var(--step--1); font-weight: 500; margin-bottom: 0.4rem; }
-  h3 { font-size: var(--step-1); margin-bottom: 0.6rem; }
-  .text { color: var(--ink-soft); font-size: 0.97rem; flex: 1; }
-  .metric { font-weight: 600; margin-bottom: 0.6rem; }
-  .ctx { margin: 0; padding-top: 0.75rem; border-top: 1px solid var(--line); }
+  .product .card-label::before { background: var(--c); }
+  h2 { font-size: 1.2rem; letter-spacing: -0.025em; margin-bottom: 0.6rem; }
+  .text { color: var(--ink-3); font-size: 0.92rem; flex: 1; }
+  .metric {
+    font-size: 0.88rem; font-weight: 500; border-left: 2px solid var(--c);
+    padding-left: 0.75rem; margin-bottom: 1rem;
+  }
+  .card-foot { margin-bottom: 0; }
 </style>

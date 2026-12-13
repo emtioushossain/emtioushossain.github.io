@@ -1,34 +1,29 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
 import { skillGroups } from '../data/profile';
-const slug = (s: string) => 'g-' + s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-const total =skillGroups.reduce((n, g) => n + g.items.length, 0);
+const total = skillGroups.reduce((n, g) => n + g.items.length, 0);
+const colors = ['var(--accent)', 'var(--c2)', 'var(--c3)', 'var(--c4)', 'var(--c1)'];
+const spans = ['span-4', 'span-2', 'span-3', 'span-3', 'span-6'];
 ---
 <Base title="Skills" description="Product management, AI and data, delivery and leadership, tools and technical skills.">
-  <header class="wrap page-head">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Skills</nav>
-    <h1>Product craft on an engineering foundation.</h1>
-    <p class="lede">{total} skills in {skillGroups.length} groups, from discovery and roadmaps to the code I used to write.</p>
-  </header>
-  <section class="section">
-    <div class="wrap groups">
-      {skillGroups.map((g) => (
-        <section class="group" aria-labelledby={slug(g.name)}>
-          <div class="g-head">
-            <h2 id={slug(g.name)}>{g.name}</h2>
-            <p class="faint">{g.note} {g.items.length} skills.</p>
-          </div>
-          <ul class="tags">{g.items.map((s) => <li><span class="tag">{s}</span></li>)}</ul>
+  <div class="wrap page">
+    <PageHead crumb="Skills" eyebrow="Skills" title="Product craft, engineering roots."
+      lede={`${total} skills in ${skillGroups.length} groups, from discovery and roadmaps to the code I used to write.`} />
+    <div class="bento">
+      {skillGroups.map((g, i) => (
+        <section class:list={['card', spans[i], 'reveal']} style={`--c:${colors[i]};--d:${i + 1}`}>
+          <p class="card-label">{g.name} <span class="end mono">{g.items.length}</span></p>
+          <p class="note">{g.note}</p>
+          <ul class="chips">{g.items.map((s) => <li><span class="chip">{s}</span></li>)}</ul>
         </section>
       ))}
     </div>
-  </section>
+  </div>
 </Base>
 
 <style>
-  .group { display: grid; grid-template-columns: minmax(0, 18rem) 1fr; gap: 1rem 3rem; padding: 2rem 0; border-top: 1px solid var(--line); }
-  .group:first-child { border-top: 0; padding-top: 0; }
-  .group h2 { font-size: var(--step-2); margin-bottom: 0.4rem; }
-  .group .tag { font-size: 0.93rem; }
-  @media (max-width: 760px) { .group { grid-template-columns: 1fr; } }
+  .card-label::before { background: var(--c) !important; }
+  .note { font-size: 1.05rem; font-weight: 500; letter-spacing: -0.01em; margin-bottom: 1rem; }
+  .chip { font-size: 0.82rem; }
 </style>

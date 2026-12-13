@@ -1,58 +1,67 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
 import Roadmap from '../components/Roadmap.astro';
 import { profile } from '../data/profile';
+const rails = ['c1', 'c2', 'c3', 'c4', 'c5'];
 ---
 <Base title="About" description={profile.summary}>
-  <header class="wrap page-head">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / About</nav>
-    <h1>I build AI products the way I used to build software: carefully.</h1>
-    <p class="lede">{profile.intro}</p>
-  </header>
+  <div class="wrap page">
+    <PageHead crumb="About" eyebrow="About" title="AI products, built with an engineer's care."
+      lede={profile.intro} />
 
-  <section class="section">
-    <div class="wrap two">
-      <div class="prose">
-        <h2>Summary</h2>
-        <p>{profile.summary}</p>
-        <p>{profile.summaryExtra}</p>
-      </div>
-      <div class="prose">
-        <h2>From engineer to product leader</h2>
-        <p>I started in 2016 as a full-stack software engineer at mPower Social Enterprises. There I built 10+ SaaS web applications for UNICEF, BRAC and UNDP, including a national health survey used in 64 districts.</p>
-        <p>In 2019 I moved to BRAC's head office as a Technical Project Manager and owned end-to-end delivery of web and mobile applications, from discovery to iteration.</p>
-        <p>Since December 2022 I've led 9 global Scrum teams at Streams Tech building AI, data and analytics SaaS products for IQVIA and its life sciences clients. I own the product roadmap and backlog with engineering, UX/UI and data leads.</p>
-      </div>
+    <div class="bento">
+      <article class="card span-4 reveal" style="--d:1">
+        <p class="card-label">Summary</p>
+        <p class="body">{profile.summary}</p>
+        <p class="body muted">{profile.summaryExtra}</p>
+      </article>
+
+      <article class="card span-2 reveal" style="--d:2">
+        <p class="card-label">Credentials</p>
+        <ul class="creds">
+          <li><strong>CSPO</strong><span class="faint">Certified Scrum Product Owner, Scrum Alliance</span></li>
+          <li><strong>CSM</strong><span class="faint">Certified ScrumMaster, Scrum Alliance</span></li>
+          <li><strong>PMP</strong><span class="faint">Project Management Professional, PMI</span></li>
+        </ul>
+      </article>
+
+      <article class="card span-6 reveal" style="--d:3">
+        <p class="card-label">From engineer to product leader</p>
+        <Roadmap />
+        <div class="story">
+          <p>I started in 2016 as a full-stack software engineer at mPower Social Enterprises, building 10+ SaaS web applications for UNICEF, BRAC and UNDP, including a national health survey used in 64 districts.</p>
+          <p>In 2019 I moved to BRAC's head office as a Technical Project Manager and owned end-to-end delivery of web and mobile applications, from discovery to iteration.</p>
+          <p>Since December 2022 I've led 9 global Scrum teams at Streams Tech building AI, data and analytics SaaS products for IQVIA and its life sciences clients, owning the roadmap and backlog with engineering, UX/UI and data leads.</p>
+        </div>
+      </article>
+
+      <article class="card span-6 reveal" style="--d:4">
+        <p class="card-label">What I focus on</p>
+        <div class="focus">
+          {profile.focus.map((f, i) => (
+            <div class:list={['rail', rails[i]]}>
+              <h2>{f.title}</h2>
+              <p class="faint">{f.text}</p>
+            </div>
+          ))}
+        </div>
+      </article>
     </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap"><Roadmap /></div>
-  </section>
-
-  <section class="section" aria-labelledby="focus-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="focus-h">What I focus on</h2>
-        <p>The parts of product work I care most about.</p>
-      </div>
-      <dl class="focus">
-        {profile.focus.map((f) => (
-          <div><dt>{f.title}</dt><dd>{f.text}</dd></div>
-        ))}
-      </dl>
-    </div>
-  </section>
+  </div>
 </Base>
 
 <style>
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 4rem; }
-  .two h2 { font-size: var(--step-2); margin-bottom: 1rem; }
-  .focus { margin: 0; }
-  .focus > div { display: grid; grid-template-columns: minmax(0, 18rem) 1fr; gap: 0.5rem 3rem; padding: 1.25rem 0; border-top: 1px solid var(--line); }
-  .focus dt { font-family: var(--font-display); font-size: var(--step-1); font-weight: 650; }
-  .focus dd { margin: 0; color: var(--ink-soft); max-width: var(--measure); }
-  @media (max-width: 760px) {
-    .two, .focus > div { grid-template-columns: 1fr; }
-  }
+  .body { font-size: 1.02rem; color: var(--ink-2); max-width: 44rem; }
+  .creds { list-style: none; display: flex; flex-direction: column; gap: 0.9rem; }
+  .creds li { display: flex; flex-direction: column; gap: 0.1rem; padding-bottom: 0.9rem; border-bottom: 1px dashed var(--line); }
+  .creds li:last-child { border: 0; padding: 0; }
+  .creds strong { font-size: 1.3rem; letter-spacing: -0.03em; }
+  .story { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px dashed var(--line); }
+  .story p { color: var(--ink-3); font-size: 0.9rem; margin: 0; }
+  .focus { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.25rem; }
+  .focus h2 { font-size: 0.98rem; margin-bottom: 0.4rem; letter-spacing: -0.015em; }
+  .focus p { margin: 0; line-height: 1.5; }
+  @media (max-width: 960px) { .focus { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) { .story, .focus { grid-template-columns: 1fr; } }
 </style>

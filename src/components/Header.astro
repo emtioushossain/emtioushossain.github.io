@@ -3,13 +3,11 @@ import { nav, profile } from '../data/profile';
 const path = Astro.url.pathname.replace(/\/?$/, '/');
 ---
 <header class="site-header">
-  <div class="wrap bar">
+  <div class="bar">
     <a class="brand" href="/" aria-label={`${profile.name}, home`}>
-      <span class="mono" aria-hidden="true">{profile.initials}</span>
-      <span class="brand-name">{profile.shortName}</span>
+      <span class="logo" aria-hidden="true">{profile.initials}</span>
+      <span>{profile.shortName}</span>
     </a>
-
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
 
     <nav id="site-nav" class="nav" aria-label="Main">
       <ul>
@@ -17,70 +15,78 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
           <li><a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a></li>
         ))}
       </ul>
-      <div class="tools">
-        <span class="clock" title={`Local time in ${profile.location}`}>
-          Dhaka <time id="clock" data-tz={profile.timezone}></time>
-        </span>
-        <button class="theme-btn" type="button" aria-label="Switch to dark theme">
-          <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20.3 15.4A8.5 8.5 0 0 1 8.6 3.7 8.5 8.5 0 1 0 20.3 15.4Z"/></svg>
-          <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
-        </button>
-      </div>
     </nav>
+
+    <div class="tools">
+      <span class="clock" title={`Local time in ${profile.location}`}>
+        <span class="muted-l">Dhaka</span> <time id="clock" data-tz={profile.timezone}></time>
+      </span>
+      <button class="icon-btn kbd-btn" type="button" data-open-palette aria-label="Search and quick actions (Ctrl K)">
+        <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <kbd>⌘K</kbd>
+      </button>
+      <button class="icon-btn theme-btn" type="button" aria-label="Switch to dark theme">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17Z" fill="currentColor"/></svg>
+      </button>
+      <a class="btn btn-sm cta" href={profile.resumePdf} download>
+        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Résumé
+      </a>
+      <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
   </div>
 </header>
 
 <style>
   .site-header {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    background: color-mix(in srgb, var(--paper) 88%, transparent);
-    backdrop-filter: blur(10px);
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: saturate(1.4) blur(12px);
+    -webkit-backdrop-filter: saturate(1.4) blur(12px);
     border-bottom: 1px solid var(--line);
   }
-  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; }
-  .brand { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--ink); text-decoration: none; font-weight: 600; }
-  .mono {
-    display: grid; place-items: center;
-    width: 2rem; height: 2rem; border-radius: 8px;
-    background: var(--accent); color: var(--paper);
-    font-family: var(--font-display); font-size: 0.85rem; font-weight: 700;
+  .bar { display: flex; align-items: center; gap: 2rem; min-height: 3.5rem; padding-inline: clamp(1rem, 3vw, 2rem); }
+  .brand { display: inline-flex; align-items: center; gap: 0.55rem; font-weight: 600; font-size: 0.95rem; letter-spacing: -0.01em; }
+  .logo {
+    display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 8px;
+    background: linear-gradient(135deg, #1463ff, #7c3aed); color: #fff;
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.02em;
   }
-  .nav { display: flex; align-items: center; gap: 1.75rem; }
-  .nav ul { display: flex; gap: 1.4rem; list-style: none; margin: 0; padding: 0; }
-  .nav li { margin: 0; }
-  .nav a { color: var(--ink-soft); text-decoration: none; font-size: 0.95rem; }
-  .nav a:hover, .nav a[aria-current='page'] { color: var(--ink); }
-  .nav a[aria-current='page'] { box-shadow: inset 0 -2px 0 var(--accent); }
-  .tools { display: flex; align-items: center; gap: 0.9rem; }
-  .clock { font-size: var(--step--1); color: var(--ink-faint); font-variant-numeric: tabular-nums; }
-  .theme-btn, .menu-btn {
-    font: inherit; color: var(--ink); background: transparent;
-    border: 1px solid var(--line); border-radius: var(--radius-s); cursor: pointer;
+  .nav ul { display: flex; gap: 0.25rem; list-style: none; }
+  .nav a { display: block; padding: 0.35rem 0.7rem; border-radius: 8px; font-size: 0.9rem; color: var(--ink-2); }
+  .nav a:hover { background: var(--card); color: var(--ink); }
+  .nav a[aria-current='page'] { background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+  .tools { margin-left: auto; display: flex; align-items: center; gap: 0.5rem; }
+  .clock { font-size: 0.85rem; color: var(--ink-2); font-variant-numeric: tabular-nums; margin-right: 0.4rem; white-space: nowrap; }
+  .muted-l { color: var(--ink-4); }
+  .icon-btn {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    height: 2rem; min-width: 2rem; justify-content: center; padding: 0 0.5rem;
+    font: inherit; color: var(--ink-3); background: transparent;
+    border: 1px solid transparent; border-radius: 8px; cursor: pointer;
   }
-  .theme-btn { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; }
-  .theme-btn:hover, .menu-btn:hover { border-color: var(--ink-faint); }
-  .i-sun { display: none; }
-  :global([data-theme='dark']) .i-sun { display: block; }
-  :global([data-theme='dark']) .i-moon { display: none; }
-  .menu-btn { display: none; padding: 0.4rem 0.8rem; font-size: 0.95rem; }
+  .icon-btn:hover { background: var(--card); color: var(--ink); border-color: var(--line); }
+  kbd { font-family: var(--mono); font-size: 0.72rem; color: var(--ink-4); }
+  .menu-btn { display: none; }
 
-  @media (max-width: 860px) {
-    .menu-btn { display: inline-block; }
-    .nav {
-      display: none;
-      position: absolute; inset: 4rem 0 auto 0;
-      flex-direction: column; align-items: stretch; gap: 1rem;
-      padding: 1rem 1.25rem 1.5rem;
-      background: var(--paper); border-bottom: 1px solid var(--line);
-    }
-    .nav.open { display: flex; }
-    .nav ul { flex-direction: column; gap: 0.2rem; }
-    .nav a { display: block; padding: 0.55rem 0; font-size: 1.05rem; }
-    .nav a[aria-current='page'] { box-shadow: none; color: var(--accent); }
-    .tools { justify-content: space-between; }
+  @media (max-width: 900px) {
+    .clock { display: none; }
   }
+  @media (max-width: 760px) {
+    .bar { gap: 0.75rem; }
+    .kbd-btn kbd { display: none; }
+    .menu-btn { display: inline-flex; }
+    .nav {
+      display: none; position: absolute; inset: 3.5rem 0 auto 0;
+      padding: 0.75rem 1rem 1rem; background: var(--bg); border-bottom: 1px solid var(--line);
+    }
+    .nav.open { display: block; }
+    .nav ul { flex-direction: column; }
+    .nav a { padding: 0.7rem 0.75rem; font-size: 1rem; }
+  }
+  @media (max-width: 420px) { .cta { display: none; } }
 </style>
 
 <script>
@@ -89,24 +95,26 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
   const label = () =>
     themeBtn.setAttribute('aria-label', root.dataset.theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
   label();
-  themeBtn.addEventListener('click', () => {
+  const toggleTheme = () => {
     root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
     localStorage.setItem('theme', root.dataset.theme);
     label();
-  });
+  };
+  themeBtn.addEventListener('click', toggleTheme);
+  document.addEventListener('toggle-theme', toggleTheme);
 
   const menuBtn = document.querySelector<HTMLButtonElement>('.menu-btn')!;
   const nav = document.getElementById('site-nav')!;
   menuBtn.addEventListener('click', () => {
     const open = nav.classList.toggle('open');
     menuBtn.setAttribute('aria-expanded', String(open));
-    menuBtn.textContent = open ? 'Close' : 'Menu';
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   });
 
   const clock = document.getElementById('clock');
   if (clock) {
-    const fmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: clock.dataset.tz });
-    const tick = () => (clock.textContent = fmt.format(new Date()));
+    const fmt = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: clock.dataset.tz });
+    const tick = () => (clock.textContent = fmt.format(new Date()).toLowerCase().replace(' ', ''));
     tick();
     setInterval(tick, 30_000);
   }
