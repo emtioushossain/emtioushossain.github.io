@@ -1,0 +1,99 @@
+<div id="cw" class="no-print">
+  <button id="cw-toggle" aria-label="Chat with my AI assistant">💬</button>
+  <div id="cw-panel" hidden>
+    <div id="cw-head">
+      <span>Ask about Emtious</span>
+      <button id="cw-close" aria-label="Close">✕</button>
+    </div>
+    <div id="cw-msgs"></div>
+    <form id="cw-form">
+      <input id="cw-input" placeholder="Ask a question…" autocomplete="off" maxlength="500" />
+      <button type="submit" id="cw-send">Send</button>
+    </form>
+  </div>
+</div>
+
+<!-- Global because the message bubbles are created in JS, where Astro's scoped styles don't reach. -->
+<style is:global>
+  #cw { position: fixed; right: 20px; bottom: 20px; z-index: 9999; font-family: inherit; }
+  #cw-toggle { width: 56px; height: 56px; border-radius: 50%; border: none; font-size: 24px;
+               background: #f97316; color: #fff; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
+  #cw-panel { position: absolute; right: 0; bottom: 70px; width: 340px; max-width: calc(100vw - 40px);
+              height: 460px; max-height: 70vh; background: #fff; color: #111; border-radius: 12px;
+              display: flex; flex-direction: column; box-shadow: 0 8px 24px rgba(0,0,0,.25); overflow: hidden; }
+  #cw-panel[hidden] { display: none; }
+  #cw-head { padding: 12px 14px; font-weight: 600; background: #f97316; color: #fff;
+             display: flex; justify-content: space-between; align-items: center; }
+  #cw-close { background: none; border: none; color: #fff; font-size: 16px; cursor: pointer; }
+  #cw-msgs { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .cw-m { padding: 8px 12px; border-radius: 10px; max-width: 85%; white-space: pre-wrap;
+          font-size: 14px; line-height: 1.4; }
+  .cw-user { align-self: flex-end; background: #f97316; color: #fff; }
+  .cw-bot { align-self: flex-start; background: #f1f1f1; color: #111; }
+  #cw-form { display: flex; border-top: 1px solid #eee; }
+  #cw-input { flex: 1; min-width: 0; padding: 12px; border: none; outline: none; font-size: 14px; background: #fff; color: #111; }
+  #cw-send { padding: 0 16px; border: none; background: #f97316; color: #fff; cursor: pointer; font-weight: 600; }
+  #cw-send:disabled { opacity: .6; cursor: default; }
+</style>
+
+<script>
+  const API = "https://portfolio-agent.emtious16.workers.dev";
+
+  const panel = document.getElementById("cw-panel");
+  const msgs = document.getElementById("cw-msgs");
+  const form = document.getElementById("cw-form");
+  const input = document.getElementById("cw-input");
+  const send = document.getElementById("cw-send");
+  const history = [];
+
+  function add(text, who) {
+    const d = document.createElement("div");
+    d.className = "cw-m " + (who === "user" ? "cw-user" : "cw-bot");
+    d.textContent = text;
+    msgs.appendChild(d);
+    msgs.scrollTop = msgs.scrollHeight;
+    return d;
+  }
+
+  function toggle() {
+    panel.hidden = !panel.hidden;
+    if (!panel.hidden) {
+      if (!msgs.children.length)
+        add("Hi! 👋 Ask me anything about Emtious — his experience, projects, or skills.", "bot");
+      input.focus();
+    }
+  }
+
+  document.getElementById("cw-toggle").addEventListener("click", toggle);
+  document.getElementById("cw-close").addEventListener("click", toggle);
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const q = input.value.trim();
+    if (!q || send.disabled) return;
+    input.value = "";
+    send.disabled = true;
+    add(q, "user");
+    history.push({ role: "user", content: q });
+    const thinking = add("Thinking…", "bot");
+    try {
+      const r = await fetch(API, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: history }),
+      });
+      const data = await r.json();
+      if (data.reply) {
+        thinking.textContent = data.reply;
+        history.push({ role: "assistant", content: data.reply });
+      } else {
+        thinking.textContent = "Sorry, something went wrong. Please try again.";
+      }
+    } catch {
+      thinking.textContent = "Sorry, I couldn't connect. Please try again.";
+    } finally {
+      send.disabled = false;
+      msgs.scrollTop = msgs.scrollHeight;
+    }
+  });
+</script>
