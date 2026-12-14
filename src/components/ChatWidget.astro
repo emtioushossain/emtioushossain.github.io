@@ -28,6 +28,7 @@ const data = {
       <textarea id="cw-input" rows="1" aria-label="Your question"></textarea>
       <button type="submit" id="cw-send">Send</button>
     </form>
+    <p id="cw-note">AI answers can be wrong. Questions are logged to improve them.</p>
   </section>
 </div>
 
@@ -56,6 +57,9 @@ const data = {
           overflow-wrap: anywhere; font-size: 14px; line-height: 1.5; }
   .cw-user { align-self: flex-end; background: var(--accent); color: var(--accent-ink); border-bottom-right-radius: 4px; }
   .cw-bot { align-self: flex-start; background: var(--accent-soft); color: var(--ink); border-bottom-left-radius: 4px; }
+  .cw-m a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  .cw-typing { color: var(--ink-3); }
+  #cw-note { margin: 0; padding: 0 12px 8px; font-size: 11.5px; color: var(--ink-3); text-align: center; }
   .cw-src { display: block; margin-top: 4px; font-size: 12px; color: var(--ink-3); }
   #cw-sugg { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 12px; }
   #cw-sugg .chip { text-align: left; font-size: 12.5px; padding: 0.4em 0.7em; }
@@ -74,12 +78,12 @@ const data = {
 <script>
   // Open the chat from anywhere with [data-ask]: "" opens it, "fit" starts the role check,
   // anything else is asked as a question. Scripts can dispatch an "ask" event instead.
-  type Msg = { role: 'user' | 'assistant'; content: string; src?: string; local?: boolean };
+  type Msg = { role: 'user' | 'assistant'; content: string; src?: string; local?: boolean }; // local: shown, but not sent to the model
 
   const API = 'https://portfolio-agent.emtious16.workers.dev';
   const STORE = 'cw-chat';
   const HELLO = "Hi! 👋 Ask me anything about Emtious: experience, products or skills. Or paste a job description to check the fit.";
-  const FIT_ASK = "Paste the job description and I'll look for the skills on Emtious's résumé. It's checked here in your browser and isn't sent anywhere.";
+  const FIT_ASK = "Paste the job description and I'll compare it with Emtious's résumé: strong matches, partial ones and what isn't shown. The text is sent to the AI, so leave out anything confidential.";
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const toggleBtn = $<HTMLButtonElement>('cw-toggle');
@@ -103,10 +107,26 @@ const data = {
   try { msgs = JSON.parse(sessionStorage.getItem(STORE) || '[]'); } catch { /* storage blocked */ }
   const save = () => { try { sessionStorage.setItem(STORE, JSON.stringify(msgs)); } catch { /* storage blocked */ } };
 
+  // Emails and links become clickable. Built as nodes, so a reply can't inject HTML.
+  function linkify(el: HTMLElement, text: string) {
+    let last = 0;
+    for (const m of text.matchAll(/https?:\/\/[^\s)]+|(?:linkedin|github)\.com\/[^\s)]+|[\w.+-]+@[\w-]+\.[\w.]+/g)) {
+      const t = m[0].replace(/[.,;:]+$/, '');
+      const a = document.createElement('a');
+      a.textContent = t;
+      if (/^https?:/.test(t)) a.href = t;
+      else a.href = t.includes('@') ? `mailto:${t}` : `https://${t}`;
+      if (!a.href.startsWith('mailto:') && new URL(a.href).origin !== location.origin) { a.target = '_blank'; a.rel = 'noopener'; }
+      el.append(text.slice(last, m.index), a);
+      last = m.index + t.length;
+    }
+    el.append(text.slice(last));
+  }
+
   function bubble(m: Msg) {
     const d = document.createElement('div');
     d.className = `cw-m ${m.role === 'user' ? 'cw-user' : 'cw-bot'}`;
-    d.textContent = m.content;
+    linkify(d, m.content);
     if (m.src) {
       const s = document.createElement('span');
       s.className = 'cw-src';
@@ -138,7 +158,7 @@ const data = {
   }
   function setFit(on: boolean) {
     fit = on;
-    input.maxLength = on ? 12000 : 500;
+    input.maxLength = on ? 8000 : 500;
     input.placeholder = on ? 'Paste the job description…' : 'Ask a question…';
   }
   function grow() { input.style.height = 'auto'; input.style.height = `${input.scrollHeight + 2}px`; }
@@ -171,7 +191,7 @@ const data = {
     'Data-Driven Decision Making': ['data driven'],
   };
 
-  // Which résumé skills does a job description mention? A plain word match, no model involved.
+  // Backup for the role check when the AI can't answer: a plain word match in the browser.
   function checkFit(jd: string) {
     const norm = (s: string) => ` ${s.toLowerCase().replace(/[^a-z0-9+#]+/g, ' ').trim()} `;
     const text = norm(jd);
@@ -182,40 +202,57 @@ const data = {
     // "Go-to-Market (GTM)" counts if either name appears
     const found = data.skills.filter((s) => [...s.split(/[()]/), ...(ALIAS[s] ?? [])].some((part) => part.trim() && has(part)));
     return found.length
-      ? `This description mentions ${found.length} ${found.length === 1 ? 'skill' : 'skills'} from Emtious's résumé:\n\n${found.join(', ')}\n\nThis is a keyword match, so it doesn't judge years, seniority or domain. To talk through the role, email ${data.email}.`
-      : `I didn't find any of Emtious's résumé skills named in that text. This is only a keyword match, so if the role looks relevant, email ${data.email}.`;
+      ? `The AI check isn't available right now, so here is a keyword match instead. This description mentions ${found.length} ${found.length === 1 ? 'skill' : 'skills'} from Emtious's résumé:\n\n${found.join(', ')}\n\nIt doesn't judge years, seniority or domain. To talk through the role, email ${data.email}.`
+      : `The AI check isn't available right now, and a keyword match found none of Emtious's résumé skills in that text. If the role looks relevant, email ${data.email}.`;
   }
+
+  // Ask the Worker. Returns '' when there is no usable answer.
+  async function model(messages: Pick<Msg, 'role' | 'content'>[], mode: 'chat' | 'fit') {
+    busy = send.disabled = true;
+    const mine = chat;
+    const thinking = bubble({ role: 'assistant', content: mode === 'fit' ? 'Comparing with the résumé…' : 'Thinking…' });
+    thinking.classList.add('cw-typing');
+    let reply = '', limited = false;
+    try {
+      const r = await fetch(API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ mode, messages }),
+        signal: AbortSignal.timeout(60_000),
+      });
+      limited = r.status === 429;
+      const res = await r.json();
+      // A Worker without the role check would just chat about the text, so ignore that.
+      if (mode === 'chat' || res.mode === 'fit') reply = res.reply || '';
+    } catch { /* the caller explains */ }
+    if (mine !== chat) return null;
+    thinking.remove();
+    busy = send.disabled = false;
+    return { reply, limited };
+  }
+  const WAIT = 'Too many messages at once. Please wait a minute and try again.';
 
   async function ask(q: string) {
     if (busy || !q) return;
     setFit(false);
     sugg.replaceChildren();
+    add({ role: 'user', content: q });
     const known = data.answers[q];
-    add({ role: 'user', content: q, local: !!known });
-    if (known) return add({ role: 'assistant', content: known, src: "From Emtious's résumé", local: true });
+    if (known) return add({ role: 'assistant', content: known, src: "From Emtious's résumé" });
 
-    busy = send.disabled = true;
-    const mine = chat;
-    const thinking = bubble({ role: 'assistant', content: 'Thinking…' });
-    let reply = '';
-    try {
-      const r = await fetch(API, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        // Recent turns only: a long history leaves the model no room to answer.
-        body: JSON.stringify({ messages: msgs.filter((m) => !m.local).slice(-5).map(({ role, content }) => ({ role, content })) }),
-        signal: AbortSignal.timeout(60_000),
-      });
-      reply = (await r.json()).reply || '';
-    } catch { /* handled below */ }
-    if (mine !== chat) return;
-    thinking.remove();
-    if (reply) add({ role: 'assistant', content: reply });
-    else {
-      msgs[msgs.length - 1].local = true; // don't resend a question that failed
-      add({ role: 'assistant', content: `Sorry, I couldn't answer that one. Try a shorter question, or email ${data.email}.`, local: true });
-    }
-    busy = send.disabled = false;
+    const res = await model(msgs.filter((m) => !m.local).slice(-9).map(({ role, content }) => ({ role, content })), 'chat');
+    if (!res) return;
+    if (res.reply) return add({ role: 'assistant', content: res.reply });
+    msgs[msgs.length - 1].local = true; // don't resend a question that failed
+    add({ role: 'assistant', content: res.limited ? WAIT : `Sorry, I couldn't answer that one. Please try again, or email ${data.email}.`, local: true });
+  }
+
+  async function askFit(jd: string) {
+    setFit(false);
+    add({ role: 'user', content: jd.length > 280 ? `${jd.slice(0, 280)}…` : jd });
+    const res = await model([{ role: 'user', content: jd }], 'fit');
+    if (!res) return;
+    add({ role: 'assistant', content: res.reply || (res.limited ? WAIT : checkFit(jd)) });
   }
 
   function start(q: string, from?: HTMLElement) {
@@ -256,13 +293,23 @@ const data = {
     if (!q || busy) return;
     input.value = '';
     grow();
-    if (fit) {
-      add({ role: 'user', content: q.length > 280 ? `${q.slice(0, 280)}…` : q, local: true });
-      add({ role: 'assistant', content: checkFit(q), local: true });
-      setFit(false);
-    } else ask(q);
+    if (fit) askFit(q);
+    else ask(q);
   });
 
   setFit(false);
   render();
+
+  // Stay open when the visitor moves to another page mid-conversation.
+  const OPEN = 'cw-open';
+  try {
+    if (msgs.length && sessionStorage.getItem(OPEN)) {
+      panel.hidden = false;
+      toggleBtn.setAttribute('aria-expanded', 'true');
+      log.scrollTop = log.scrollHeight;
+    }
+  } catch { /* storage blocked */ }
+  addEventListener('pagehide', () => {
+    try { panel.hidden ? sessionStorage.removeItem(OPEN) : sessionStorage.setItem(OPEN, '1'); } catch { /* storage blocked */ }
+  });
 </script>
