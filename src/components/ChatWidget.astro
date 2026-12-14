@@ -1,110 +1,268 @@
-<div id="cw" class="no-print">
-  <button id="cw-toggle" aria-label="Chat with my AI assistant">
+---
+import { askTopics, skillGroups, profile } from '../data/profile';
+const data = {
+  answers: Object.fromEntries(askTopics.map((t) => [t.q, t.a])),
+  suggestions: askTopics.filter((t) => t.suggest).map((t) => t.q),
+  skills: [...new Set([...skillGroups.flatMap((g) => g.items), ...profile.credentials])],
+  email: profile.email,
+};
+---
+<div id="cw" class="no-print" data-cw={JSON.stringify(data)}>
+  <button id="cw-toggle" type="button" aria-label="Ask the AI assistant" aria-expanded="false" aria-controls="cw-panel">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.2 7.5L3 21l2-5.8A8.4 8.4 0 1 1 21 11.5Z" /><path d="M8.5 11.5h.01M12.5 11.5h.01M16.5 11.5h.01" /></svg>
   </button>
-  <div id="cw-panel" hidden>
+  <section id="cw-panel" role="dialog" aria-labelledby="cw-title" hidden>
     <div id="cw-head">
-      <span>Ask about Emtious</span>
-      <button id="cw-close" aria-label="Close">✕</button>
+      <h2 id="cw-title">Emtious's assistant</h2>
+      <button id="cw-clear" type="button">New chat</button>
+      <button id="cw-expand" class="cw-ico" type="button" aria-label="Expand to full screen" aria-pressed="false">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7" /></svg>
+      </button>
+      <button id="cw-close" class="cw-ico" type="button" aria-label="Close assistant">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
     </div>
-    <div id="cw-msgs"></div>
+    <div id="cw-msgs" role="log" aria-live="polite"></div>
+    <div id="cw-sugg"></div>
     <form id="cw-form">
-      <input id="cw-input" placeholder="Ask a question…" autocomplete="off" maxlength="500" />
+      <textarea id="cw-input" rows="1" aria-label="Your question"></textarea>
       <button type="submit" id="cw-send">Send</button>
     </form>
-  </div>
+  </section>
 </div>
 
-<!-- Global because the message bubbles are created in JS, where Astro's scoped styles don't reach. -->
+<!-- Global because the messages and chips are created in JS, where Astro's scoped styles don't reach. -->
 <style is:global>
-  #cw { position: fixed; right: 20px; bottom: 20px; z-index: 9999; font-family: var(--font); }
+  #cw { position: fixed; right: 20px; bottom: 20px; z-index: 60; font-family: var(--font); }
   #cw button { font-family: inherit; cursor: pointer; }
   #cw-toggle { width: 56px; height: 56px; border-radius: 50%; border: none; display: grid; place-items: center;
                background: var(--accent); color: var(--accent-ink); box-shadow: var(--glow), 0 6px 18px rgb(13 21 38 / .25);
                transition: transform .2s var(--ease); }
   #cw-toggle:hover { transform: translateY(-2px); }
-  #cw-panel { position: absolute; right: 0; bottom: 70px; width: 340px; max-width: calc(100vw - 40px);
-              height: 460px; max-height: 70vh; background: var(--card-solid); color: var(--ink);
+  #cw-panel { position: absolute; right: 0; bottom: 70px; width: 380px; max-width: calc(100vw - 40px);
+              height: 560px; max-height: calc(100dvh - 160px); background: var(--card-solid); color: var(--ink);
               border: 1px solid var(--line-2); border-radius: var(--radius);
               display: flex; flex-direction: column; box-shadow: 0 18px 44px -12px rgb(13 21 38 / .4); overflow: hidden; }
-  #cw-panel[hidden] { display: none; }
-  #cw-head { padding: 12px 10px 12px 16px; font-family: var(--display); font-weight: 600; color: var(--ink);
-             border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
-  #cw-close { width: 32px; height: 32px; border-radius: 50%; background: none; border: none; color: var(--ink-3); font-size: 15px; }
-  #cw-close:hover { background: var(--accent-soft); color: var(--ink); }
-  #cw-msgs { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
-  .cw-m { padding: 8px 12px; border-radius: var(--radius-s); max-width: 85%; white-space: pre-wrap;
-          overflow-wrap: anywhere; font-size: 14px; line-height: 1.45; }
+  #cw-panel[hidden], #cw-sugg:empty { display: none; }
+  #cw-panel.full { position: fixed; inset: 0; width: auto; max-width: none; height: auto; max-height: none; border: 0; border-radius: 0; }
+  #cw-panel.full > * { padding-inline: max(16px, calc(50% - 23rem)); }
+  #cw-head { padding: 10px 10px 10px 16px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 2px; }
+  #cw-title { margin-right: auto; font-size: 1rem; letter-spacing: -0.01em; }
+  #cw-clear { padding: 6px 8px; border: 0; border-radius: 8px; background: none; color: var(--ink-3); font-size: 13px; }
+  #cw-head .cw-ico { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: none; border: none; color: var(--ink-3); }
+  #cw-head button:hover { background: var(--accent-soft); color: var(--ink); }
+  #cw-msgs { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .cw-m { padding: 8px 12px; border-radius: var(--radius-s); max-width: 88%; white-space: pre-wrap;
+          overflow-wrap: anywhere; font-size: 14px; line-height: 1.5; }
   .cw-user { align-self: flex-end; background: var(--accent); color: var(--accent-ink); border-bottom-right-radius: 4px; }
   .cw-bot { align-self: flex-start; background: var(--accent-soft); color: var(--ink); border-bottom-left-radius: 4px; }
-  #cw-form { display: flex; gap: 8px; padding: 10px; border-top: 1px solid var(--line); }
-  #cw-input { flex: 1; min-width: 0; padding: 9px 12px; border: 1px solid var(--line-2); border-radius: var(--radius-s);
-              font: inherit; font-size: 14px; background: var(--bg); color: var(--ink); }
+  .cw-src { display: block; margin-top: 4px; font-size: 12px; color: var(--ink-3); }
+  #cw-sugg { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 12px; }
+  #cw-sugg .chip { text-align: left; font-size: 12.5px; padding: 0.4em 0.7em; }
+  #cw-form { display: flex; align-items: flex-end; gap: 8px; padding: 10px; border-top: 1px solid var(--line); }
+  #cw-input { flex: 1; min-width: 0; max-height: 9rem; resize: none; padding: 9px 12px; border: 1px solid var(--line-2); border-radius: var(--radius-s);
+              font: inherit; font-size: 14px; line-height: 1.4; background: var(--bg); color: var(--ink); }
   #cw-input::placeholder { color: var(--ink-3); opacity: 1; }
-  #cw-send { padding: 0 16px; border: none; border-radius: var(--radius-s); background: var(--accent);
+  #cw-send { height: 40px; padding: 0 16px; border: none; border-radius: var(--radius-s); background: var(--accent);
              color: var(--accent-ink); font-size: 14px; font-weight: 600; }
   #cw-send:disabled { opacity: .6; cursor: default; }
+  /* 16px stops iOS zooming into the field */
+  @media (max-width: 640px) { #cw-input { font-size: 16px; } }
   @media (prefers-reduced-motion: reduce) { #cw-toggle { transition: none; } #cw-toggle:hover { transform: none; } }
 </style>
 
 <script>
-  const API = "https://portfolio-agent.emtious16.workers.dev";
+  // Open the chat from anywhere with [data-ask]: "" opens it, "fit" starts the role check,
+  // anything else is asked as a question. Scripts can dispatch an "ask" event instead.
+  type Msg = { role: 'user' | 'assistant'; content: string; src?: string; local?: boolean };
 
-  const panel = document.getElementById("cw-panel");
-  const msgs = document.getElementById("cw-msgs");
-  const form = document.getElementById("cw-form");
-  const input = document.getElementById("cw-input");
-  const send = document.getElementById("cw-send");
-  const history = [];
+  const API = 'https://portfolio-agent.emtious16.workers.dev';
+  const STORE = 'cw-chat';
+  const HELLO = "Hi! 👋 Ask me anything about Emtious: experience, products or skills. Or paste a job description to check the fit.";
+  const FIT_ASK = "Paste the job description and I'll look for the skills on Emtious's résumé. It's checked here in your browser and isn't sent anywhere.";
 
-  function add(text, who) {
-    const d = document.createElement("div");
-    d.className = "cw-m " + (who === "user" ? "cw-user" : "cw-bot");
-    d.textContent = text;
-    msgs.appendChild(d);
-    msgs.scrollTop = msgs.scrollHeight;
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const toggleBtn = $<HTMLButtonElement>('cw-toggle');
+  const panel = $('cw-panel');
+  const log = $('cw-msgs');
+  const sugg = $('cw-sugg');
+  const form = $<HTMLFormElement>('cw-form');
+  const input = $<HTMLTextAreaElement>('cw-input');
+  const send = $<HTMLButtonElement>('cw-send');
+  const expand = $<HTMLButtonElement>('cw-expand');
+  const data: { answers: Record<string, string>; suggestions: string[]; skills: string[]; email: string } =
+    JSON.parse($('cw').dataset.cw!);
+
+  let msgs: Msg[] = [];
+  let busy = false;
+  let fit = false;
+  let chat = 0; // goes up on "New chat", so a late reply to the old one is dropped
+  let opener: HTMLElement = toggleBtn;
+
+  // The chat carries over between pages in the same tab.
+  try { msgs = JSON.parse(sessionStorage.getItem(STORE) || '[]'); } catch { /* storage blocked */ }
+  const save = () => { try { sessionStorage.setItem(STORE, JSON.stringify(msgs)); } catch { /* storage blocked */ } };
+
+  function bubble(m: Msg) {
+    const d = document.createElement('div');
+    d.className = `cw-m ${m.role === 'user' ? 'cw-user' : 'cw-bot'}`;
+    d.textContent = m.content;
+    if (m.src) {
+      const s = document.createElement('span');
+      s.className = 'cw-src';
+      s.textContent = m.src;
+      d.append(s);
+    }
+    log.append(d);
+    log.scrollTop = log.scrollHeight;
     return d;
   }
+  function add(m: Msg) { msgs.push(m); save(); bubble(m); }
 
-  function toggle() {
-    panel.hidden = !panel.hidden;
-    if (!panel.hidden) {
-      if (!msgs.children.length)
-        add("Hi! 👋 Ask me anything about Emtious — his experience, projects, or skills.", "bot");
-      input.focus();
-    }
+  function suggest() {
+    const chip = (text: string, ask: string) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip';
+      b.textContent = text;
+      b.dataset.ask = ask;
+      return b;
+    };
+    sugg.replaceChildren(...(msgs.length ? [] : [chip('Check fit for a role', 'fit'), ...data.suggestions.map((q) => chip(q, q))]));
+  }
+  function render() {
+    log.replaceChildren();
+    bubble({ role: 'assistant', content: HELLO });
+    msgs.forEach(bubble);
+    suggest();
+  }
+  function setFit(on: boolean) {
+    fit = on;
+    input.maxLength = on ? 12000 : 500;
+    input.placeholder = on ? 'Paste the job description…' : 'Ask a question…';
+  }
+  function grow() { input.style.height = 'auto'; input.style.height = `${input.scrollHeight + 2}px`; }
+
+  function open(from?: HTMLElement) {
+    if (from && !panel.contains(from)) opener = from;
+    panel.hidden = false;
+    toggleBtn.setAttribute('aria-expanded', 'true');
+    log.scrollTop = log.scrollHeight;
+    input.focus({ preventScroll: true });
+  }
+  function setFull(on: boolean) {
+    panel.classList.toggle('full', on);
+    expand.setAttribute('aria-pressed', String(on));
+    document.documentElement.style.overflow = on ? 'hidden' : '';
+    log.scrollTop = log.scrollHeight;
+  }
+  function close() {
+    setFull(false);
+    panel.hidden = true;
+    toggleBtn.setAttribute('aria-expanded', 'false');
+    opener.focus({ preventScroll: true });
   }
 
-  document.getElementById("cw-toggle").addEventListener("click", toggle);
-  document.getElementById("cw-close").addEventListener("click", toggle);
+  // Shorter wordings a job description is likely to use for the same skill
+  const ALIAS: Record<string, string[]> = {
+    'Product Roadmap': ['roadmap', 'roadmapping'],
+    'Backlog Prioritization': ['backlog'],
+    'Stakeholder Management': ['stakeholder'],
+    'Data-Driven Decision Making': ['data driven'],
+  };
 
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const q = input.value.trim();
-    if (!q || send.disabled) return;
-    input.value = "";
-    send.disabled = true;
-    add(q, "user");
-    history.push({ role: "user", content: q });
-    const thinking = add("Thinking…", "bot");
+  // Which résumé skills does a job description mention? A plain word match, no model involved.
+  function checkFit(jd: string) {
+    const norm = (s: string) => ` ${s.toLowerCase().replace(/[^a-z0-9+#]+/g, ' ').trim()} `;
+    const text = norm(jd);
+    const has = (s: string) => {
+      const w = norm(s).trimEnd();
+      return [w, w.replace(/s$/, ''), `${w}s`].some((v) => text.includes(`${v} `));
+    };
+    // "Go-to-Market (GTM)" counts if either name appears
+    const found = data.skills.filter((s) => [...s.split(/[()]/), ...(ALIAS[s] ?? [])].some((part) => part.trim() && has(part)));
+    return found.length
+      ? `This description mentions ${found.length} ${found.length === 1 ? 'skill' : 'skills'} from Emtious's résumé:\n\n${found.join(', ')}\n\nThis is a keyword match, so it doesn't judge years, seniority or domain. To talk through the role, email ${data.email}.`
+      : `I didn't find any of Emtious's résumé skills named in that text. This is only a keyword match, so if the role looks relevant, email ${data.email}.`;
+  }
+
+  async function ask(q: string) {
+    if (busy || !q) return;
+    setFit(false);
+    sugg.replaceChildren();
+    const known = data.answers[q];
+    add({ role: 'user', content: q, local: !!known });
+    if (known) return add({ role: 'assistant', content: known, src: "From Emtious's résumé", local: true });
+
+    busy = send.disabled = true;
+    const mine = chat;
+    const thinking = bubble({ role: 'assistant', content: 'Thinking…' });
+    let reply = '';
     try {
       const r = await fetch(API, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: history }),
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        // Recent turns only: a long history leaves the model no room to answer.
+        body: JSON.stringify({ messages: msgs.filter((m) => !m.local).slice(-5).map(({ role, content }) => ({ role, content })) }),
+        signal: AbortSignal.timeout(60_000),
       });
-      const data = await r.json();
-      if (data.reply) {
-        thinking.textContent = data.reply;
-        history.push({ role: "assistant", content: data.reply });
-      } else {
-        thinking.textContent = "Sorry, something went wrong. Please try again.";
-      }
-    } catch {
-      thinking.textContent = "Sorry, I couldn't connect. Please try again.";
-    } finally {
-      send.disabled = false;
-      msgs.scrollTop = msgs.scrollHeight;
+      reply = (await r.json()).reply || '';
+    } catch { /* handled below */ }
+    if (mine !== chat) return;
+    thinking.remove();
+    if (reply) add({ role: 'assistant', content: reply });
+    else {
+      msgs[msgs.length - 1].local = true; // don't resend a question that failed
+      add({ role: 'assistant', content: `Sorry, I couldn't answer that one. Try a shorter question, or email ${data.email}.`, local: true });
     }
+    busy = send.disabled = false;
+  }
+
+  function start(q: string, from?: HTMLElement) {
+    open(from);
+    if (busy) return;
+    if (q === 'fit') {
+      setFit(true);
+      sugg.replaceChildren();
+      add({ role: 'assistant', content: FIT_ASK, local: true });
+    } else ask(q);
+  }
+
+  document.addEventListener('click', (e) => {
+    const b = (e.target as Element).closest<HTMLElement>('[data-ask]');
+    if (b) start(b.dataset.ask!, b);
   });
+  document.addEventListener('ask', (e) => start((e as CustomEvent<string>).detail));
+  toggleBtn.addEventListener('click', () => (panel.hidden ? open(toggleBtn) : close()));
+  $('cw-close').addEventListener('click', close);
+  expand.addEventListener('click', () => setFull(!panel.classList.contains('full')));
+  $('cw-clear').addEventListener('click', () => {
+    chat++;
+    msgs = [];
+    busy = send.disabled = false;
+    save();
+    setFit(false);
+    render();
+    input.focus();
+  });
+  panel.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  input.addEventListener('input', grow);
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); }
+  });
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const q = input.value.trim();
+    if (!q || busy) return;
+    input.value = '';
+    grow();
+    if (fit) {
+      add({ role: 'user', content: q.length > 280 ? `${q.slice(0, 280)}…` : q, local: true });
+      add({ role: 'assistant', content: checkFit(q), local: true });
+      setFit(false);
+    } else ask(q);
+  });
+
+  setFit(false);
+  render();
 </script>

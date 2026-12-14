@@ -1,9 +1,10 @@
 ---
+import AskLink from './AskLink.astro';
 import { roles, md } from '../data/profile';
 const colors = ['var(--c1)', 'var(--c2)', 'var(--c3)'];
 ---
 <section class="card span-6 career reveal" aria-labelledby="career-h">
-  <div class="card-label">Experience <span class="end faint">2016 to now</span></div>
+  <div class="card-label">Experience <span class="end faint">2016 to now</span><AskLink q="How did Emtious go from engineer to product leader?" /></div>
   <h2 id="career-h" class="c-title">From writing the code to owning the roadmap.</h2>
 
   <div class="c-grid" data-tabs>

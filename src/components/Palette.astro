@@ -12,13 +12,14 @@ const items: Item[] = [
   { label: 'Switch light or dark theme', hint: 'Theme', group: 'Actions', action: 'theme' },
   { label: 'Open LinkedIn', hint: profile.linkedinLabel, group: 'Links', href: profile.linkedin },
   { label: 'Open GitHub', hint: profile.githubLabel, group: 'Links', href: profile.github },
+  { label: 'Ask the AI assistant', hint: 'Chat', group: 'Ask AI', action: 'ask' },
 ];
 ---
 <dialog class="palette" aria-label="Search and quick actions">
   <div class="p-search">
     <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-    <input type="text" placeholder="Search pages and actions" aria-label="Search pages and actions"
-      role="combobox" aria-expanded="true" aria-controls="p-list" autocomplete="off" />
+    <input type="text" placeholder="Search, or ask the AI a question" aria-label="Search pages and actions"
+      role="combobox" aria-expanded="true" aria-controls="p-list" autocomplete="off" maxlength="500" />
     <kbd>Esc</kbd>
   </div>
   <ul id="p-list" role="listbox">
@@ -33,7 +34,6 @@ const items: Item[] = [
       </li>
     ))}
   </ul>
-  <p class="p-empty" hidden>No matches. Try "experience" or "email".</p>
   <p class="p-foot"><span><kbd>↑</kbd><kbd>↓</kbd> to move</span><span><kbd>Enter</kbd> to open</span><span class="p-status" aria-live="polite"></span></p>
 </dialog>
 
@@ -56,7 +56,6 @@ const items: Item[] = [
   li[hidden] { display: none; }
   .g { font-family: var(--mono); font-size: 0.68rem; color: var(--ink-4); }
   .h { font-size: 0.78rem; color: var(--ink-4); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 14rem; }
-  .p-empty { padding: 1rem 1.25rem; color: var(--ink-3); margin: 0; }
   .p-foot { display: flex; gap: 1rem; margin: 0; padding: 0.6rem 1rem; border-top: 1px solid var(--line); font-size: 0.75rem; color: var(--ink-4); }
   .p-status { margin-left: auto; color: var(--live); }
   kbd { font-family: var(--mono); font-size: 0.68rem; border: 1px solid var(--line); border-radius: 5px; padding: 0.05em 0.35em; margin-right: 0.2em; color: var(--ink-3); }
@@ -66,7 +65,7 @@ const items: Item[] = [
   const dlg = document.querySelector<HTMLDialogElement>('dialog.palette')!;
   const input = dlg.querySelector('input')!;
   const opts = [...dlg.querySelectorAll<HTMLLIElement>('li[role=option]')];
-  const empty = dlg.querySelector<HTMLElement>('.p-empty')!;
+  const askOpt = opts.find((o) => o.dataset.action === 'ask')!;
   const status = dlg.querySelector<HTMLElement>('.p-status')!;
   let active = 0;
 
@@ -81,9 +80,11 @@ const items: Item[] = [
     v[active].scrollIntoView({ block: 'nearest' });
   };
   const filter = () => {
-    const q = input.value.trim().toLowerCase();
-    opts.forEach((o) => (o.hidden = !!q && !o.dataset.label!.includes(q)));
-    empty.hidden = visible().length > 0;
+    const raw = input.value.trim();
+    const q = raw.toLowerCase();
+    // "Ask AI" always stays, so a search with no matches becomes a question
+    opts.forEach((o) => (o.hidden = o !== askOpt && !!q && !o.dataset.label!.includes(q)));
+    askOpt.querySelector('.l')!.textContent = raw ? `Ask AI: "${raw}"` : 'Ask the AI assistant';
     select(0);
   };
   const open = () => {
@@ -100,6 +101,7 @@ const items: Item[] = [
       catch { status.textContent = 'Copy failed'; }
       return;
     }
+    if (action === 'ask') { dlg.close(); document.dispatchEvent(new CustomEvent('ask', { detail: input.value.trim() })); return; }
     if (action === 'theme') { document.dispatchEvent(new Event('toggle-theme')); dlg.close(); return; }
     if (href) {
       dlg.close();

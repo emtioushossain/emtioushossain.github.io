@@ -28,10 +28,14 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
       <button class="icon-btn theme-btn" type="button" aria-label="Switch to dark theme">
         <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17Z" fill="currentColor"/></svg>
       </button>
-      <a class="btn btn-sm cta" href={profile.resumePdf} download>
+      <a class="btn btn-ghost btn-sm cta" href={profile.resumePdf} download>
         <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         Résumé
       </a>
+      <button class="btn btn-sm ask" type="button" data-ask="">
+        <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M12 3l1.9 6.1L20 11l-6.1 1.9L12 19l-1.9-6.1L4 11l6.1-1.9Z" fill="currentColor"/></svg>
+        Ask AI
+      </button>
       <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       </button>
@@ -70,6 +74,7 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
   .icon-btn:hover { background: var(--card); color: var(--ink); border-color: var(--line); }
   .icon-btn svg { transition: transform .35s var(--ease); }
   @media (hover: hover) { .theme-btn:hover svg { transform: rotate(180deg); } }
+  .brand, .ask { white-space: nowrap; }
   .cta svg { transition: transform .2s var(--ease); }
   .cta:hover svg { transform: translateY(2px); }
 
@@ -100,7 +105,8 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
     .nav ul { flex-direction: column; }
     .nav a { padding: 0.7rem 0.75rem; font-size: 1rem; }
   }
-  @media (max-width: 420px) { .cta { display: none; } }
+  @media (max-width: 560px) { .cta { display: none; } }
+  @media (max-width: 420px) { .bar { gap: 0.4rem; } .ask svg { display: none; } .tools { gap: 0.1rem; } .brand { font-size: 0.88rem; } }
 </style>
 
 <script>

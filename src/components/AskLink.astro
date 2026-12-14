@@ -1,0 +1,25 @@
+---
+// Small "Ask AI" link for a card label. `q` must be a question from askTopics.
+import { askTopics } from '../data/profile';
+interface Props { q: string; }
+const { q } = Astro.props;
+if (!askTopics.some((t) => t.q === q)) throw new Error(`AskLink: no answer in askTopics for "${q}"`);
+---
+<button type="button" class="ask-link no-print" data-ask={q} title={q} aria-label={`Ask AI: ${q}`}>
+  <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M12 3l1.9 6.1L20 11l-6.1 1.9L12 19l-1.9-6.1L4 11l6.1-1.9Z" fill="currentColor"/></svg>
+  Ask AI
+</button>
+
+<style is:global>
+  .ask-link {
+    display: inline-flex; align-items: center; gap: 0.3rem; margin: -0.3rem -0.5rem -0.3rem auto; padding: 0.3rem 0.5rem;
+    font: 500 0.78rem var(--font); letter-spacing: 0; white-space: nowrap;
+    color: var(--accent); background: none; border: 0; border-radius: 7px; cursor: pointer; transition: background-color .15s;
+  }
+  .ask-link:hover { background: var(--accent-soft); }
+  .end + .ask-link { margin-left: 0.25rem; }
+  @media (max-width: 640px) {
+    .card-label:has(.ask-link) .end { display: none; }
+    .end + .ask-link { margin-left: auto; }
+  }
+</style>

@@ -1,9 +1,10 @@
 ---
+import AskLink from './AskLink.astro';
 import { products } from '../data/profile';
 const colors = ['var(--c1)', 'var(--c2)', 'var(--c3)', 'var(--c4)', 'var(--c5)', 'var(--c2)', 'var(--c3)'];
 ---
 <section class="card span-6 prail reveal" aria-labelledby="products-h">
-  <div class="card-label">Products <span class="end faint">{products.length} products, 3 employers</span></div>
+  <div class="card-label">Products <span class="end faint">{products.length} products, 3 employers</span><AskLink q="Which products has Emtious helped build?" /></div>
   <div class="r-head">
     <h2 id="products-h">What I've helped build.</h2>
     <div class="r-ctrl">

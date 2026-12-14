@@ -270,6 +270,22 @@ export const leadership = [
   { role: 'Contributor', org: 'BitToByte and SGIPC Programming Communities', years: '2012 - 2015' },
 ];
 
+// Questions the site's AI assistant answers straight from the résumé, without calling the model.
+// `suggest` shows the question as a chip in the hero and in an empty chat.
+export const askTopics: { q: string; a: string; suggest?: boolean }[] = [
+  { q: 'What does Emtious work on for IQVIA?', suggest: true, a: 'At Streams Tech, Emtious leads 9 global Scrum teams (100+ people) building AI, data and analytics SaaS products for IQVIA and its life sciences clients. They include Orchestrated Analytics, an AI Assistant, an AI Agent and a Data Service Product.' },
+  { q: 'Tell me about Orchestrated Analytics', suggest: true, a: 'Orchestrated Analytics is an AI analytics platform that gives commercial and medical teams at 10+ global clients one view of market trends, production forecasts, health reporting and doctor collaboration. Emtious built AI into the reporting workflow, making reports 50%+ faster.' },
+  { q: 'How did Emtious go from engineer to product leader?', suggest: true, a: 'In three steps:\n\n• Nov 2016 to Nov 2019: full-stack software engineer at mPower\n• Nov 2019 to Jul 2021: Technical Project Manager at BRAC, owning delivery of 3+ web and mobile applications\n• Dec 2022 to now: Agile Project Manager at Streams Tech, client IQVIA, owning the product roadmap and backlog' },
+  { q: 'How can I get in touch with Emtious?', suggest: true, a: `Email is the fastest way: ${profile.email}\n\nPhone: ${profile.phone}\nLinkedIn: ${profile.linkedinLabel}\n\nEmtious is based in ${profile.location} (${profile.tzLabel}).` },
+  { q: "What results has Emtious's work delivered?", a: 'At Streams Tech: sprint success up to 92%, delivery efficiency up 30%, defects down 35%, and reports 50%+ faster on Orchestrated Analytics.\n\nAt BRAC: 94% on-time delivery, 25% faster time-to-market, and loan accuracy up 35% with BMMS.' },
+  { q: 'Which products has Emtious helped build?', a: products.map((p) => `• ${p.name}: ${p.kind} (${p.context})`).join('\n') },
+  { q: 'What kind of products does Emtious lead?', a: 'AI, data and analytics SaaS products: AI analytics, AI assistants and agentic workflows. Answers are grounded in trusted sources, and agents are used only where steps and human review points are clear.' },
+  { q: "What are Emtious's main skills?", a: skillGroups.map((g) => `• ${g.name}: ${g.items.slice(0, 6).join(', ')}`).join('\n') },
+  { q: 'What did Emtious study?', a: `${education.degree} at ${education.school}, ${education.years}.` },
+  { q: 'Which certifications does Emtious hold?', a: certifications.map((c) => `• ${c.name}, ${c.issuer}, ${c.year}`).join('\n') },
+  { q: 'What has Emtious led as a volunteer?', a: leadership.map((l) => `• ${l.role}, ${l.org} (${l.years})`).join('\n') },
+];
+
 export const nav = [
   { href: '/about/', label: 'About' },
   { href: '/experience/', label: 'Experience' },

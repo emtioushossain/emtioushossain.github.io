@@ -7,7 +7,8 @@ import ImpactDash from '../components/ImpactDash.astro';
 import CareerTabs from '../components/CareerTabs.astro';
 import ProductRail from '../components/ProductRail.astro';
 import SkillTabs from '../components/SkillTabs.astro';
-import { profile, education, certifications, leadership, clients } from '../data/profile';
+import AskLink from '../components/AskLink.astro';
+import { profile, education, certifications, leadership, clients, askTopics } from '../data/profile';
 
 const rails = ['c1', 'c2', 'c3', 'c4', 'c5'];
 ---
@@ -19,13 +20,18 @@ const rails = ['c1', 'c2', 'c3', 'c4', 'c5'];
         <h1 id="hero-h">{profile.name}</h1>
         <p class="tagline">I turn <span class="swap" data-swap="AI analytics|AI assistants|agentic AI">AI and data</span> into products teams trust.</p>
         <p class="intro">{profile.intro}</p>
+        <form class="ask-bar no-print" id="ask-bar">
+          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 3l1.9 6.1L20 11l-6.1 1.9L12 19l-1.9-6.1L4 11l6.1-1.9Z" fill="currentColor"/></svg>
+          <input type="text" name="q" maxlength="500" autocomplete="off" placeholder="Ask anything about Emtious's work…" aria-label="Ask the AI assistant about Emtious's work" />
+          <button class="btn" type="submit">Ask</button>
+        </form>
+        <div class="chips ask-chips no-print">
+          <button class="chip" type="button" data-ask="fit">Check fit for a role</button>
+          {askTopics.filter((t) => t.suggest).map((t) => <button class="chip" type="button" data-ask={t.q}>{t.q}</button>)}
+        </div>
         <div class="btn-row">
-          <a class="btn" href={profile.resumePdf} download>Download résumé</a>
+          <a class="btn btn-ghost" href={profile.resumePdf} download>Download résumé</a>
           <a class="btn btn-ghost" href="#contact">Get in touch</a>
-          <button class="btn btn-ghost" type="button" data-open-palette>
-            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            Quick search
-          </button>
         </div>
         <ul class="proof" aria-label="Results">
           <li><b>92%</b> sprint success</li>
@@ -58,7 +64,7 @@ const rails = ['c1', 'c2', 'c3', 'c4', 'c5'];
       <ProductRail />
 
       <article class="card span-4 reveal">
-        <p class="card-label">About</p>
+        <div class="card-label">About <AskLink q="What kind of products does Emtious lead?" /></div>
         <div class="card-body">
           <p class="lead">I lead AI, data and analytics SaaS products end to end: from voice-of-the-customer research and roadmaps to backlogs that 9 global Scrum teams can ship.</p>
           <ul class="chips">
@@ -72,7 +78,7 @@ const rails = ['c1', 'c2', 'c3', 'c4', 'c5'];
       </article>
 
       <article class="card span-2 reveal edu">
-        <p class="card-label">Education</p>
+        <div class="card-label">Education <AskLink q="What did Emtious study?" /></div>
         <div class="card-body">
           <p class="big display">KUET</p>
           <h2 class="h3">B.Sc. in Computer Science and Engineering</h2>
@@ -84,7 +90,7 @@ const rails = ['c1', 'c2', 'c3', 'c4', 'c5'];
       <SkillTabs />
 
       <article class="card span-2 reveal" id="certifications">
-        <p class="card-label">Certifications <span class="end faint">{certifications.length}</span></p>
+        <div class="card-label">Certifications <span class="end faint">{certifications.length}</span><AskLink q="Which certifications does Emtious hold?" /></div>
         <div class="card-body certs">
           {certifications.map((c, i) => (
             <div class:list={['rail', rails[i % 5]]}>
@@ -96,7 +102,7 @@ const rails = ['c1', 'c2', 'c3', 'c4', 'c5'];
       </article>
 
       <article class="card span-6 reveal">
-        <p class="card-label">Leadership and volunteering <span class="end faint">KUET, 2012 to 2016</span></p>
+        <div class="card-label">Leadership and volunteering <span class="end faint">KUET, 2012 to 2016</span><AskLink q="What has Emtious led as a volunteer?" /></div>
         <div class="card-body lgrid">
           {leadership.map((l, i) => (
             <div class:list={['rail', rails[i]]}>
@@ -113,6 +119,16 @@ const rails = ['c1', 'c2', 'c3', 'c4', 'c5'];
   </div>
 </Base>
 
+<script>
+  const bar = document.getElementById('ask-bar') as HTMLFormElement;
+  bar.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const field = bar.querySelector('input')!;
+    document.dispatchEvent(new CustomEvent('ask', { detail: field.value.trim() }));
+    field.value = '';
+  });
+</script>
+
 <style>
   .home { padding-block: clamp(2.5rem, 7vw, 5rem) 4rem; }
 
@@ -124,6 +140,17 @@ const rails = ['c1', 'c2', 'c3', 'c4', 'c5'];
   .swap:global(.out) { opacity: 0; transform: translateY(-0.3em); }
   .intro { color: var(--ink-3); font-size: 1.1rem; max-width: 38rem; margin-bottom: 2rem; }
   .hero .btn { padding: 0.75em 1.25em; }
+  .ask-bar {
+    display: flex; align-items: center; gap: 0.6rem; max-width: 40rem; padding: 0.4rem 0.4rem 0.4rem 1rem;
+    background: var(--card-solid); border: 1px solid var(--line-2); border-radius: 16px; box-shadow: var(--shadow);
+    color: var(--accent); transition: border-color .15s, box-shadow .15s;
+  }
+  .ask-bar:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .ask-bar svg { flex: none; }
+  .ask-bar input { flex: 1; min-width: 0; padding: 0.5rem 0; font: inherit; color: var(--ink); background: none; border: 0; outline: 0; }
+  .ask-bar input::placeholder { color: var(--ink-3); opacity: 1; }
+  .ask-chips { max-width: 40rem; margin: 0.8rem 0 1.6rem; }
+  .ask-chips .chip { font-family: inherit; font-size: 0.8rem; padding: 0.4em 0.75em; text-align: left; cursor: pointer; }
   .clients { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: 2.25rem; }
   .clients p { margin: 0; }
   .clients ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; list-style: none; }
@@ -200,6 +227,11 @@ const rails = ['c1', 'c2', 'c3', 'c4', 'c5'];
     .id-card { display: grid; grid-template-columns: 8rem 1fr; align-items: center; gap: 0.6rem 0.9rem; }
     .id-photo { grid-row: 1 / span 2; height: 100%; aspect-ratio: auto; min-height: 8.5rem; }
     .lgrid, .sgrid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 480px) {
+    .hero-text { min-width: 0; }
+    .hero h1 { font-size: min(3rem, 12.5vw); }
+    .ask-chips .chip:nth-child(n + 4) { display: none; }
   }
   @media (max-width: 480px) { .lgrid, .sgrid, .stats { grid-template-columns: 1fr; } }
 </style>

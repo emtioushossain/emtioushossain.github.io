@@ -1,10 +1,11 @@
 ---
+import AskLink from './AskLink.astro';
 import { skillGroups } from '../data/profile';
 const slug = (s: string) => 'sk-' + s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 const total = skillGroups.reduce((n, g) => n + g.items.length, 0);
 ---
 <section class="card span-4 skills reveal" aria-labelledby="skills-h" data-tabs>
-  <div class="card-label">Skills <span class="end faint">{total} in {skillGroups.length} groups</span></div>
+  <div class="card-label">Skills <span class="end faint">{total} in {skillGroups.length} groups</span><AskLink q="What are Emtious's main skills?" /></div>
   <h2 id="skills-h" class="visually-hidden">Skills</h2>
   <div class="seg" role="tablist" aria-label="Skill groups">
     {skillGroups.map((g, i) => (

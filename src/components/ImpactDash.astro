@@ -1,9 +1,10 @@
 ---
+import AskLink from './AskLink.astro';
 import { gauges, counters } from '../data/profile';
 const first = gauges[0];
 ---
 <section class="card span-6 dash reveal" aria-labelledby="impact-h">
-  <div class="card-label">Impact <span class="end faint">Select a result to see how it happened</span></div>
+  <div class="card-label">Impact <span class="end faint">Select a result to see how it happened</span><AskLink q="What results has Emtious's work delivered?" /></div>
   <h2 id="impact-h" class="dash-title">Results that shipped, not slideware.</h2>
 
   <div class="dash-grid">
