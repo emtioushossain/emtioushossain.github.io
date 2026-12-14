@@ -27,6 +27,10 @@ const rails = ['c1', 'c2', 'c3', 'c4', 'c5'];
             Quick search
           </button>
         </div>
+        <ul class="proof" aria-label="Results">
+          <li><b>92%</b> sprint success</li>
+          <li><b>50%+</b> faster reports</li>
+        </ul>
         <div class="clients">
           <p class="faint">Products built for</p>
           <ul>{clients.map((c) => <li>{c}</li>)}</ul>
@@ -34,8 +38,6 @@ const rails = ['c1', 'c2', 'c3', 'c4', 'c5'];
       </div>
 
       <div class="id-wrap reveal" style="--d:2">
-      <p class="float f1" aria-hidden="true"><b>92%</b> sprint success</p>
-      <p class="float f2" aria-hidden="true"><b>50%+</b> faster reports</p>
       <aside class="id-card" data-tilt aria-label="At a glance">
         <Image class="id-photo" src={portrait} alt={`Portrait of ${profile.name}`} width={540} loading="eager" fetchpriority="high" />
         <ul class="creds" aria-label="Certifications">
@@ -128,19 +130,17 @@ const rails = ['c1', 'c2', 'c3', 'c4', 'c5'];
   .clients li { font-family: var(--display); font-weight: 700; font-size: 1.1rem; letter-spacing: 0.02em; color: var(--ink-3); transition: color .2s; }
   .clients li:hover { color: var(--ink); }
 
-  .id-wrap { position: relative; }
-  .float {
-    position: absolute; z-index: 2; margin: 0; padding: 0.55rem 0.85rem; border-radius: 14px; white-space: nowrap;
-    font-size: 0.8rem; color: var(--ink-2); background: var(--card); border: 1px solid var(--line-2);
-    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 16px 34px -22px rgb(0 0 0 / .45);
+  .proof { display: flex; flex-wrap: wrap; gap: 0.75rem; list-style: none; margin-top: 2rem; }
+  .proof li {
+    padding: 0.55rem 0.9rem; border-radius: 14px; white-space: nowrap;
+    font-size: 0.85rem; color: var(--ink-2); background: var(--card);
+    border: 1px solid var(--line-2); border-left: 3px solid var(--c1);
   }
-  .float b { font-family: var(--display); font-size: 1.15rem; margin-right: 0.3rem; color: var(--ink); }
-  .f1 { left: -3.25rem; top: 18%; border-left: 3px solid var(--c1); }
-  .f2 { right: -2.5rem; top: 52%; border-left: 3px solid var(--c2); }
+  .proof li + li { border-left-color: var(--c2); }
+  .proof b { font-family: var(--display); font-size: 1.15rem; margin-right: 0.3rem; color: var(--ink); }
   @media (prefers-reduced-motion: no-preference) {
-    .float { animation: bob 6s ease-in-out infinite; }
-    .f2 { animation-delay: -3s; }
-    @keyframes bob { 50% { transform: translateY(-8px); } }
+    .proof li { animation: bob 6s ease-in-out infinite; }
+    @keyframes bob { 50% { transform: translateY(-5px); } }
   }
 
   .id-card {
@@ -195,10 +195,8 @@ const rails = ['c1', 'c2', 'c3', 'c4', 'c5'];
   .lgrid .sm { font-size: 0.82rem; }
 
   @media (max-width: 960px) { .lgrid { grid-template-columns: repeat(3, 1fr); } }
-  @media (max-width: 960px) { .f1 { left: -1.5rem; } .f2 { right: -1rem; } }
   @media (max-width: 760px) {
     .hero { grid-template-columns: 1fr; min-height: 0; }
-    .float { display: none; }
     .id-card { display: grid; grid-template-columns: 8rem 1fr; align-items: center; gap: 0.6rem 0.9rem; }
     .id-photo { grid-row: 1 / span 2; height: 100%; aspect-ratio: auto; min-height: 8.5rem; }
     .lgrid, .sgrid { grid-template-columns: 1fr 1fr; }
