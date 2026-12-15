@@ -17,26 +17,30 @@ const rails = ['c1', 'c2', 'c3', 'c4', 'c5'];
     <section class="hero" aria-labelledby="hero-h">
       <div class="hero-text reveal">
         <p class="pill"><span class="dot" aria-hidden="true"></span>{profile.roleLine}</p>
-        <h1 id="hero-h">{profile.name}</h1>
-        <p class="tagline">I turn <span class="swap" data-swap="AI analytics|AI assistants|agentic AI">AI and data</span> into products teams trust.</p>
+        <h1 id="hero-h" class="name">{profile.name.split(' ').map((w, i) => <><span class="w" style={`--i:${i}`}>{w}</span>{' '}</>)}</h1>
+        <p class="tagline">I turn <span class="swap grad-text" data-swap="AI analytics|AI assistants|agentic AI">AI and data</span> into products teams trust.</p>
         <p class="intro">{profile.intro}</p>
-        <form class="ask-bar no-print" id="ask-bar">
-          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 3l1.9 6.1L20 11l-6.1 1.9L12 19l-1.9-6.1L4 11l6.1-1.9Z" fill="currentColor"/></svg>
-          <input type="text" name="q" maxlength="500" autocomplete="off" placeholder="Ask anything about Emtious's work…" aria-label="Ask the AI assistant about Emtious's work" />
-          <button class="btn" type="submit">Ask</button>
-        </form>
-        <div class="chips ask-chips no-print">
-          <button class="chip" type="button" data-ask="fit">Check fit for a role</button>
-          {askTopics.filter((t) => t.suggest).map((t) => <button class="chip" type="button" data-ask={t.q}>{t.q}</button>)}
-        </div>
         <div class="btn-row">
+          <a class="btn" href="#contact">Get in touch</a>
           <a class="btn btn-ghost" href={profile.resumePdf} download>Download résumé</a>
-          <a class="btn btn-ghost" href="#contact">Get in touch</a>
         </div>
         <ul class="proof" aria-label="Results">
           <li><b>92%</b> sprint success</li>
           <li><b>50%+</b> faster reports</li>
+          <li><b>9</b> Scrum teams</li>
         </ul>
+        <div class="ask-box no-print">
+          <p class="ask-title mono"><span class="live-dot" aria-hidden="true"></span>Ask my AI assistant</p>
+          <form class="ask-bar" id="ask-bar">
+            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 3l1.9 6.1L20 11l-6.1 1.9L12 19l-1.9-6.1L4 11l6.1-1.9Z" fill="currentColor"/></svg>
+            <input type="text" name="q" maxlength="500" autocomplete="off" placeholder="Ask anything about Emtious's work…" aria-label="Ask the AI assistant about Emtious's work" />
+            <button class="btn" type="submit">Ask</button>
+          </form>
+          <div class="chips ask-chips">
+            <button class="chip" type="button" data-ask="fit">Check fit for a role</button>
+            {askTopics.filter((t) => t.suggest).map((t) => <button class="chip" type="button" data-ask={t.q}>{t.q}</button>)}
+          </div>
+        </div>
         <div class="clients">
           <p class="faint">Products built for</p>
           <ul>{clients.map((c) => <li>{c}</li>)}</ul>
@@ -59,9 +63,13 @@ const rails = ['c1', 'c2', 'c3', 'c4', 'c5'];
     </section>
 
     <div class="bento">
+      <p class="sec-head span-6"><b>01</b> Results <span>What the work delivered</span></p>
       <ImpactDash />
+      <p class="sec-head span-6"><b>02</b> Career <span>From engineer to product leader</span></p>
       <CareerTabs />
+      <p class="sec-head span-6"><b>03</b> Work <span>Products I've helped build</span></p>
       <ProductRail />
+      <p class="sec-head span-6"><b>04</b> Expertise <span>About, education, skills and certifications</span></p>
 
       <article class="card span-4 reveal">
         <div class="card-label">About <AskLink q="What kind of products does Emtious lead?" /></div>
@@ -101,6 +109,7 @@ const rails = ['c1', 'c2', 'c3', 'c4', 'c5'];
         </div>
       </article>
 
+      <p class="sec-head span-6"><b>05</b> Beyond work <span>Leadership and volunteering</span></p>
       <article class="card span-6 reveal">
         <div class="card-label">Leadership and volunteering <span class="end faint">KUET, 2012 to 2016</span><AskLink q="What has Emtious led as a volunteer?" /></div>
         <div class="card-body lgrid">
@@ -114,6 +123,7 @@ const rails = ['c1', 'c2', 'c3', 'c4', 'c5'];
         </div>
       </article>
 
+      <p class="sec-head span-6"><b>06</b> Contact <span>Let's work together</span></p>
       <Contact />
     </div>
   </div>
@@ -134,12 +144,24 @@ const rails = ['c1', 'c2', 'c3', 'c4', 'c5'];
 
   .hero { display: grid; grid-template-columns: 1fr 19rem; gap: 3.5rem; align-items: center; margin-bottom: clamp(3rem, 7vw, 5rem); min-height: min(78vh, 44rem); }
   .hero h1 { font-size: clamp(3rem, 8vw, 5.8rem); letter-spacing: -0.05em; font-weight: 750; margin: 1.3rem 0 1rem; line-height: 0.95; max-width: 12ch; }
+  .name .w { display: inline-block; }
+  .name .w:last-of-type { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: 0.05em; }
+  @media (prefers-reduced-motion: no-preference) {
+    .name .w { animation: word .8s var(--ease) backwards; animation-delay: calc(120ms + var(--i) * 90ms); }
+    @keyframes word { from { opacity: 0; transform: translateY(0.35em) rotate(2deg); filter: blur(10px); } }
+  }
   .tagline { font-family: var(--display); font-size: clamp(1.35rem, 2.6vw, 1.85rem); font-weight: 600; letter-spacing: -0.025em; margin-bottom: 1rem; }
-  .swap { display: inline-block; color: var(--accent-2); }
+  .swap { display: inline-block; }
   .swap { transition: opacity .2s ease, transform .2s ease; }
   .swap:global(.out) { opacity: 0; transform: translateY(-0.3em); }
   .intro { color: var(--ink-3); font-size: 1.1rem; max-width: 38rem; margin-bottom: 2rem; }
   .hero .btn { padding: 0.75em 1.25em; }
+  .ask-box {
+    max-width: 40rem; margin-top: 2rem; padding: 1rem;
+    border: 1px solid var(--line); border-radius: 20px; background: var(--card);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  }
+  .ask-title { display: flex; align-items: center; gap: 0.55rem; margin: 0 0 0.7rem; color: var(--ink-3); }
   .ask-bar {
     display: flex; align-items: center; gap: 0.6rem; max-width: 40rem; padding: 0.4rem 0.4rem 0.4rem 1rem;
     background: var(--card-solid); border: 1px solid var(--line-2); border-radius: 16px; box-shadow: var(--shadow);
@@ -149,7 +171,7 @@ const rails = ['c1', 'c2', 'c3', 'c4', 'c5'];
   .ask-bar svg { flex: none; }
   .ask-bar input { flex: 1; min-width: 0; padding: 0.5rem 0; font: inherit; color: var(--ink); background: none; border: 0; outline: 0; }
   .ask-bar input::placeholder { color: var(--ink-3); opacity: 1; }
-  .ask-chips { max-width: 40rem; margin: 0.8rem 0 1.6rem; }
+  .ask-chips { margin-top: 0.8rem; }
   .ask-chips .chip { font-family: inherit; font-size: 0.8rem; padding: 0.4em 0.75em; text-align: left; cursor: pointer; }
   .clients { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: 2.25rem; }
   .clients p { margin: 0; }
@@ -157,19 +179,31 @@ const rails = ['c1', 'c2', 'c3', 'c4', 'c5'];
   .clients li { font-family: var(--display); font-weight: 700; font-size: 1.1rem; letter-spacing: 0.02em; color: var(--ink-3); transition: color .2s; }
   .clients li:hover { color: var(--ink); }
 
-  .proof { display: flex; flex-wrap: wrap; gap: 0.75rem; list-style: none; margin-top: 2rem; }
+  .proof { display: flex; flex-wrap: wrap; gap: 0.75rem; list-style: none; margin-top: 1.75rem; }
   .proof li {
     padding: 0.55rem 0.9rem; border-radius: 14px; white-space: nowrap;
     font-size: 0.85rem; color: var(--ink-2); background: var(--card);
     border: 1px solid var(--line-2); border-left: 3px solid var(--c1);
   }
-  .proof li + li { border-left-color: var(--c2); }
+  .proof li:nth-child(2) { border-left-color: var(--c2); animation-delay: -2s; }
+  .proof li:nth-child(3) { border-left-color: var(--c3); animation-delay: -4s; }
   .proof b { font-family: var(--display); font-size: 1.15rem; margin-right: 0.3rem; color: var(--ink); }
   @media (prefers-reduced-motion: no-preference) {
     .proof li { animation: bob 6s ease-in-out infinite; }
     @keyframes bob { 50% { transform: translateY(-5px); } }
   }
 
+  .id-wrap { position: relative; }
+  .id-wrap::before {
+    content: ''; position: absolute; inset: -14%; z-index: -1; border-radius: 50%;
+    background: conic-gradient(from var(--angle), var(--r1), var(--r2), var(--r3), var(--r1));
+    filter: blur(60px); opacity: 0.35;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .id-wrap::before { animation: spin 14s linear infinite; }
+    .id-card { animation: float 7s ease-in-out infinite; }
+    @keyframes float { 50% { translate: 0 -8px; } }
+  }
   .id-card {
     background: var(--card-solid); border: 1px solid var(--line-2); border-radius: 26px;
     box-shadow: var(--shadow); padding: 0.75rem; display: flex; flex-direction: column; gap: 0.9rem;

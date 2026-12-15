@@ -63,6 +63,25 @@ if (finePointer) {
   }, { passive: true });
 }
 
+/* Backdrop: the dots under the pointer light up. */
+const backdrop = document.querySelector<HTMLElement>('.backdrop');
+if (backdrop && finePointer && !still) {
+  let frame = 0, x = 0, y = 0;
+  document.addEventListener('pointermove', (e) => {
+    x = e.clientX; y = e.clientY;
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      backdrop.style.setProperty('--px', `${x}px`);
+      backdrop.style.setProperty('--py', `${y}px`);
+      frame = 0;
+    });
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', () => {
+    backdrop.style.removeProperty('--px');
+    backdrop.style.removeProperty('--py');
+  });
+}
+
 /* Portrait card tilt. */
 const tilt = document.querySelector<HTMLElement>('[data-tilt]');
 if (tilt && finePointer && !still) {
