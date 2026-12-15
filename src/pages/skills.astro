@@ -1,23 +1,52 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-import { skillGroups } from '../data/profile';
+import { skillGroups, skillEvidence, evidenceLink } from '../data/profile';
 const total = skillGroups.reduce((n, g) => n + g.items.length, 0);
+const backed = Object.keys(skillEvidence).length;
 const colors = ['var(--accent)', 'var(--c2)', 'var(--c3)', 'var(--c4)', 'var(--c1)'];
 const spans = ['span-4', 'span-2', 'span-3', 'span-3', 'span-6'];
+const id = (s: string) => 'ev-' + s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 ---
-<Base title="Skills" description="Product management, AI and data, delivery and leadership, tools and technical skills.">
+<Base title="Skills" description="Product management, AI and data, delivery and leadership, tools and technical skills, each linked to where it was used.">
   <div class="wrap page">
     <PageHead crumb="Skills" eyebrow="Skills" title="Product craft, engineering roots."
-      lede={`${total} skills in ${skillGroups.length} groups, from discovery and roadmaps to the code I used to write.`} />
+      lede={`${total} skills in ${skillGroups.length} groups, from discovery and roadmaps to the code I used to write. ${backed} are tied to a role or product: select one to see where it was used.`} />
     <div class="bento">
-      {skillGroups.map((g, i) => (
-        <section class:list={['card', spans[i], 'reveal']} style={`--c:${colors[i]};--d:${i + 1}`}>
-          <p class="card-label">{g.name} <span class="end mono">{g.items.length}</span></p>
-          <p class="note">{g.note}</p>
-          <ul class="chips">{g.items.map((s) => <li><span class="chip">{s}</span></li>)}</ul>
-        </section>
-      ))}
+      {skillGroups.map((g, i) => {
+        const ev = g.items.filter((s) => skillEvidence[s]);
+        return (
+          <section class:list={['card', spans[i], 'reveal', 'sk-card']} style={`--c:${colors[i]};--d:${i + 1}`}>
+            <p class="card-label">{g.name} <span class="end mono">{g.items.length}</span></p>
+            <p class="note">{g.note}</p>
+            <ul class="chips">
+              {g.items.map((s) => (
+                <li>
+                  {skillEvidence[s]
+                    ? <button type="button" class="chip ev-chip" aria-controls={id(s)} aria-expanded="false">{s}</button>
+                    : <span class="chip">{s}</span>}
+                </li>
+              ))}
+            </ul>
+            {ev.length > 0 && (
+              <div class="ev">
+                <p class="ev-hint faint">Select a marked skill to see where it was used.</p>
+                <dl>
+                  {ev.map((s) => (
+                    <div class="ev-row" id={id(s)}>
+                      <dt>{s}</dt>
+                      <dd>Used in {skillEvidence[s].map((e, k) => {
+                        const l = evidenceLink(e);
+                        return <>{k > 0 && ', '}<a href={l.href}>{l.label}</a></>;
+                      })}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            )}
+          </section>
+        );
+      })}
     </div>
   </div>
 </Base>
@@ -26,4 +55,39 @@ const spans = ['span-4', 'span-2', 'span-3', 'span-3', 'span-6'];
   .card-label::before { background: var(--c) !important; }
   .note { font-size: 1.05rem; font-weight: 500; letter-spacing: -0.01em; margin-bottom: 1rem; }
   .chip { font-size: 0.82rem; }
+  .ev-chip { font: inherit; font-size: 0.82rem; line-height: inherit; cursor: pointer; position: relative; padding-right: 1.4em; }
+  .ev-chip::after {
+    content: ''; position: absolute; right: 0.6em; top: 50%; width: 5px; height: 5px; margin-top: -2.5px;
+    border-radius: 50%; background: var(--c);
+  }
+  .ev-chip:hover { border-color: var(--c); color: var(--ink); }
+  .ev-chip[aria-expanded='true'] { background: color-mix(in srgb, var(--c) 16%, transparent); border-color: var(--c); color: var(--ink); }
+  .ev { margin-top: 1.1rem; padding-top: 1rem; border-top: 1px dashed var(--line-2); font-size: 0.88rem; }
+  .ev dl { margin: 0; display: grid; gap: 0.5rem; }
+  .ev-row dt { font-weight: 600; }
+  .ev-row dd { margin: 0; color: var(--ink-3); }
+  .ev-row a { color: var(--ink-2); text-decoration: underline; text-decoration-color: var(--c); text-underline-offset: 3px; }
+  .ev-row a:hover { color: var(--ink); }
+  /* With JS, only the selected skill's row shows. Without it, every row does. */
+  .ev-hint { display: none; margin: 0; }
+  .ev.ready .ev-hint { display: block; }
+  .ev.ready .ev-row { display: none; }
+  .ev.ready .ev-row.on { display: block; }
+  .ev.ready.picked .ev-hint { display: none; }
+  @media print { .ev.ready .ev-row { display: block; } .ev-hint { display: none !important; } }
 </style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.sk-card').forEach((card) => {
+    const ev = card.querySelector<HTMLElement>('.ev');
+    if (!ev) return;
+    ev.classList.add('ready');
+    const chips = card.querySelectorAll<HTMLButtonElement>('.ev-chip');
+    chips.forEach((chip) => chip.addEventListener('click', () => {
+      const open = chip.getAttribute('aria-expanded') !== 'true';
+      chips.forEach((c) => c.setAttribute('aria-expanded', String(c === chip && open)));
+      ev.querySelectorAll('.ev-row').forEach((r) => r.classList.toggle('on', open && r.id === chip.getAttribute('aria-controls')));
+      ev.classList.toggle('picked', open);
+    }));
+  });
+</script>

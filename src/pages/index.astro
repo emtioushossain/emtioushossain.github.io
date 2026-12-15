@@ -7,8 +7,10 @@ import ImpactDash from '../components/ImpactDash.astro';
 import CareerTabs from '../components/CareerTabs.astro';
 import ProductRail from '../components/ProductRail.astro';
 import SkillTabs from '../components/SkillTabs.astro';
+import DualRole from '../components/DualRole.astro';
+import ProductLoop from '../components/ProductLoop.astro';
 import AskLink from '../components/AskLink.astro';
-import { profile, education, certifications, leadership, clients, askTopics } from '../data/profile';
+import { profile, education, certifications, certGroups, leadership, clients, askTopics } from '../data/profile';
 
 const rails = ['c1', 'c2', 'c3', 'c4', 'c5'];
 ---
@@ -18,16 +20,16 @@ const rails = ['c1', 'c2', 'c3', 'c4', 'c5'];
       <div class="hero-text reveal">
         <p class="pill"><span class="dot" aria-hidden="true"></span>{profile.roleLine}</p>
         <h1 id="hero-h" class="name">{profile.name.split(' ').map((w, i) => <><span class="w" style={`--i:${i}`}>{w}</span>{' '}</>)}</h1>
-        <p class="tagline">I turn <span class="swap grad-text" data-swap="AI analytics|AI assistants|agentic AI">AI and data</span> into products teams trust.</p>
+        <p class="tagline">Product Manager turning <span class="swap grad-text" data-swap="AI analytics|AI assistants|agentic AI">AI and data</span> into products teams trust, and an Agile Project Manager who ships them.</p>
         <p class="intro">{profile.intro}</p>
         <div class="btn-row">
           <a class="btn" href="#contact">Get in touch</a>
           <a class="btn btn-ghost" href={profile.resumePdf} download>Download résumé</a>
         </div>
         <ul class="proof" aria-label="Results">
-          <li><b>92%</b> sprint success</li>
           <li><b>50%+</b> faster reports</li>
-          <li><b>9</b> Scrum teams</li>
+          <li><b>10+</b> global clients</li>
+          <li><b>92%</b> sprint success</li>
         </ul>
         <div class="ask-box no-print">
           <p class="ask-title mono"><span class="live-dot" aria-hidden="true"></span>Ask my AI assistant</p>
@@ -54,8 +56,9 @@ const rails = ['c1', 'c2', 'c3', 'c4', 'c5'];
           {profile.credentials.map((c) => <li>{c}</li>)}
         </ul>
         <dl class="facts">
+          <div><dt>Focus</dt><dd>AI and analytics SaaS</dd></div>
           <div><dt>Experience</dt><dd>9+ years</dd></div>
-          <div><dt>Teams</dt><dd>9 Scrum teams</dd></div>
+          <div><dt>Teams</dt><dd>9 Scrum teams, 100+ people</dd></div>
           <div><dt>Based in</dt><dd>{profile.location}</dd></div>
         </dl>
       </aside>
@@ -65,16 +68,20 @@ const rails = ['c1', 'c2', 'c3', 'c4', 'c5'];
     <div class="bento">
       <p class="sec-head span-6"><b>01</b> Results <span>What the work delivered</span></p>
       <ImpactDash />
-      <p class="sec-head span-6"><b>02</b> Career <span>From engineer to product leader</span></p>
-      <CareerTabs />
-      <p class="sec-head span-6"><b>03</b> Work <span>Products I've helped build</span></p>
+      <p class="sec-head span-6"><b>02</b> Product × Project <span>Two disciplines, one job</span></p>
+      <DualRole />
+      <p class="sec-head span-6"><b>03</b> Products <span>Case studies from the products I've led and built</span></p>
       <ProductRail />
-      <p class="sec-head span-6"><b>04</b> Expertise <span>About, education, skills and certifications</span></p>
+      <p class="sec-head span-6"><b>04</b> How I work <span>Product operating model and principles</span></p>
+      <ProductLoop />
+      <p class="sec-head span-6"><b>05</b> Career <span>From engineer to product leader</span></p>
+      <CareerTabs />
+      <p class="sec-head span-6"><b>06</b> Expertise <span>About, education, skills and certifications</span></p>
 
       <article class="card span-4 reveal">
         <div class="card-label">About <AskLink q="What kind of products does Emtious lead?" /></div>
         <div class="card-body">
-          <p class="lead">I lead AI, data and analytics SaaS products end to end: from voice-of-the-customer research and roadmaps to backlogs that 9 global Scrum teams can ship.</p>
+          <p class="lead">I lead AI, data and analytics SaaS products end to end: from voice-of-the-customer research, roadmaps and PRDs to backlogs that 9 global Scrum teams can ship, measured with KPIs, OKRs and adoption.</p>
           <ul class="chips">
             <li><span class="chip">AI analytics and AI assistants</span></li>
             <li><span class="chip">Agentic AI with human review points</span></li>
@@ -100,16 +107,21 @@ const rails = ['c1', 'c2', 'c3', 'c4', 'c5'];
       <article class="card span-2 reveal" id="certifications">
         <div class="card-label">Certifications <span class="end faint">{certifications.length}</span><AskLink q="Which certifications does Emtious hold?" /></div>
         <div class="card-body certs">
-          {certifications.map((c, i) => (
-            <div class:list={['rail', rails[i % 5]]}>
-              <p class="faint">{c.issuer.replace(/ \(.*\)/, '')}, {c.year}</p>
-              <p class="cname">{c.name}</p>
+          {certGroups.map((g, gi) => (
+            <div class="cgroup">
+              <p class="cg-name mono">{g}</p>
+              {certifications.filter((c) => c.group === g).map((c) => (
+                <div class:list={['rail', rails[gi]]}>
+                  <p class="faint">{c.issuer.replace(/ \(.*\)/, '')}, {c.year}</p>
+                  <p class="cname">{c.name}</p>
+                </div>
+              ))}
             </div>
           ))}
         </div>
       </article>
 
-      <p class="sec-head span-6"><b>05</b> Beyond work <span>Leadership and volunteering</span></p>
+      <p class="sec-head span-6"><b>07</b> Beyond work <span>Leadership and volunteering</span></p>
       <article class="card span-6 reveal">
         <div class="card-label">Leadership and volunteering <span class="end faint">KUET, 2012 to 2016</span><AskLink q="What has Emtious led as a volunteer?" /></div>
         <div class="card-body lgrid">
@@ -123,7 +135,7 @@ const rails = ['c1', 'c2', 'c3', 'c4', 'c5'];
         </div>
       </article>
 
-      <p class="sec-head span-6"><b>06</b> Contact <span>Let's work together</span></p>
+      <p class="sec-head span-6"><b>08</b> Contact <span>Let's work together</span></p>
       <Contact />
     </div>
   </div>
@@ -249,7 +261,9 @@ const rails = ['c1', 'c2', 'c3', 'c4', 'c5'];
 
   .sgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 1.5rem; align-content: start; }
   .sgrid .faint { margin: 0; }
-  .certs { display: flex; flex-direction: column; gap: 0.8rem; }
+  .certs { display: flex; flex-direction: column; gap: 1.1rem; }
+  .cgroup { display: flex; flex-direction: column; gap: 0.65rem; }
+  .cg-name { margin: 0; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-4); }
   .certs p, .lgrid p { margin: 0; }
   .cname { font-size: 0.88rem; font-weight: 500; line-height: 1.35; }
   .lgrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.25rem; }

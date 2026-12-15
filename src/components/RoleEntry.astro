@@ -18,7 +18,12 @@ const { role, color, delay = 0 } = Astro.props;
       <p class="loc mono">{role.location}</p>
     </header>
     <ul class="bullets">
-      {role.bullets.map((b) => <li set:html={md(b)} />)}
+      {role.bullets.map((b) => (
+        <li data-lens={b.lens.join(' ')}>
+          <span set:html={md(b.t)} />
+          {b.product && <a class="case" href={`/projects/${b.product}/`}>Case study</a>}
+        </li>
+      ))}
     </ul>
     <ul class="chips foot">
       {role.tags.map((t) => <li><span class="chip">{t}</span></li>)}
@@ -47,6 +52,11 @@ const { role, color, delay = 0 } = Astro.props;
     color: var(--ink-2); font-size: 0.94rem;
   }
   .bullets li { position: relative; padding-left: 1rem; margin: 0; }
+  .bullets li { transition: opacity .25s var(--ease); }
+  .bullets li.dim { opacity: 0.32; }
+  .case { margin-left: 0.4rem; font-size: 0.8rem; white-space: nowrap; color: var(--accent); text-decoration: none; }
+  .case::after { content: ' →'; }
+  .case:hover { text-decoration: underline; }
   .bullets li::before { content: ''; position: absolute; left: 0; top: 0.65em; width: 4px; height: 4px; border-radius: 50%; background: var(--ink-4); }
   .foot { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
   @media (max-width: 760px) {

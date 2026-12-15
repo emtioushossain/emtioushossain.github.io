@@ -2,13 +2,50 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import RoleEntry from '../components/RoleEntry.astro';
-import { roles } from '../data/profile';
+import { roles, lenses } from '../data/profile';
 const colors = ['var(--accent)', 'var(--c2)', 'var(--c1)'];
 ---
 <Base title="Experience" description="Nine years across engineering, delivery and product leadership.">
   <div class="wrap page">
-    <PageHead crumb="Experience" eyebrow="Experience" title="Where I've shipped."
-      lede="Nine years in three roles: full-stack engineering, then delivery, and since 2022, product leadership for AI and analytics SaaS." />
+    <PageHead crumb="Experience" eyebrow="Experience" title="Where I've built and shipped."
+      lede="Nine years in three roles: full-stack engineering, then product delivery, and since 2022, product leadership for AI and analytics SaaS. Highlight the product, project or engineering side of the work." />
+    <div class="lens no-print reveal" role="group" aria-label="Highlight work by type" hidden>
+      <span class="faint">Highlight</span>
+      <button type="button" aria-pressed="true" data-lens="all">All</button>
+      {lenses.map((l) => (
+        <button type="button" aria-pressed="false" data-lens={l.id}>
+          {l.label} <span>{roles.reduce((n, r) => n + r.bullets.filter((b) => b.lens.includes(l.id)).length, 0)}</span>
+        </button>
+      ))}
+    </div>
     {roles.map((r, i) => <RoleEntry role={r} color={colors[i]} delay={i + 1} />)}
   </div>
 </Base>
+
+<style>
+  .lens { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; margin-bottom: 1.5rem; }
+  .lens .faint { margin-right: 0.4rem; }
+  .lens button {
+    font: inherit; font-size: 0.85rem; cursor: pointer; padding: 0.35em 0.8em; border-radius: 8px;
+    border: 1px solid var(--line); background: var(--card); color: var(--ink-2);
+  }
+  .lens button span { color: var(--ink-4); margin-left: 0.25em; font-family: var(--mono); font-size: 0.75rem; }
+  .lens button:hover { border-color: var(--line-2); color: var(--ink); }
+  .lens button[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .lens button[aria-pressed='true'] span { color: inherit; opacity: 0.6; }
+</style>
+
+<script>
+  // The filter only dims bullets, so every bullet stays readable; without JS it stays hidden.
+  const bar = document.querySelector<HTMLElement>('.lens');
+  if (bar) {
+    bar.hidden = false;
+    const buttons = bar.querySelectorAll<HTMLButtonElement>('[data-lens]');
+    const items = document.querySelectorAll<HTMLElement>('li[data-lens]');
+    buttons.forEach((btn) => btn.addEventListener('click', () => {
+      const l = btn.dataset.lens!;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      items.forEach((li) => li.classList.toggle('dim', l !== 'all' && !li.dataset.lens!.split(' ').includes(l)));
+    }));
+  }
+</script>

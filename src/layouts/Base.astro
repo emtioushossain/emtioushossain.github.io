@@ -7,7 +7,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Palette from '../components/Palette.astro';
 import ChatWidget from '../components/ChatWidget.astro';
-import { profile } from '../data/profile';
+import { profile, education, certifications } from '../data/profile';
 
 interface Props {
   title?: string;
@@ -17,6 +17,26 @@ interface Props {
 const { title, description = `${profile.name}: ${profile.headline}. ${profile.credentials.join(', ')}.` } = Astro.props;
 const fullTitle = title ? `${title} | ${profile.shortName}` : `${profile.name} | ${profile.headline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL('/og.png', Astro.site);
+// Structured data so search engines can show the profile.
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  jobTitle: profile.headline,
+  description: profile.summary,
+  url: new URL('/', Astro.site).href,
+  image: ogImage.href,
+  email: `mailto:${profile.email}`,
+  address: { '@type': 'PostalAddress', addressLocality: 'Dhaka', addressCountry: 'BD' },
+  worksFor: { '@type': 'Organization', name: 'Streams Tech Ltd.' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: education.school },
+  hasCredential: certifications.map((c) => ({
+    '@type': 'EducationalOccupationalCredential', name: c.name, recognizedBy: { '@type': 'Organization', name: c.issuer },
+  })),
+  knowsAbout: ['Product management', 'Agile project management', 'AI products', 'Data and analytics SaaS', 'Scrum'],
+  sameAs: [profile.linkedin, profile.github],
+};
 ---
 <!doctype html>
 <html lang="en">
@@ -27,11 +47,19 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${profile.name}, ${profile.headline}`} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <script type="application/ld+json" set:html={JSON.stringify(person)} />
     <meta name="theme-color" content="#f5f5f8" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0e0f13" media="(prefers-color-scheme: dark)" />
     <script is:inline>

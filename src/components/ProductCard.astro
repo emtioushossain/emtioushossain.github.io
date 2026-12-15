@@ -3,13 +3,13 @@ import type { Product } from '../data/profile';
 interface Props { product: Product; color: string; delay?: number; }
 const { product: p, color, delay = 0 } = Astro.props;
 ---
-<article class="card product reveal" data-categories={p.categories.join('|')} style={`--c:${color};--d:${delay}`}>
+<article class="card product reveal" data-categories={[...p.categories, ...p.pm].join('|')} style={`--c:${color};--d:${delay}`}>
   <p class="card-label">{p.kind}</p>
   <h2>{p.name}</h2>
   <p class="text">{p.text}</p>
   {p.metric && <p class="metric">{p.metric}</p>}
-  <ul class="chips">{p.categories.map((c) => <li><span class="chip">{c}</span></li>)}</ul>
-  <p class="card-foot faint">{p.context}</p>
+  <ul class="chips">{p.pm.map((c) => <li><span class="chip">{c}</span></li>)}</ul>
+  <p class="card-foot"><span class="faint">{p.context}</span><a class="link more" href={`/projects/${p.slug}/`}>Case study<span class="visually-hidden">: {p.name}</span></a></p>
 </article>
 
 <style>
@@ -22,5 +22,7 @@ const { product: p, color, delay = 0 } = Astro.props;
     font-size: 0.88rem; font-weight: 500; border-left: 2px solid var(--c);
     padding-left: 0.75rem; margin-bottom: 1rem;
   }
-  .card-foot { margin-bottom: 0; }
+  .card-foot { margin-bottom: 0; display: flex; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
+  .more::after { content: ' →'; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 </style>

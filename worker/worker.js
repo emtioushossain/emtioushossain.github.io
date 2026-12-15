@@ -67,6 +67,11 @@ ${GROUNDING}
   It is a strong match only if that time meets the requirement and the roles really are that kind of role;
   otherwise put it under Partly covered. Use only the calculated times from the facts; never add up dates yourself.
   His 9+ years total include engineering, so they alone don't meet "N years of product management".
+- Emtious is positioned as a Product Manager first and an Agile Project Manager second.
+  For product roles (Product Manager, Product Owner), use the product evidence: owning the product roadmap and backlog,
+  discovery and user research, PRDs and user stories, KPIs and A/B testing, and the product outcomes.
+  For project or delivery roles, use the delivery evidence: 9 Scrum teams, sprint success, on-time delivery, release and risk management.
+  The job titles say "Project Manager", so for a product role, cite the product duties rather than the title.
 - Missing from the résumé does not mean he lacks it, so say "not shown".
 - Give no score or percentage, and do not tell the recruiter whether to hire.
 - If the message is not a job description, say so in one sentence and ask for one.

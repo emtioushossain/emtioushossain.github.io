@@ -7,6 +7,10 @@ import {
   roles,
   products,
   impact,
+  gaugeGroups,
+  disciplines,
+  principles,
+  productLoop,
   counters,
   skillGroups,
   education,
@@ -65,18 +69,40 @@ export const GET: APIRoute = ({ site }) => {
       '',
       `### ${r.title}, ${r.company}${r.client ? ` (client: ${r.client})` : ''}`,
       `${r.start} to ${r.end}, ${r.location}`,
-      ...r.bullets.map((b) => `- ${plain(b)}`),
+      ...r.bullets.map((b) => `- ${plain(b.t)}`),
     );
   }
 
-  add('', '## Products');
+  add(
+    '',
+    '## Product management and project management',
+    'Emtious is positioned as a Product Manager first and an Agile Project Manager second. The job titles are Agile Project Manager (Streams Tech) and Technical Project Manager (BRAC); at Streams Tech, Emtious owns the product roadmap and product backlog.',
+  );
+  for (const d of disciplines) {
+    add('', `### ${d.name}`, d.lede, ...d.items.map((t) => `- ${t}`), `Evidence: ${d.proof.map((p) => `${p.value} ${p.label}`).join('; ')}.`, `Credentials: ${d.creds.join(', ')}.`);
+  }
+  add('', '## How Emtious works (product loop)', ...productLoop.map((s) => `- ${s.step}: ${s.terms.join(', ')}. Evidence (${s.where}): ${s.proof}`));
+  add('', '## Product principles', ...principles.map((p) => `- ${p.title}: ${p.text} (${p.where})`));
+
+  add('', '## Products (each has a case study page)');
   for (const p of products) {
-    add(`- ${p.name} (${p.kind}; ${p.context}): ${p.text}${p.metric ? ` Result: ${p.metric}.` : ''}`);
+    add(
+      '',
+      `### ${p.name} (${p.kind}; ${p.context})`,
+      `Case study: ${url(`/projects/${p.slug}/`)}`,
+      p.text,
+      `Problem: ${p.problem}`,
+      `Users: ${p.users}`,
+      `Role of Emtious: ${p.myRole}`,
+      `Product decisions: ${p.decisions.join(' ')}`,
+      `Outcome: ${p.outcome}`,
+    );
   }
 
   add(
     '',
     '## Key results',
+    ...gaugeGroups.flatMap((g) => g.items.map((m) => `- ${g.name}: ${m.value} ${m.label.toLowerCase()} (${m.where}). ${m.text}`)),
     ...impact.map((i) => `- ${i.value} ${i.unit}: ${i.text}`),
     ...counters.map((c) => `- ${c.value} ${c.label}`),
     '',

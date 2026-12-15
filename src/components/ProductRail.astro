@@ -6,7 +6,7 @@ const colors = ['var(--c1)', 'var(--c2)', 'var(--c3)', 'var(--c4)', 'var(--c5)',
 <section class="card span-6 prail reveal" aria-labelledby="products-h">
   <div class="card-label">Products <span class="end faint">{products.length} products, 3 employers</span><AskLink q="Which products has Emtious helped build?" /></div>
   <div class="r-head">
-    <h2 id="products-h">What I've helped build.</h2>
+    <h2 id="products-h">Products I've led and built.</h2>
     <div class="r-ctrl">
       <button class="btn btn-ghost btn-sm" type="button" data-dir="-1" aria-label="Previous products">←</button>
       <button class="btn btn-ghost btn-sm" type="button" data-dir="1" aria-label="Next products">→</button>
@@ -20,6 +20,7 @@ const colors = ['var(--c1)', 'var(--c2)', 'var(--c3)', 'var(--c4)', 'var(--c5)',
         <p class="p-text">{p.text}</p>
         {p.metric ? <p class="p-metric">{p.metric}</p> : <p class="p-metric soft">{p.categories.join(', ')}</p>}
         <p class="p-ctx">{p.context}</p>
+        <a class="p-link" href={`/projects/${p.slug}/`}>Read the case study<span class="visually-hidden">: {p.name}</span></a>
       </li>
     ))}
   </ul>
@@ -56,6 +57,14 @@ const colors = ['var(--c1)', 'var(--c2)', 'var(--c3)', 'var(--c4)', 'var(--c5)',
   }
   .p-metric.soft { font-weight: 500; color: var(--ink-3); background: transparent; border: 1px dashed var(--line-2); }
   .p-ctx { font-size: 0.8rem; color: var(--ink-4); }
+  .p-link { margin-top: 0.6rem !important; font-size: 0.85rem; font-weight: 550; color: var(--c); text-decoration: none; }
+  .p-link::after { content: ' →'; display: inline-block; transition: transform .15s; }
+  .p-link:hover::after { transform: translateX(3px); }
+  /* the whole card is the link target */
+  .p-link::before { content: ''; position: absolute; inset: -40rem; }
+  .p { isolation: isolate; }
+  .p-link:focus-visible { outline: 2px solid var(--c); outline-offset: 3px; border-radius: 4px; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   @media (max-width: 640px) { .r-ctrl { display: none; } }
 </style>
 

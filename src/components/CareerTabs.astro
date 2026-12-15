@@ -24,7 +24,7 @@ const colors = ['var(--c1)', 'var(--c2)', 'var(--c3)'];
       <div class="c-panel" role="tabpanel" id={`panel-${r.id}`} aria-labelledby={`tab-${r.id}`} tabindex="0" style={`--c:${colors[i]}`}>
         <h3>{r.title}</h3>
         <p class="p-org">{r.company}{r.client ? `, client ${r.client}` : ''}, {r.location}</p>
-        <ul class="p-list">{r.bullets.slice(0, 4).map((b) => <li set:html={md(b)} />)}</ul>
+        <ul class="p-list">{r.featured.map((n) => <li set:html={md(r.bullets[n].t)} />)}</ul>
         <div class="p-foot">
           <ul class="chips">{r.tags.slice(0, 5).map((t) => <li><span class="chip">{t}</span></li>)}</ul>
           <a class="link" href={`/experience/#${r.id}`}>All {r.bullets.length} highlights</a>

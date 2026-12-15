@@ -1,11 +1,13 @@
 ---
-import { nav, profile } from '../data/profile';
+import { nav, profile, products } from '../data/profile';
 
 type Item = { label: string; hint: string; group: string; href?: string; action?: string; value?: string; download?: boolean };
 const items: Item[] = [
   { label: 'Home', hint: '/', group: 'Pages', href: '/' },
   ...nav.map((n) => ({ label: n.label, hint: n.href, group: 'Pages', href: n.href })),
+  { label: 'How I work', hint: 'Home', group: 'Pages', href: '/#loop-h' },
   { label: 'Contact', hint: 'Home', group: 'Pages', href: '/#contact' },
+  ...products.map((p) => ({ label: `${p.name} case study`, hint: p.kind, group: 'Case studies', href: `/projects/${p.slug}/` })),
   { label: 'Download résumé (PDF)', hint: 'PDF', group: 'Actions', href: profile.resumePdf, download: true },
   { label: 'Copy email address', hint: profile.email, group: 'Actions', action: 'copy', value: profile.email },
   { label: 'Copy phone number', hint: profile.phone, group: 'Actions', action: 'copy', value: profile.phone },

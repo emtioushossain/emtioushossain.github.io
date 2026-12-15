@@ -1,21 +1,29 @@
 ---
-import Base from '../layouts/Base.astro';
-import PageHead from '../components/PageHead.astro';
-import ProductCard from '../components/ProductCard.astro';
-import { products, productCategories } from '../data/profile';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { products, productCategories, pmResponsibilities } from '../../data/profile';
 const colors = ['var(--accent)', 'var(--c2)', 'var(--c3)', 'var(--c1)', 'var(--c4)', 'var(--c5)', 'var(--c2)'];
 ---
 <Base title="Products" description="AI, analytics, data and SaaS products I've led or built.">
   <div class="wrap page">
     <PageHead crumb="Products" eyebrow="Products" title="Selected work."
-      lede="AI analytics for life sciences, field apps for microfinance and public health, and the SaaS platforms in between." />
+      lede="AI analytics for life sciences, field apps for microfinance and public health, and the SaaS platforms in between. Each one opens as a short case study: the problem, the users, the product decisions and the outcome." />
 
     <div class="filters reveal" style="--d:1" role="group" aria-label="Filter products by area">
-      <span class="faint">Filter by area</span>
+      <span class="faint">Area</span>
       <button type="button" aria-pressed="true" data-filter="all">All <span>{products.length}</span></button>
       {productCategories.map((c) => (
         <button type="button" aria-pressed="false" data-filter={c}>
           {c} <span>{products.filter((p) => p.categories.includes(c)).length}</span>
+        </button>
+      ))}
+    </div>
+    <div class="filters reveal" style="--d:1" role="group" aria-label="Filter products by my role">
+      <span class="faint">My role</span>
+      {pmResponsibilities.map((c) => (
+        <button type="button" aria-pressed="false" data-filter={c}>
+          {c} <span>{products.filter((p) => p.pm.includes(c)).length}</span>
         </button>
       ))}
     </div>
@@ -29,7 +37,7 @@ const colors = ['var(--accent)', 'var(--c2)', 'var(--c3)', 'var(--c1)', 'var(--c
 
 <style>
   .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; margin-bottom: 0.75rem; }
-  .filters .faint { margin-right: 0.4rem; }
+  .filters .faint { margin-right: 0.4rem; min-width: 4.5rem; }
   .filters button {
     font: inherit; font-size: 0.85rem; cursor: pointer;
     padding: 0.35em 0.8em; border-radius: 8px;
@@ -39,7 +47,7 @@ const colors = ['var(--accent)', 'var(--c2)', 'var(--c3)', 'var(--c1)', 'var(--c
   .filters button:hover { border-color: var(--line-2); color: var(--ink); }
   .filters button[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
   .filters button[aria-pressed='true'] span { color: inherit; opacity: 0.6; }
-  .count { margin-bottom: 1.25rem; }
+  .count { margin: 0.25rem 0 1.25rem; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); gap: 1rem; }
 </style>
 

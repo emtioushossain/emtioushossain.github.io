@@ -1,26 +1,38 @@
 ---
 import AskLink from './AskLink.astro';
-import { gauges, counters } from '../data/profile';
-const first = gauges[0];
+import { gaugeGroups, counters } from '../data/profile';
+const first = gaugeGroups[0].items[0];
 ---
 <section class="card span-6 dash reveal" aria-labelledby="impact-h">
   <div class="card-label">Impact <span class="end faint">Select a result to see how it happened</span><AskLink q="What results has Emtious's work delivered?" /></div>
-  <h2 id="impact-h" class="dash-title">Results that shipped, not slideware.</h2>
+  <h2 id="impact-h" class="dash-title">Products that moved the numbers, delivered on time.</h2>
 
   <div class="dash-grid">
-    <div class="metrics" role="group" aria-label="Results">
-      {gauges.map((g, i) => (
-        <button class="metric" type="button" style={`--v:${g.pct};--i:${i}`}
-          aria-pressed={i === 0 ? 'true' : 'false'}
-          data-value={g.value} data-label={g.label} data-where={g.where} data-text={g.text}>
-          <span class="m-idx mono">0{i + 1}</span>
-          <span class="m-copy">
-            <span class="m-label">{g.label}</span>
-            <span class="m-where">{g.where}</span>
-          </span>
-          <span class="m-num" data-count>{g.value}</span>
-          <span class="m-bar" aria-hidden="true"><i></i></span>
-        </button>
+    <div class="m-side" data-tabs>
+      <div class="m-seg" role="tablist" aria-label="Result groups">
+        {gaugeGroups.map((g, gi) => (
+          <button role="tab" type="button" id={`rg-${g.id}-t`} aria-controls={`rg-${g.id}`}
+            aria-selected={gi === 0 ? 'true' : 'false'} tabindex={gi === 0 ? 0 : -1}>
+            {g.name}<span class="n">{g.items.length}</span>
+          </button>
+        ))}
+      </div>
+      {gaugeGroups.map((g, gi) => (
+        <div class="metrics" role="tabpanel" id={`rg-${g.id}`} aria-labelledby={`rg-${g.id}-t`}>
+          {g.items.map((m, i) => (
+            <button class="metric" type="button" style={`--v:${m.pct};--i:${i}`}
+              aria-pressed={gi === 0 && i === 0 ? 'true' : 'false'}
+              data-value={m.value} data-label={m.label} data-where={m.where} data-text={m.text}>
+              <span class="m-idx mono">0{i + 1}</span>
+              <span class="m-copy">
+                <span class="m-label">{m.label}</span>
+                <span class="m-where">{m.where}</span>
+              </span>
+              <span class="m-num" data-count>{m.value}</span>
+              <span class="m-bar" aria-hidden="true"><i></i></span>
+            </button>
+          ))}
+        </div>
       ))}
     </div>
 
@@ -31,7 +43,7 @@ const first = gauges[0];
       <p class="s-label">{first.label}</p>
       <p class="s-text">{first.text}</p>
       <div class="s-foot" aria-hidden="true">
-        <span class="s-step mono"><b>01</b> / 0{gauges.length}</span>
+        <span class="s-step mono"><b>01</b> / <span class="s-total">0{gaugeGroups[0].items.length}</span></span>
         <span class="s-timer"><i></i></span>
       </div>
     </div>
@@ -47,6 +59,19 @@ const first = gauges[0];
 <style>
   .dash-title { margin-bottom: 1.6rem; max-width: 30ch; }
   .dash-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1.25rem; align-items: stretch; }
+
+  .m-side { display: flex; flex-direction: column; gap: 0.75rem; min-width: 0; }
+  .m-seg { display: flex; gap: 0.35rem; padding: 0.3rem; border-radius: 14px; background: var(--card-2); border: 1px solid var(--line); }
+  .m-seg [role='tab'] {
+    flex: 1; display: inline-flex; justify-content: center; align-items: center; gap: 0.45rem; padding: 0.5rem 0.8rem;
+    font: inherit; font-size: 0.88rem; font-weight: 550; color: var(--ink-3); cursor: pointer;
+    background: transparent; border: 0; border-radius: 10px; transition: background-color .2s, color .2s;
+  }
+  .m-seg [role='tab']:hover { color: var(--ink); }
+  .m-seg [role='tab'][aria-selected='true'] { background: var(--card-solid); color: var(--ink); box-shadow: var(--shadow); }
+  .m-seg .n { font-family: var(--mono); font-size: 0.7rem; opacity: 0.65; }
+  .metrics[hidden] { display: none; }
+  .metrics + .metrics { margin-top: 0.25rem; }
 
   /* Metric list: monochrome rows, one accent on the selected row. */
   .metrics {
@@ -153,7 +178,8 @@ const first = gauges[0];
     border: 1px solid var(--line); border-radius: 18px; background: var(--card-2);
   }
   .counters > div { padding: 1.2rem 1.3rem; border-left: 1px solid var(--line); }
-  .counters > div:first-child { border-left: 0; }
+  .counters > div:nth-child(4n + 1) { border-left: 0; }
+  .counters > div:nth-child(n + 5) { border-top: 1px solid var(--line); }
   .counters dt {
     font-family: var(--display); font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 700; letter-spacing: -0.045em; line-height: 1;
     font-variant-numeric: tabular-nums;
@@ -165,7 +191,8 @@ const first = gauges[0];
   }
   @media (max-width: 640px) {
     .counters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .counters > div:nth-child(3) { border-left: 0; }
+    .counters > div:nth-child(n) { border-left: 1px solid var(--line); }
+    .counters > div:nth-child(odd) { border-left: 0; }
     .counters > div:nth-child(n + 3) { border-top: 1px solid var(--line); }
     .metric { padding: 0.95rem 1rem 1rem; }
     .card-label .end { display: none; }
@@ -173,23 +200,29 @@ const first = gauges[0];
 </style>
 
 <script>
+  import '../scripts/tabs';
   const dash = document.querySelector<HTMLElement>('.dash');
   const story = dash?.querySelector<HTMLElement>('.story');
   const buttons = [...document.querySelectorAll<HTMLButtonElement>('.dash .metric')];
   const timer = story?.querySelector<HTMLElement>('.s-timer i');
   let current = 0;
 
+  // The metrics in the same group as a button.
+  const group = (b: HTMLButtonElement) => [...b.parentElement!.querySelectorAll<HTMLButtonElement>('.metric')];
+
   const show = (i: number) => {
     if (!story) return;
     current = i;
     const b = buttons[i];
+    const g = group(b);
     buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     const d = b.dataset;
     story.querySelector('.s-where-t')!.textContent = d.where!;
     story.querySelector('.s-value')!.textContent = d.value!;
     story.querySelector('.s-label')!.textContent = d.label!;
     story.querySelector('.s-text')!.textContent = d.text!;
-    story.querySelector('.s-step b')!.textContent = `0${i + 1}`;
+    story.querySelector('.s-step b')!.textContent = `0${g.indexOf(b) + 1}`;
+    story.querySelector('.s-total')!.textContent = `0${g.length}`;
     story.classList.remove('swap');
     if (timer) timer.style.animation = 'none';
     void story.offsetWidth;
@@ -197,17 +230,25 @@ const first = gauges[0];
     if (timer) timer.style.animation = '';
   };
 
+  let stopped = false;
   buttons.forEach((b, i) => b.addEventListener('click', () => {
-    dash?.classList.remove('cycling'); // a choice by the visitor stops the auto-advance
+    stopped = true; // a choice by the visitor stops the auto-advance
+    dash?.classList.remove('cycling');
     show(i);
   }));
 
-  // Auto-advance through the results while the panel is on screen.
+  // Switching group shows that group's first result.
+  dash?.querySelectorAll<HTMLButtonElement>('[role="tab"]').forEach((t) => t.addEventListener('click', () => {
+    const panel = document.getElementById(t.getAttribute('aria-controls')!)!;
+    show(buttons.indexOf(panel.querySelector<HTMLButtonElement>('.metric')!));
+  }));
+
+  // Auto-advance through the active group while the panel is on screen.
   if (dash && timer && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    let stopped = false;
-    buttons.forEach((b) => b.addEventListener('click', () => { stopped = true; }));
     timer.addEventListener('animationend', () => {
-      if (!stopped) show((current + 1) % buttons.length);
+      if (stopped) return;
+      const g = group(buttons[current]);
+      show(buttons.indexOf(g[(g.indexOf(buttons[current]) + 1) % g.length]));
     });
     new IntersectionObserver(([e]) => {
       if (!stopped) dash.classList.toggle('cycling', e.isIntersecting);
