@@ -28,6 +28,13 @@ export const GET: APIRoute = ({ site }) => {
     `Current role: ${profile.roleLine}`,
     `Location: ${profile.location} (${profile.tzLabel})`,
     '',
+    // The model misses facts that sit deep in the file, so the most asked ones come first.
+    '## Quick facts',
+    `- Education: ${education.degree}, ${education.school}, ${education.years}.`,
+    `- Experience: 9+ years in SaaS product development in total, across these roles: ${[...roles].reverse().map((r) => `${r.title} (${r.start} to ${r.end})`).join(', then ')}.`,
+    `- No role is listed between ${roles[1].end} and ${roles[0].start}. The résumé doesn't give a reason.`,
+    `- Certifications: ${certifications.map((c) => c.name).join('; ')}.`,
+    '',
     '## Contact',
     `Email: ${profile.email}`,
     `Phone: ${profile.phone}`,

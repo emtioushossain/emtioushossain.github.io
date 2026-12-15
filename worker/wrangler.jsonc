@@ -3,6 +3,8 @@
   "name": "portfolio-agent",
   "main": "worker.js",
   "compatibility_date": "2026-12-01",
+  // Only the main workers.dev URL. Preview URLs would be extra public copies of the Worker.
+  "preview_urls": false,
 
   // Workers AI (no API key needed)
   "ai": { "binding": "AI" },
