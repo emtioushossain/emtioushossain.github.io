@@ -36,7 +36,7 @@ const colors = ['var(--c1)', 'var(--c2)', 'var(--c3)'];
 </section>
 
 <style>
-  .c-title { font-size: clamp(1.6rem, 3.4vw, 2.3rem); letter-spacing: -0.035em; margin-bottom: 1.6rem; max-width: 30ch; }
+  .c-title { margin-bottom: 1.6rem; max-width: 30ch; }
   .c-grid { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 1.5rem; align-items: start; }
   .c-tabs { display: flex; flex-direction: column; gap: 0.5rem; position: relative; }
   [role='tab'] {
@@ -73,7 +73,7 @@ const colors = ['var(--c1)', 'var(--c2)', 'var(--c3)'];
     .c-panel:not([hidden]) { animation: panel .4s var(--ease); }
     @keyframes panel { from { opacity: 0; transform: translateX(10px); } }
   }
-  .c-panel h3 { font-family: var(--display); font-size: 1.45rem; letter-spacing: -0.03em; }
+  .c-panel h3 { font-size: var(--fs-h3); }
   .p-org { color: var(--ink-3); font-size: 0.9rem; margin: 0.3rem 0 1rem; }
   .p-list { padding-left: 1.1rem; color: var(--ink-2); font-size: 0.93rem; }
   .p-list li + li { margin-top: 0.5rem; }
