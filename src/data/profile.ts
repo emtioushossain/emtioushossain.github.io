@@ -503,12 +503,13 @@ export const education = {
 };
 
 export const certGroups = ['Product', 'Project and Agile', 'Management and other'] as const;
-export const certifications: { name: string; issuer: string; year: string; group: (typeof certGroups)[number] }[] = [
-  { name: 'Certified Scrum Product Owner (CSPO)', issuer: 'Scrum Alliance', year: '2025', group: 'Product' },
+// `short` marks the core credentials, shown as featured badges in the hero and the certifications row.
+export const certifications: { name: string; issuer: string; year: string; group: (typeof certGroups)[number]; short?: string; lens?: string; practice?: string }[] = [
+  { name: 'Certified Scrum Product Owner (CSPO)', short: 'CSPO', lens: 'Product ownership', practice: 'Owns the product roadmap and backlog for AI, data and analytics products at Streams Tech.', issuer: 'Scrum Alliance', year: '2025', group: 'Product' },
   { name: 'Product Management Career Bootcamp', issuer: 'Human Development Network Bangladesh (HDNB)', year: '2026', group: 'Product' },
   { name: 'Digital Product Management', issuer: 'Ostad', year: '2025', group: 'Product' },
-  { name: 'Project Management Professional (PMP)', issuer: 'Project Management Institute (PMI)', year: '2025', group: 'Project and Agile' },
-  { name: 'Certified ScrumMaster (CSM)', issuer: 'Scrum Alliance', year: '2025', group: 'Project and Agile' },
+  { name: 'Project Management Professional (PMP)', short: 'PMP', lens: 'Project management', practice: '94% on-time delivery and 25% faster time-to-market at BRAC.', issuer: 'Project Management Institute (PMI)', year: '2025', group: 'Project and Agile' },
+  { name: 'Certified ScrumMaster (CSM)', short: 'CSM', lens: 'Agile delivery', practice: 'Leads 9 global Scrum teams; sprint success up to 92%.', issuer: 'Scrum Alliance', year: '2025', group: 'Project and Agile' },
   { name: 'Advanced Certificate for Management Professionals (ACMP)', issuer: 'Institute of Business Administration (IBA), University of Dhaka', year: '2023', group: 'Management and other' },
   { name: 'Responsive Website Design and Development', issuer: 'Coders Trust Bangladesh', year: '2018', group: 'Management and other' },
 ];

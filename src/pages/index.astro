@@ -13,6 +13,11 @@ import AskLink from '../components/AskLink.astro';
 import { profile, education, certifications, certGroups, leadership, clients, askTopics } from '../data/profile';
 
 const rails = ['c1', 'c2', 'c3', 'c4', 'c5'];
+const core = certifications.filter((c) => c.short);
+const others = certifications.filter((c) => !c.short);
+const issuer = (i: string) => i.match(/\(([^)]+)\)$/)?.[1] ?? i; // "Project Management Institute (PMI)" → "PMI"
+const plainName = (n: string) => n.replace(/ \([A-Z]+\)$/, '');
+const sealColors = ['var(--viz-product)', 'var(--viz-delivery)', 'var(--c3)'];
 ---
 <Base>
   <div class="wrap home">
@@ -22,6 +27,15 @@ const rails = ['c1', 'c2', 'c3', 'c4', 'c5'];
         <h1 id="hero-h" class="name">{profile.name.split(' ').map((w, i) => <><span class="w" style={`--i:${i}`}>{w}</span>{' '}</>)}</h1>
         <p class="tagline">Product Manager turning <span class="swap grad-text" data-swap="AI analytics|AI assistants|agentic AI">AI and data</span> into products teams trust, and an Agile Project Manager who ships them.</p>
         <p class="intro">{profile.intro}</p>
+        <a class="certified" href="#certifications" aria-label={`Certified: ${core.map((c) => c.name).join(', ')}`}>
+          <span class="cf-label mono">Certified</span>
+          {core.map((c, i) => (
+            <span class="cf" style={`--c:${sealColors[i]}`}>
+              <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 2.5l2.3 1.7 2.9-.1.9 2.7 2.3 1.7-.9 2.7.9 2.7-2.3 1.7-.9 2.7-2.9-.1L12 21.5l-2.3-1.7-2.9.1-.9-2.7-2.3-1.7.9-2.7-.9-2.7 2.3-1.7.9-2.7 2.9.1Z" fill="currentColor" opacity=".18"/><path d="m8.5 12.2 2.3 2.3 4.7-4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <b>{c.short}</b><span class="cf-iss">{issuer(c.issuer)}</span>
+            </span>
+          ))}
+        </a>
         <div class="btn-row">
           <a class="btn" href="#contact">Get in touch</a>
           <a class="btn btn-ghost" href={profile.resumePdf} download>Download résumé</a>
@@ -78,7 +92,7 @@ const rails = ['c1', 'c2', 'c3', 'c4', 'c5'];
       <ProductLoop />
       <p class="sec-head span-6"><b>05</b> Career <span>From engineer to product leader</span></p>
       <CareerTabs />
-      <p class="sec-head span-6"><b>06</b> Expertise <span>About, education, skills and certifications</span></p>
+      <p class="sec-head span-6"><b>06</b> Expertise <span>About, education, certifications and skills</span></p>
 
       <article class="card span-4 reveal">
         <div class="card-label">About <AskLink q="What kind of products does Emtious lead?" /></div>
@@ -104,24 +118,31 @@ const rails = ['c1', 'c2', 'c3', 'c4', 'c5'];
         </div>
       </article>
 
-      <SkillTabs />
-
-      <article class="card span-2 reveal" id="certifications">
-        <div class="card-label">Certifications <span class="end faint">{certifications.length}</span><AskLink q="Which certifications does Emtious hold?" /></div>
-        <div class="card-body certs">
-          {certGroups.map((g, gi) => (
-            <div class="cgroup">
-              <p class="cg-name mono">{g}</p>
-              {certifications.filter((c) => c.group === g).map((c) => (
-                <div class:list={['rail', rails[gi]]}>
-                  <p class="faint">{c.issuer.replace(/ \(.*\)/, '')}, {c.year}</p>
-                  <p class="cname">{c.name}</p>
-                </div>
-              ))}
+      <article class="card span-6 reveal certs-card" id="certifications" aria-labelledby="certs-h">
+        <div class="card-label">Certifications <span class="end faint">{certifications.length} in total</span><AskLink q="Which certifications does Emtious hold?" /></div>
+        <h2 id="certs-h" class="h3 c-title">Certified in product ownership, project management and Agile delivery.</h2>
+        <div class="cert-row">
+          {core.map((c, i) => (
+            <div class="cert" style={`--c:${sealColors[i]}`}>
+              <span class="seal" aria-hidden="true"><span>{c.short}</span></span>
+              <p class="c-lens mono">{c.lens}</p>
+              <h3 class="c-name">{plainName(c.name)} <span class="visually-hidden">({c.short})</span></h3>
+              {c.practice && <p class="c-prac"><span class="mono">In practice</span>{c.practice}</p>}
+              <p class="faint c-iss">{c.issuer}, {c.year}</p>
             </div>
           ))}
+          <div class="cert-more">
+            <p class="c-lens mono">Also completed</p>
+            <ul>
+              {others.map((c) => (
+                <li><span class="c-more-name">{c.name}</span><span class="faint">{issuer(c.issuer).replace('Human Development Network Bangladesh', 'HDNB').replace('Institute of Business Administration (IBA), University of Dhaka', 'IBA, University of Dhaka')}, {c.year}</span></li>
+              ))}
+            </ul>
+          </div>
         </div>
       </article>
+
+      <SkillTabs />
 
       <p class="sec-head span-6"><b>07</b> Beyond work <span>Leadership and volunteering</span></p>
       <article class="card span-6 reveal">
@@ -270,9 +291,57 @@ const rails = ['c1', 'c2', 'c3', 'c4', 'c5'];
 
   .sgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 1.5rem; align-content: start; }
   .sgrid .faint { margin: 0; }
-  .certs { display: flex; flex-direction: column; gap: 1.1rem; }
-  .cgroup { display: flex; flex-direction: column; gap: 0.65rem; }
-  .cg-name { margin: 0; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-4); }
+  /* hero certification hint */
+  .certified {
+    display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 0.5rem; margin: -0.75rem 0 1.75rem;
+    text-decoration: none; color: inherit;
+  }
+  .cf-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-4); margin-right: 0.15rem; }
+  .cf {
+    display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.3rem 0.65rem 0.3rem 0.45rem; border-radius: 999px;
+    font-size: 0.82rem; background: var(--card); border: 1px solid color-mix(in srgb, var(--c) 40%, var(--line));
+    transition: border-color .2s, transform .2s var(--ease);
+  }
+  .cf svg { color: var(--c); }
+  .cf b { font-family: var(--mono); font-weight: 650; letter-spacing: 0.02em; }
+  .cf-iss { color: var(--ink-3); font-size: 0.76rem; }
+  .certified:hover .cf { border-color: var(--c); }
+
+  /* certifications row */
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .c-title { margin-bottom: 1.4rem; max-width: 36ch; }
+  .cert-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.35fr); gap: 1rem; }
+  .cert {
+    position: relative; overflow: hidden; display: flex; flex-direction: column; padding: 1.3rem 1.25rem 1.15rem;
+    border-radius: 18px; background: var(--card-2); border: 1px solid var(--line); border-top: 2px solid var(--c);
+  }
+  .cert::before {
+    content: ''; position: absolute; inset: 0 0 auto; height: 6rem; pointer-events: none;
+    background: radial-gradient(12rem 6rem at 100% 0%, color-mix(in srgb, var(--c) 20%, transparent), transparent 70%);
+  }
+  .cert > * { position: relative; }
+  .seal {
+    width: 4.2rem; height: 4.2rem; border-radius: 50%; display: grid; place-items: center; margin-bottom: 1rem;
+    background: conic-gradient(from 210deg, var(--c), color-mix(in srgb, var(--c) 35%, transparent), var(--c));
+    padding: 3px;
+  }
+  .seal span {
+    width: 100%; height: 100%; border-radius: 50%; display: grid; place-items: center;
+    background: var(--card-solid); font-family: var(--mono); font-weight: 700; font-size: 0.95rem; letter-spacing: 0.02em;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 30%, transparent);
+  }
+  .c-lens { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-4); margin: 0 0 0.35rem; }
+  .c-name { font-size: var(--fs-h4); line-height: 1.25; margin: 0 0 0.4rem; }
+  .c-prac { margin: 0.6rem 0 1rem; font-size: 0.86rem; color: var(--ink-2); line-height: 1.45; padding-left: 0.75rem; border-left: 2px solid color-mix(in srgb, var(--c) 60%, transparent); }
+  .c-prac .mono { display: block; font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-4); margin-bottom: 0.2rem; }
+  .c-iss { margin: auto 0 0; font-size: 0.84rem; }
+  .cert-more { padding: 1.3rem 1.25rem; border-radius: 18px; border: 1px dashed var(--line-2); }
+  .cert-more ul { list-style: none; padding: 0; display: grid; gap: 0.75rem; margin-top: 0.6rem; }
+  .cert-more li { display: grid; gap: 0.1rem; line-height: 1.35; }
+  .c-more-name { font-size: 0.9rem; font-weight: 500; }
+  .cert-more .faint { font-size: 0.8rem; }
+  @media (max-width: 960px) { .cert-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } .cert-more { grid-column: 1 / -1; } .cert-more ul { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .cert-row, .cert-more ul { grid-template-columns: minmax(0, 1fr); } }
   .certs p, .lgrid p { margin: 0; }
   .cname { font-size: 0.88rem; font-weight: 500; line-height: 1.35; }
   .lgrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.25rem; }
