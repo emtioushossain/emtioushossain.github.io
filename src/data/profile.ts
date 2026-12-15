@@ -21,6 +21,8 @@ export const profile = {
   github: 'https://github.com/emtioushossain',
   githubLabel: 'github.com/emtioushossain',
   resumePdf: '/resume.pdf',
+  // Roles Emtious is looking for. Given by Emtious directly; not in the résumé PDF.
+  openTo: ['Product Manager', 'Associate Product Manager', 'Business Analyst'],
 
   intro:
     'I own the roadmap and backlog for AI, data and analytics products used by IQVIA and its global life sciences clients, and I lead the 9 Scrum teams that ship them. Nine years in, I moved from writing the code as a full-stack engineer to deciding what gets built.',
@@ -229,7 +231,7 @@ export const impact = [
 ];
 
 // Percentage results for the homepage dashboard, in two groups. Each one is a bullet in the PDF.
-export type Gauge = { pct: number; value: string; label: string; where: string; text: string };
+export type Gauge = { pct: number; lo?: number; value: string; label: string; where: string; text: string; kind?: 'rate' };
 export const gaugeGroups: { id: string; name: string; items: Gauge[] }[] = [
   {
     id: 'product',
@@ -245,12 +247,12 @@ export const gaugeGroups: { id: string; name: string; items: Gauge[] }[] = [
     id: 'delivery',
     name: 'Delivery outcomes',
     items: [
-      { pct: 92, value: '92%', label: 'Sprint success', where: 'Streams Tech', text: 'Reworked backlog prioritization around high-impact features, with clear acceptance criteria and sprint readiness checks.' },
-      { pct: 94, value: '94%', label: 'On-time delivery', where: 'BRAC', text: 'Owned end-to-end delivery of 3+ web and mobile applications, from discovery to iteration.' },
+      { pct: 92, kind: 'rate', value: '92%', label: 'Sprint success', where: 'Streams Tech', text: 'Reworked backlog prioritization around high-impact features, with clear acceptance criteria and sprint readiness checks.' },
+      { pct: 94, kind: 'rate', value: '94%', label: 'On-time delivery', where: 'BRAC', text: 'Owned end-to-end delivery of 3+ web and mobile applications, from discovery to iteration.' },
       { pct: 30, value: '30%', label: 'Delivery efficiency', where: 'Streams Tech', text: 'Gained by prioritizing the backlog around high-impact features and balancing customer requests, technical debt and new investments.' },
       { pct: 35, value: '35%', label: 'Fewer defects', where: 'Streams Tech', text: 'Introduced TDD/BDD practices and aligned engineering and UX/UI on user needs before development started.' },
       { pct: 25, value: '25%', label: 'Faster time-to-market', where: 'BRAC', text: 'Delivered 3+ web and mobile applications from discovery to iteration, 94% of them on time.' },
-      { pct: 30, value: '20-30%', label: 'Lower downtime and costs', where: 'BRAC', text: 'Led API and ERP integrations that reduced system downtime and operating costs.' },
+      { pct: 30, lo: 20, value: '20-30%', label: 'Lower downtime and costs', where: 'BRAC', text: 'Led API and ERP integrations that reduced system downtime and operating costs.' },
     ],
   },
 ];
@@ -268,6 +270,26 @@ export const counters = [
 ];
 
 export const clients = ['IQVIA', 'UNICEF', 'BRAC', 'UNDP'];
+
+// Headline tiles and per-role scale for the Results dashboard. All from the résumé.
+export const kpis = [
+  { value: '9+', label: 'years in SaaS product development' },
+  { value: '100+', label: 'people across 9 global Scrum teams' },
+  { value: '10+', label: 'global clients on one AI analytics platform' },
+  { value: '7', label: 'products led or built, from AI to field apps' },
+];
+export const roleScale: Record<string, string[]> = {
+  streams: ['9 Scrum teams', '100+ people', '10+ global clients'],
+  brac: ['500+ field staff on BMMS', '3+ apps delivered', '10+ mentored'],
+  mpower: ['10+ SaaS apps', '64 districts', 'UNICEF, BRAC, UNDP'],
+};
+
+/** "Nov 2016" → fractional year (2016.83); "Present" → now. */
+export function yearOf(d: string): number {
+  if (d === 'Present') { const n = new Date(); return n.getFullYear() + n.getMonth() / 12; }
+  const [m, y] = d.split(' ');
+  return Number(y) + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'].indexOf(m) / 12;
+}
 
 export type Product = {
   slug: string;
@@ -503,7 +525,8 @@ export const leadership = [
 // `suggest` shows the question as a chip in the hero and in an empty chat.
 export const askTopics: { q: string; a: string; suggest?: boolean }[] = [
   { q: 'Is Emtious a product manager or a project manager?', suggest: true, a: 'Both, with product first. At Streams Tech, Emtious owns the product roadmap and product backlog for AI, data and analytics products for IQVIA, and leads the 9 global Scrum teams (100+ people) that build them.\n\nProduct side: discovery, PRDs, user stories, backlog prioritization, KPIs and A/B testing. Reports on Orchestrated Analytics are 50%+ faster.\nDelivery side: sprint success up to 92%, defects down 35%, and 94% on-time delivery at BRAC.\n\nCredentials cover both: CSPO for product, PMP and CSM for project delivery.' },
-  { q: 'What does Emtious work on for IQVIA?', suggest: true, a: 'At Streams Tech, Emtious leads 9 global Scrum teams (100+ people) building AI, data and analytics SaaS products for IQVIA and its life sciences clients. They include Orchestrated Analytics, an AI Assistant, an AI Agent and a Data Service Product.' },
+  { q: 'What roles is Emtious open to?', suggest: true, a: `${profile.openTo.slice(0, -1).join(', ')} and ${profile.openTo.at(-1)} roles.\n\nFor product roles: Emtious owns the product roadmap and backlog for AI, data and analytics products at Streams Tech (client IQVIA), and holds the CSPO.\nFor business analysis: PRDs, user stories, acceptance criteria and user research, plus data analytics, dashboards, SQL and Power BI.\n\nThe fastest way to talk is email: ${profile.email}` },
+  { q: 'What does Emtious work on for IQVIA?', a: 'At Streams Tech, Emtious leads 9 global Scrum teams (100+ people) building AI, data and analytics SaaS products for IQVIA and its life sciences clients. They include Orchestrated Analytics, an AI Assistant, an AI Agent and a Data Service Product.' },
   { q: 'Tell me about Orchestrated Analytics', suggest: true, a: 'Orchestrated Analytics is an AI analytics platform that gives commercial and medical teams at 10+ global clients one view of market trends, production forecasts, health reporting and doctor collaboration. Emtious built AI into the reporting workflow, making reports 50%+ faster.' },
   { q: 'How did Emtious go from engineer to product leader?', suggest: true, a: 'In three steps:\n\n• Nov 2016 to Nov 2019: full-stack software engineer at mPower\n• Nov 2019 to Jul 2021: Technical Project Manager at BRAC, owning delivery of 3+ web and mobile applications\n• Dec 2022 to now: Agile Project Manager at Streams Tech, client IQVIA, owning the product roadmap and backlog' },
   { q: 'How does Emtious run product discovery?', a: 'By validating the problem before anything is built. At BRAC, Emtious validated problems through user research and user testing before development, then owned delivery from discovery to iteration.\n\nToday that research and the voice of the customer feed product strategy, roadmaps, PRDs, user stories and acceptance criteria for the AI and analytics products at Streams Tech.' },

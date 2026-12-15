@@ -31,6 +31,10 @@
   --c3: #f29ac4;
   --c4: #f2c46d;
   --c5: #7ee0a8;
+  /* chart series, validated with the dataviz palette checks against the card surface */
+  --viz-product: #8f7dff;
+  --viz-delivery: #14a7bf;
+  --viz-neutral: #5d6072;
 
   --r1: #a497ff; --r2: #6fdcec; --r3: #f29ac4;
   --glow: 0 18px 44px -22px rgb(164 151 255 / 0.45), 0 0 26px -14px rgb(111 220 236 / 0.3);
@@ -83,6 +87,9 @@
   --c3: #b03a78;
   --c4: #94621f;
   --c5: #17885a;
+  --viz-product: #5b47e0;
+  --viz-delivery: #00809f;
+  --viz-neutral: #a3a5b6;
   --r1: #5b47e0; --r2: #0a7285; --r3: #b03a78;
   --glow: 0 16px 36px -24px rgb(91 71 224 / 0.45), 0 0 22px -16px rgb(10 114 133 / 0.3);
   --spot: rgb(91 71 224 / 0.06);

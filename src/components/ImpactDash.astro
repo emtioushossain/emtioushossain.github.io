@@ -1,257 +1,326 @@
 ---
+// Results dashboard. Colour encodes one thing everywhere: product (violet) or delivery (aqua).
+// Charts are plain HTML, so they read without JS, in print and to screen readers.
 import AskLink from './AskLink.astro';
-import { gaugeGroups, counters } from '../data/profile';
-const first = gaugeGroups[0].items[0];
+import { gaugeGroups, kpis, roles, roleScale, yearOf, type Gauge } from '../data/profile';
+
+type Item = Gauge & { group: string; groupName: string };
+const all: Item[] = gaugeGroups.flatMap((g) => g.items.map((m) => ({ ...m, group: g.id, groupName: g.name })));
+// Improvements (percentage change), largest first. Rates such as sprint success are levels, so they get meters.
+const bars = all.filter((m) => m.kind !== 'rate').sort((a, b) => b.pct - a.pct || (a.lo ?? a.pct) - (b.lo ?? b.pct));
+const rates = all.filter((m) => m.kind === 'rate');
+const MAX = 60;
+const ticks = [0, 20, 40, 60];
+const pos = (v: number) => `${(v / MAX) * 100}%`;
+const first = bars[0];
+
+// Career timeline, oldest first.
+const stops = [...roles].reverse().map((r) => ({ ...r, from: yearOf(r.start), to: yearOf(r.end) }));
+const x0 = Math.floor(stops[0].from);
+const x1 = Math.ceil(stops[stops.length - 1].to);
+const years = Array.from({ length: x1 - x0 + 1 }, (_, i) => x0 + i);
+const xp = (y: number) => `${((y - x0) / (x1 - x0)) * 100}%`;
+const tone: Record<string, string> = { mpower: 'neutral', brac: 'delivery', streams: 'product' };
 ---
-<section class="card span-6 dash reveal" aria-labelledby="impact-h">
-  <div class="card-label">Impact <span class="end faint">Select a result to see how it happened</span><AskLink q="What results has Emtious's work delivered?" /></div>
+<section class="card span-6 dash reveal no-glow" aria-labelledby="impact-h">
+  <div class="card-label">Impact <span class="end faint">Hover or select any result for the story</span><AskLink q="What results has Emtious's work delivered?" /></div>
   <h2 id="impact-h" class="dash-title">Products that moved the numbers, delivered on time.</h2>
 
-  <div class="dash-grid">
-    <div class="m-side" data-tabs>
-      <div class="m-seg" role="tablist" aria-label="Result groups">
-        {gaugeGroups.map((g, gi) => (
-          <button role="tab" type="button" id={`rg-${g.id}-t`} aria-controls={`rg-${g.id}`}
-            aria-selected={gi === 0 ? 'true' : 'false'} tabindex={gi === 0 ? 0 : -1}>
-            {g.name}<span class="n">{g.items.length}</span>
-          </button>
-        ))}
-      </div>
-      {gaugeGroups.map((g, gi) => (
-        <div class="metrics" role="tabpanel" id={`rg-${g.id}`} aria-labelledby={`rg-${g.id}-t`}>
-          {g.items.map((m, i) => (
-            <button class="metric" type="button" style={`--v:${m.pct};--i:${i}`}
-              aria-pressed={gi === 0 && i === 0 ? 'true' : 'false'}
-              data-value={m.value} data-label={m.label} data-where={m.where} data-text={m.text}>
-              <span class="m-idx mono">0{i + 1}</span>
-              <span class="m-copy">
-                <span class="m-label">{m.label}</span>
-                <span class="m-where">{m.where}</span>
-              </span>
-              <span class="m-num" data-count>{m.value}</span>
-              <span class="m-bar" aria-hidden="true"><i></i></span>
+  <dl class="kpis">
+    {kpis.map((k) => <div><dt data-count>{k.value}</dt><dd>{k.label}</dd></div>)}
+  </dl>
+
+  <div class="dgrid">
+    <figure class="panel" aria-labelledby="bars-h">
+      <div class="p-head">
+        <div>
+          <h3 id="bars-h">Measured improvements</h3>
+          <p class="p-sub">Change each product or practice delivered, largest first</p>
+        </div>
+        <div class="legend" role="group" aria-label="Show results by type">
+          <button type="button" aria-pressed="true" data-show="all">All</button>
+          {gaugeGroups.map((g) => (
+            <button type="button" aria-pressed="false" data-show={g.id} class={`sw-${g.id}`}>
+              <i aria-hidden="true"></i>{g.name}
             </button>
           ))}
         </div>
-      ))}
-    </div>
+      </div>
 
-    <div class="story" aria-live="polite">
-      <div class="s-glow" aria-hidden="true"></div>
-      <p class="s-where mono"><span class="s-dot" aria-hidden="true"></span><span class="s-where-t">{first.where}</span></p>
-      <p class="s-value">{first.value}</p>
-      <p class="s-label">{first.label}</p>
-      <p class="s-text">{first.text}</p>
-      <div class="s-foot" aria-hidden="true">
-        <span class="s-step mono"><b>01</b> / <span class="s-total">0{gaugeGroups[0].items.length}</span></span>
-        <span class="s-timer"><i></i></span>
+      <ol class="bars">
+        {bars.map((m, i) => (
+          <li data-group={m.group} class={`s-${m.group}`}>
+            <button class="row" type="button" aria-pressed={i === 0 ? 'true' : 'false'}
+              data-value={m.value} data-label={m.label} data-where={m.where} data-text={m.text} data-group={m.groupName}
+              aria-label={`${m.label}, ${m.value}, ${m.where}. ${m.groupName}.`}>
+              <span class="r-label"><b>{m.label}</b><small>{m.where}</small></span>
+              <span class="track" aria-hidden="true">
+                {m.lo
+                  ? <><i class="bar" style={`--w:${pos(m.lo)};--i:${i}`}></i><i class="rng" style={`--l:${pos(m.lo)};--w:${pos(m.pct - m.lo)};--i:${i}`}></i></>
+                  : <i class="bar end" style={`--w:${pos(m.pct)};--i:${i}`}></i>}
+              </span>
+              <span class="r-val">{m.value}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
+      <div class="axis" aria-hidden="true">
+        <span></span>
+        <span class="ticks">{ticks.map((t) => <i style={`left:${pos(t)}`}>{t}%</i>)}</span>
+        <span></span>
+      </div>
+      <figcaption class="faint note">"+" means at least that much. The range bar is the 20-30% the résumé gives.</figcaption>
+    </figure>
+
+    <div class="side">
+      <figure class="panel" aria-labelledby="rel-h">
+        <h3 id="rel-h">Delivery reliability</h3>
+        <p class="p-sub">Share of sprints and releases that landed</p>
+        <ul class="meters">
+          {rates.map((m) => (
+            <li class="s-delivery" data-group="delivery">
+              <button class="row meter" type="button" aria-pressed="false"
+                data-value={m.value} data-label={m.label} data-where={m.where} data-text={m.text} data-group="Delivery outcomes"
+                aria-label={`${m.label}, ${m.value} of 100%, ${m.where}.`}>
+                <span class="m-top"><b>{m.label}</b><span class="m-val">{m.value}</span></span>
+                <span class="m-track" aria-hidden="true"><i class="bar end" style={`--w:${m.pct}%;--i:2`}></i><i class="m-full"></i></span>
+                <small>{m.where}</small>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </figure>
+
+      <div class="panel detail" aria-live="polite">
+        <p class="d-group mono"><i class={`dot s-${first.group}`} aria-hidden="true"></i><span class="d-group-t">{first.groupName}</span></p>
+        <p class="d-value">{first.value}</p>
+        <p class="d-label">{first.label} <span class="faint">· <span class="d-where">{first.where}</span></span></p>
+        <p class="d-text">{first.text}</p>
       </div>
     </div>
   </div>
 
-  <dl class="counters">
-    {counters.map((c) => (
-      <div><dt data-count>{c.value}</dt><dd>{c.label}</dd></div>
-    ))}
-  </dl>
+  <figure class="panel tl" aria-labelledby="tl-h">
+    <div class="p-head">
+      <div>
+        <h3 id="tl-h">Career timeline</h3>
+        <p class="p-sub">Time in each role, and the scale of the work</p>
+      </div>
+      <ul class="legend static" aria-label="Stages">
+        <li class="sw-neutral"><i aria-hidden="true"></i>Engineering</li>
+        <li class="sw-delivery"><i aria-hidden="true"></i>Product delivery</li>
+        <li class="sw-product"><i aria-hidden="true"></i>Product leadership</li>
+      </ul>
+    </div>
+    <ol class="tl-rows">
+      {stops.map((r) => (
+        <li class={`tl-row s-${tone[r.id]}`}>
+          <p class="tl-label"><b>{r.stage}</b><small>{r.title}, {r.company.replace(' (Head Office)', '')}{r.client ? ` · ${r.client}` : ''}</small></p>
+          <div class="tl-track">
+            <span class="tl-grid" aria-hidden="true">{years.map((y) => <i style={`left:${xp(y)}`}></i>)}</span>
+            <span class:list={['tl-bar', { live: r.current }]} style={`left:${xp(r.from)};width:calc(${xp(r.to)} - ${xp(r.from)})`}>
+              <span class="visually-hidden">{r.start} to {r.end}</span>
+            </span>
+            <ul class="tl-scale">{roleScale[r.id].map((s) => <li>{s}</li>)}</ul>
+          </div>
+          <p class="tl-dur"><b>{(r.to - r.from).toFixed(1)}</b> yrs<small>{r.start.split(' ')[1]}–{r.current ? 'now' : r.end.split(' ')[1]}</small></p>
+        </li>
+      ))}
+    </ol>
+    <div class="axis tl-axis" aria-hidden="true">
+      <span></span>
+      <span class="ticks">{years.map((y, i) => <i style={`left:${xp(y)}`} class:list={{ odd: i % 2 === 1 }}>{y}</i>)}</span>
+      <span></span>
+    </div>
+  </figure>
 </section>
 
 <style>
-  .dash-title { margin-bottom: 1.6rem; max-width: 30ch; }
-  .dash-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1.25rem; align-items: stretch; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .dash-title { margin-bottom: 1.5rem; max-width: 30ch; }
 
-  .m-side { display: flex; flex-direction: column; gap: 0.75rem; min-width: 0; }
-  .m-seg { display: flex; gap: 0.35rem; padding: 0.3rem; border-radius: 14px; background: var(--card-2); border: 1px solid var(--line); }
-  .m-seg [role='tab'] {
-    flex: 1; display: inline-flex; justify-content: center; align-items: center; gap: 0.45rem; padding: 0.5rem 0.8rem;
-    font: inherit; font-size: 0.88rem; font-weight: 550; color: var(--ink-3); cursor: pointer;
-    background: transparent; border: 0; border-radius: 10px; transition: background-color .2s, color .2s;
-  }
-  .m-seg [role='tab']:hover { color: var(--ink); }
-  .m-seg [role='tab'][aria-selected='true'] { background: var(--card-solid); color: var(--ink); box-shadow: var(--shadow); }
-  .m-seg .n { font-family: var(--mono); font-size: 0.7rem; opacity: 0.65; }
-  .metrics[hidden] { display: none; }
-  .metrics + .metrics { margin-top: 0.25rem; }
+  /* series colour, set once per element and used by every mark inside it */
+  .s-product { --s: var(--viz-product); }
+  .s-delivery { --s: var(--viz-delivery); }
+  .s-neutral { --s: var(--viz-neutral); }
 
-  /* Metric list: monochrome rows, one accent on the selected row. */
-  .metrics {
-    display: grid; align-content: stretch;
-    border: 1px solid var(--line); border-radius: 18px; overflow: hidden;
-    background: var(--card-2);
-  }
-  .metric {
-    position: relative; display: grid; align-items: center; gap: 0.35rem 1rem;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    padding: 1.05rem 1.3rem 1.15rem;
-    font: inherit; color: var(--ink); text-align: left; cursor: pointer;
-    background: transparent; border: 0; border-top: 1px solid var(--line);
-    transition: background-color .3s var(--ease);
-  }
-  .metric:first-child { border-top: 0; }
-  .metric::before {
-    content: ''; position: absolute; left: 0; top: 18%; bottom: 18%; width: 2px; border-radius: 2px;
-    background: var(--grad); opacity: 0; transform: scaleY(.3);
-    transition: opacity .3s, transform .4s var(--ease);
-  }
-  .metric:hover { background: color-mix(in srgb, var(--ink) 3%, transparent); }
-  .metric[aria-pressed='true'] { background: linear-gradient(90deg, var(--accent-soft), transparent 85%); }
-  .metric[aria-pressed='true']::before { opacity: 1; transform: none; }
-  .metric:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-
-  .m-idx { font-size: 0.72rem; color: var(--ink-4); transition: color .3s; }
-  .m-copy { display: grid; gap: 0.1rem; min-width: 0; }
-  .m-label { font-weight: 550; font-size: 0.98rem; }
-  .m-where { font-size: 0.8rem; color: var(--ink-4); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .m-num {
-    font-family: var(--display); font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.1rem); font-weight: 700;
+  /* KPI tiles */
+  .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; margin: 0 0 1rem; }
+  .kpis > div { padding: 1.1rem 1.2rem; border-radius: 16px; background: var(--card-2); border: 1px solid var(--line); }
+  .kpis dt {
+    font-family: var(--display); font-size: clamp(1.8rem, 1.4rem + 1.4vw, 2.5rem); font-weight: 750;
     letter-spacing: -0.045em; line-height: 1; font-variant-numeric: tabular-nums;
-    color: var(--ink-3); transition: color .3s;
   }
-  .metric[aria-pressed='true'] .m-idx { color: var(--accent); }
-  .metric[aria-pressed='true'] .m-num {
-    background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
+  .kpis dd { margin: 0.45rem 0 0; color: var(--ink-3); font-size: 0.84rem; line-height: 1.35; }
 
-  .m-bar {
-    grid-column: 1 / -1; position: relative; height: 3px; margin-top: 0.55rem;
-    border-radius: 3px; background: color-mix(in srgb, var(--ink) 8%, transparent);
-  }
-  .m-bar i {
-    position: absolute; inset: 0; border-radius: inherit; transform-origin: left;
-    transform: scaleX(calc(var(--v) / 100));
-    background: color-mix(in srgb, var(--ink-3) 45%, transparent);
-    transition: transform 1.3s calc(.15s + var(--i) * 90ms) var(--ease), background .3s;
-  }
-  .metric[aria-pressed='true'] .m-bar i {
-    background: var(--grad);
-    box-shadow: 0 0 12px -1px color-mix(in srgb, var(--accent) 70%, transparent);
-  }
-  :global(.pre) .m-bar i { transform: scaleX(0); transition: none; }
+  .dgrid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 1rem; align-items: stretch; }
+  .panel { margin: 0; padding: 1.3rem 1.4rem; border-radius: 18px; background: var(--card-2); border: 1px solid var(--line); min-width: 0; }
+  .panel h3 { font-size: var(--fs-h4); margin: 0; }
+  .p-sub { color: var(--ink-3); font-size: 0.84rem; margin: 0.2rem 0 0; }
+  .p-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: 0.75rem 1rem; margin-bottom: 1.1rem; }
 
-  /* Story panel. */
-  .story {
-    position: relative; isolation: isolate; overflow: hidden;
-    display: flex; flex-direction: column; justify-content: center;
-    padding: 1.6rem 1.7rem 1.3rem; border-radius: 18px;
-    background: var(--card-2); border: 1px solid var(--line);
+  /* legend, doubling as a filter */
+  .legend { display: flex; flex-wrap: wrap; gap: 0.35rem; list-style: none; }
+  .legend button, .legend li {
+    display: inline-flex; align-items: center; gap: 0.45rem; font: inherit; font-size: 0.8rem;
+    padding: 0.3em 0.7em; border-radius: 8px; color: var(--ink-2);
+    border: 1px solid var(--line); background: var(--card-solid);
   }
-  .s-glow {
-    position: absolute; inset: -30% -30% auto auto; width: 75%; aspect-ratio: 1; z-index: -1;
-    background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 26%, transparent), transparent),
-                radial-gradient(closest-side at 30% 70%, color-mix(in srgb, var(--accent-2) 18%, transparent), transparent);
-    filter: blur(10px);
-  }
-  .story p { margin: 0; }
-  .s-where { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.78rem; color: var(--ink-3); margin-bottom: 1rem !important; }
-  .s-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-2) 22%, transparent); }
-  .s-value {
-    font-family: var(--display); font-size: clamp(3rem, 2.2rem + 3vw, 4.4rem); font-weight: 750;
-    letter-spacing: -0.055em; line-height: 0.95; font-variant-numeric: tabular-nums;
-    background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
-    padding-bottom: 0.05em;
-  }
-  .s-label { font-family: var(--display); font-size: var(--fs-h3); font-weight: 650; letter-spacing: -0.02em; margin: 0.35rem 0 0.8rem !important; }
-  .s-text { color: var(--ink-2); font-size: 0.95rem; line-height: 1.55; }
-  .s-foot { display: flex; align-items: center; gap: 0.9rem; margin-top: auto; padding-top: 1.4rem; }
-  .s-step { font-size: 0.72rem; color: var(--ink-4); white-space: nowrap; }
-  .s-step b { color: var(--ink); font-weight: 600; }
-  .s-timer { flex: 1; height: 2px; border-radius: 2px; background: var(--line-2); overflow: hidden; }
-  .s-timer i { display: block; height: 100%; background: var(--grad); transform-origin: left; transform: scaleX(0); }
+  .legend button { cursor: pointer; }
+  .legend button:hover { border-color: var(--line-2); color: var(--ink); }
+  .legend button[aria-pressed='true'] { border-color: var(--ink-3); color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink-3); }
+  .legend i { width: 10px; height: 10px; border-radius: 3px; background: var(--s); }
+  .sw-product { --s: var(--viz-product); }
+  .sw-delivery { --s: var(--viz-delivery); }
+  .sw-neutral { --s: var(--viz-neutral); }
 
+  /* bar rows: label | plot | value */
+  .bars, .meters, .tl-rows, .tl-scale, .legend { list-style: none; padding: 0; margin-left: 0; }
+  .bars li { transition: opacity .3s var(--ease); }
+  .bars li.dim { opacity: 0.28; }
+  .row {
+    width: 100%; display: grid; grid-template-columns: 11.5rem minmax(0, 1fr) 4.4rem; align-items: center; gap: 0.9rem;
+    padding: 0.5rem 0.6rem; margin: 0 -0.6rem; width: calc(100% + 1.2rem);
+    font: inherit; color: var(--ink); text-align: left; cursor: pointer;
+    background: transparent; border: 0; border-radius: 10px; transition: background-color .2s;
+  }
+  .row:hover, .row[aria-pressed='true'] { background: color-mix(in srgb, var(--s) 9%, transparent); }
+  .row:focus-visible { outline: 2px solid var(--s); outline-offset: -2px; }
+  .r-label { display: grid; min-width: 0; line-height: 1.25; }
+  .r-label b { font-weight: 550; font-size: 0.9rem; }
+  .r-label small, .meter small { font-size: 0.75rem; color: var(--ink-4); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .r-val { font-family: var(--display); font-weight: 700; font-size: 1.05rem; letter-spacing: -0.03em; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .track {
+    position: relative; height: 14px;
+    /* recessive gridlines at 0, 20, 40 and 60% */
+    --gl: linear-gradient(var(--line-2), var(--line-2));
+    background: var(--gl) 0 0 / 1px 100% no-repeat, var(--gl) 33.333% 0 / 1px 100% no-repeat,
+      var(--gl) 66.667% 0 / 1px 100% no-repeat, var(--gl) 100% 0 / 1px 100% no-repeat;
+  }
+  .bar, .rng { position: absolute; top: 1px; bottom: 1px; left: 0; width: var(--w); transform-origin: left; }
+  .bar { background: var(--s); }
+  .bar.end { border-radius: 0 4px 4px 0; }
+  .rng {
+    left: calc(var(--l) + 2px); width: calc(var(--w) - 2px); border-radius: 0 4px 4px 0;
+    background: repeating-linear-gradient(135deg, var(--s) 0 2px, transparent 2px 5px);
+    box-shadow: inset 0 0 0 1px var(--s);
+  }
+  .bar, .rng { transition: transform 1s calc(.1s + var(--i) * 70ms) var(--ease); }
+  :global(.pre) .bar, :global(.pre) .rng { transform: scaleX(0); transition: none; }
+
+  .axis { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr) 4.4rem; gap: 0.9rem; margin-top: 0.4rem; }
+  .ticks { position: relative; height: 1rem; }
+  .ticks i { position: absolute; transform: translateX(-50%); font-style: normal; font-size: 0.7rem; color: var(--ink-4); font-family: var(--mono); }
+  .ticks i:first-child { transform: none; }
+  .note { font-size: 0.75rem; margin: 0.9rem 0 0; }
+
+  /* reliability meters */
+  .side { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+  .meters { display: grid; gap: 0.35rem; margin-top: 0.9rem; }
+  .row.meter { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.45rem; }
+  .m-top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  .m-top b { font-weight: 550; font-size: 0.9rem; }
+  .m-val { font-family: var(--display); font-weight: 750; font-size: 1.6rem; letter-spacing: -0.04em; line-height: 1; }
+  .m-track { position: relative; height: 10px; }
+  .m-full { position: absolute; inset: 1px 0; border-radius: 4px; background: color-mix(in srgb, var(--ink) 8%, transparent); }
+  .m-track .bar { z-index: 1; top: 0; bottom: 0; }
+
+  /* linked detail panel */
+  .detail { flex: 1; display: flex; flex-direction: column; justify-content: center; position: relative; overflow: hidden; }
+  .detail p { margin: 0; }
+  .d-group { display: flex; align-items: center; gap: 0.5rem; font-size: 0.72rem; color: var(--ink-3); margin-bottom: 0.6rem !important; }
+  .dot { width: 8px; height: 8px; border-radius: 3px; background: var(--s); }
+  .d-value { font-family: var(--display); font-size: clamp(2.4rem, 2rem + 1.6vw, 3.2rem); font-weight: 800; letter-spacing: -0.05em; line-height: 1; }
+  .d-label { font-weight: 600; margin: 0.4rem 0 0.6rem !important; }
+  .d-text { color: var(--ink-2); font-size: 0.9rem; line-height: 1.55; }
   @media (prefers-reduced-motion: no-preference) {
-    .story.swap > :not(.s-glow, .s-foot) { animation: s-in .5s var(--ease) backwards; }
-    .story.swap > .s-value { animation-delay: 50ms; }
-    .story.swap > .s-label { animation-delay: 100ms; }
-    .story.swap > .s-text { animation-delay: 150ms; }
-    .story.swap .s-glow { animation: s-glow .8s var(--ease); }
-    @keyframes s-in { from { opacity: 0; transform: translateY(10px); filter: blur(4px); } }
-    @keyframes s-glow { from { opacity: 0; transform: scale(.7); } }
-
-    .dash.cycling .s-timer i { animation: s-timer 6s linear forwards; }
-    .dash.cycling:is(:hover, :focus-within) .s-timer i { animation-play-state: paused; }
-    @keyframes s-timer { to { transform: scaleX(1); } }
+    .detail.swap > * { animation: swap .35s var(--ease) backwards; }
+    .detail.swap > :nth-child(2) { animation-delay: 40ms; }
+    .detail.swap > :nth-child(3) { animation-delay: 80ms; }
+    .detail.swap > :nth-child(4) { animation-delay: 120ms; }
+    @keyframes swap { from { opacity: 0; transform: translateY(6px); } }
   }
 
-  /* Scale counters. */
-  .counters {
-    display: grid; grid-template-columns: repeat(4, 1fr); margin: 1.25rem 0 0;
-    border: 1px solid var(--line); border-radius: 18px; background: var(--card-2);
+  /* career timeline */
+  .tl { margin-top: 1rem; }
+  .tl-row { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr) 4.4rem; gap: 0.9rem; align-items: start; padding: 0.6rem 0; }
+  .tl-row + .tl-row { border-top: 1px dashed var(--line); }
+  .tl-label { display: grid; margin: 0; line-height: 1.3; }
+  .tl-label b { font-weight: 600; font-size: 0.92rem; }
+  .tl-label small { font-size: 0.75rem; color: var(--ink-4); }
+  .tl-track { position: relative; padding-top: 0.15rem; }
+  .tl-grid { position: absolute; inset: 0 0 auto; height: 18px; }
+  .tl-grid i { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line-2); }
+  .tl-bar {
+    position: relative; display: block; height: 16px; border-radius: 4px; background: var(--s);
+    transform-origin: left; transition: transform 1.1s .2s var(--ease);
   }
-  .counters > div { padding: 1.2rem 1.3rem; border-left: 1px solid var(--line); }
-  .counters > div:nth-child(4n + 1) { border-left: 0; }
-  .counters > div:nth-child(n + 5) { border-top: 1px solid var(--line); }
-  .counters dt {
-    font-family: var(--display); font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 700; letter-spacing: -0.045em; line-height: 1;
-    font-variant-numeric: tabular-nums;
-  }
-  .counters dd { margin: 0.45rem 0 0; color: var(--ink-3); font-size: 0.84rem; line-height: 1.35; }
+  :global(.pre) .tl-bar { transform: scaleX(0); transition: none; }
+  .tl-bar.live { border-radius: 4px 0 0 4px; background: linear-gradient(90deg, var(--s) 80%, color-mix(in srgb, var(--s) 35%, transparent)); }
+  .tl-scale { display: flex; flex-wrap: wrap; gap: 0.3rem; list-style: none; margin-top: 0.55rem; }
+  .tl-scale li { font-size: 0.74rem; padding: 0.12em 0.55em; border-radius: 6px; color: var(--ink-2); background: color-mix(in srgb, var(--s) 13%, transparent); }
+  .tl-dur { margin: 0; text-align: right; line-height: 1.2; }
+  .tl-dur b { font-family: var(--display); font-size: 1.1rem; letter-spacing: -0.03em; }
+  .tl-dur small { display: block; font-size: 0.7rem; color: var(--ink-4); }
+  .tl-axis { margin-top: 0.2rem; }
 
   @media (max-width: 960px) {
-    .dash-grid { grid-template-columns: minmax(0, 1fr); }
+    .dgrid { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 640px) {
-    .counters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .counters > div:nth-child(n) { border-left: 1px solid var(--line); }
-    .counters > div:nth-child(odd) { border-left: 0; }
-    .counters > div:nth-child(n + 3) { border-top: 1px solid var(--line); }
-    .metric { padding: 0.95rem 1rem 1rem; }
+    .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .panel { padding: 1.1rem 1rem; }
+    .row, .axis, .tl-row { grid-template-columns: minmax(0, 1fr) 4.2rem; gap: 0.35rem 0.75rem; }
+    .row.meter { grid-template-columns: minmax(0, 1fr); }
+    .r-label, .tl-label { grid-column: 1 / -1; }
+    .axis > span:first-child { display: none; }
+    .ticks i.odd { display: none; }
     .card-label .end { display: none; }
   }
+  @media print { .bar, .rng, .tl-bar { transform: none !important; } }
 </style>
 
 <script>
-  import '../scripts/tabs';
   const dash = document.querySelector<HTMLElement>('.dash');
-  const story = dash?.querySelector<HTMLElement>('.story');
-  const buttons = [...document.querySelectorAll<HTMLButtonElement>('.dash .metric')];
-  const timer = story?.querySelector<HTMLElement>('.s-timer i');
-  let current = 0;
+  if (dash) {
+    const detail = dash.querySelector<HTMLElement>('.detail')!;
+    const rows = [...dash.querySelectorAll<HTMLButtonElement>('.row')];
+    let pinned: HTMLButtonElement | null = rows[0];
 
-  // The metrics in the same group as a button.
-  const group = (b: HTMLButtonElement) => [...b.parentElement!.querySelectorAll<HTMLButtonElement>('.metric')];
+    const show = (b: HTMLButtonElement) => {
+      const d = b.dataset;
+      const series = b.closest<HTMLElement>('li')!.dataset.group!;
+      const dot = detail.querySelector('.dot')!;
+      dot.classList.remove('s-product', 's-delivery');
+      dot.classList.add(`s-${series}`);
+      detail.querySelector('.d-group-t')!.textContent = d.group!;
+      detail.querySelector('.d-value')!.textContent = d.value!;
+      detail.querySelector('.d-label')!.firstChild!.textContent = `${d.label} `;
+      detail.querySelector('.d-where')!.textContent = d.where!;
+      detail.querySelector('.d-text')!.textContent = d.text!;
+      detail.classList.remove('swap');
+      void detail.offsetWidth;
+      detail.classList.add('swap');
+    };
+    const press = (b: HTMLButtonElement | null) => rows.forEach((r) => r.setAttribute('aria-pressed', String(r === b)));
 
-  const show = (i: number) => {
-    if (!story) return;
-    current = i;
-    const b = buttons[i];
-    const g = group(b);
-    buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    const d = b.dataset;
-    story.querySelector('.s-where-t')!.textContent = d.where!;
-    story.querySelector('.s-value')!.textContent = d.value!;
-    story.querySelector('.s-label')!.textContent = d.label!;
-    story.querySelector('.s-text')!.textContent = d.text!;
-    story.querySelector('.s-step b')!.textContent = `0${g.indexOf(b) + 1}`;
-    story.querySelector('.s-total')!.textContent = `0${g.length}`;
-    story.classList.remove('swap');
-    if (timer) timer.style.animation = 'none';
-    void story.offsetWidth;
-    story.classList.add('swap');
-    if (timer) timer.style.animation = '';
-  };
-
-  let stopped = false;
-  buttons.forEach((b, i) => b.addEventListener('click', () => {
-    stopped = true; // a choice by the visitor stops the auto-advance
-    dash?.classList.remove('cycling');
-    show(i);
-  }));
-
-  // Switching group shows that group's first result.
-  dash?.querySelectorAll<HTMLButtonElement>('[role="tab"]').forEach((t) => t.addEventListener('click', () => {
-    const panel = document.getElementById(t.getAttribute('aria-controls')!)!;
-    show(buttons.indexOf(panel.querySelector<HTMLButtonElement>('.metric')!));
-  }));
-
-  // Auto-advance through the active group while the panel is on screen.
-  if (dash && timer && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    timer.addEventListener('animationend', () => {
-      if (stopped) return;
-      const g = group(buttons[current]);
-      show(buttons.indexOf(g[(g.indexOf(buttons[current]) + 1) % g.length]));
+    rows.forEach((b) => {
+      // hover and focus preview a result; a click pins it
+      b.addEventListener('pointerenter', () => show(b));
+      b.addEventListener('focus', () => show(b));
+      b.addEventListener('pointerleave', () => { if (pinned) show(pinned); });
+      b.addEventListener('click', () => { pinned = b; press(b); show(b); });
     });
-    new IntersectionObserver(([e]) => {
-      if (!stopped) dash.classList.toggle('cycling', e.isIntersecting);
-    }, { threshold: 0.35 }).observe(dash);
+
+    // The legend filters by dimming, so the scale and colours never change.
+    const legend = [...dash.querySelectorAll<HTMLButtonElement>('[data-show]')];
+    legend.forEach((btn) => btn.addEventListener('click', () => {
+      const g = btn.dataset.show!;
+      legend.forEach((x) => x.setAttribute('aria-pressed', String(x === btn)));
+      dash.querySelectorAll<HTMLElement>('.bars li').forEach((li) => li.classList.toggle('dim', g !== 'all' && li.dataset.group !== g));
+      const firstShown = rows.find((r) => r.closest('.bars') && (g === 'all' || r.closest<HTMLElement>('li')!.dataset.group === g));
+      if (firstShown) { pinned = firstShown; press(firstShown); show(firstShown); }
+    }));
   }
 </script>
