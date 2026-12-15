@@ -9,10 +9,12 @@ const data = {
 ---
 <div id="cw" class="no-print" data-cw={JSON.stringify(data)}>
   <button id="cw-toggle" type="button" aria-label="Ask the AI assistant" aria-expanded="false" aria-controls="cw-panel">
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.2 7.5L3 21l2-5.8A8.4 8.4 0 1 1 21 11.5Z" /><path d="M8.5 11.5h.01M12.5 11.5h.01M16.5 11.5h.01" /></svg>
+    <svg class="cw-spark" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3.5l1.8 5.2 5.2 1.8-5.2 1.8-1.8 5.2-1.8-5.2-5.2-1.8 5.2-1.8Z" fill="currentColor"/><path d="M18 14.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9Z" fill="currentColor" opacity=".75"/><circle cx="18.5" cy="5" r="1.3" fill="currentColor" opacity=".6"/></svg>
+    <svg class="cw-x" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
   </button>
   <section id="cw-panel" role="dialog" aria-labelledby="cw-title" hidden>
     <div id="cw-head">
+      <span class="cw-avatar" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M10.5 3.5l1.8 5.2 5.2 1.8-5.2 1.8-1.8 5.2-1.8-5.2-5.2-1.8 5.2-1.8Z" fill="currentColor"/><path d="M18 14.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9Z" fill="currentColor" opacity=".75"/></svg></span>
       <h2 id="cw-title">Emtious's assistant</h2>
       <button id="cw-clear" type="button">New chat</button>
       <button id="cw-expand" class="cw-ico" type="button" aria-label="Expand to full screen" aria-pressed="false">
@@ -36,10 +38,25 @@ const data = {
 <style is:global>
   #cw { position: fixed; right: 20px; bottom: 20px; z-index: 60; font-family: var(--font); }
   #cw button { font-family: inherit; cursor: pointer; }
-  #cw-toggle { width: 56px; height: 56px; border-radius: 50%; border: none; display: grid; place-items: center;
-               background: var(--accent); color: var(--accent-ink); box-shadow: var(--glow), 0 6px 18px rgb(14 15 19 / .25);
-               transition: transform .2s var(--ease); }
-  #cw-toggle:hover { transform: translateY(-2px); }
+  #cw-toggle { position: relative; isolation: isolate; width: 58px; height: 58px; border-radius: 18px; border: none; display: grid; place-items: center;
+               background: var(--grad); color: var(--accent-ink); box-shadow: var(--glow), 0 8px 22px rgb(14 15 19 / .3);
+               transition: transform .25s var(--ease), border-radius .25s var(--ease); }
+  #cw-toggle::before { content: ''; position: absolute; inset: -3px; z-index: -1; border-radius: 21px;
+               background: conic-gradient(from var(--angle), var(--r1), var(--r2), var(--r3), var(--r1)); filter: blur(6px); opacity: .7; }
+  #cw-toggle > svg { grid-area: 1 / 1; transition: opacity .2s, transform .3s var(--ease); }
+  #cw-toggle .cw-x { opacity: 0; transform: rotate(-90deg) scale(.6); }
+  #cw-toggle[aria-expanded='true'] { border-radius: 50%; }
+  #cw-toggle[aria-expanded='true']::before { border-radius: 50%; }
+  #cw-toggle[aria-expanded='true'] .cw-spark { opacity: 0; transform: rotate(90deg) scale(.6); }
+  #cw-toggle[aria-expanded='true'] .cw-x { opacity: 1; transform: none; }
+  #cw-toggle:hover { transform: translateY(-2px) scale(1.04); }
+  @media (prefers-reduced-motion: no-preference) {
+    #cw-toggle::before { animation: spin 6s linear infinite; }
+    #cw-toggle[aria-expanded='false'] .cw-spark { animation: twinkle 3.2s ease-in-out infinite; }
+    @keyframes twinkle { 50% { transform: rotate(12deg) scale(1.1); } }
+  }
+  .cw-avatar { display: grid; place-items: center; flex: none; width: 28px; height: 28px; margin-right: 10px; border-radius: 9px;
+               background: var(--grad); color: var(--accent-ink); }
   #cw-panel { position: absolute; right: 0; bottom: 70px; width: 380px; max-width: calc(100vw - 40px);
               height: 560px; max-height: calc(100dvh - 160px); background: var(--card-solid); color: var(--ink);
               border: 1px solid var(--line-2); border-radius: var(--radius);
@@ -72,7 +89,7 @@ const data = {
   #cw-send:disabled { opacity: .6; cursor: default; }
   /* 16px stops iOS zooming into the field */
   @media (max-width: 640px) { #cw-input { font-size: 16px; } }
-  @media (prefers-reduced-motion: reduce) { #cw-toggle { transition: none; } #cw-toggle:hover { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { #cw-toggle, #cw-toggle > svg { transition: none; } #cw-toggle:hover { transform: none; } }
 </style>
 
 <script>
