@@ -51,7 +51,8 @@ const data = {
   #cw-toggle[aria-expanded='true'] .cw-x { opacity: 1; transform: none; }
   #cw-toggle:hover { transform: translateY(-2px) scale(1.04); }
   @media (prefers-reduced-motion: no-preference) {
-    #cw-toggle::before { animation: spin 6s linear infinite; }
+    #cw-toggle::before { animation: spin 6s linear infinite paused; }
+    #cw-toggle:hover::before { animation-play-state: running; }
     #cw-toggle[aria-expanded='false'] .cw-spark { animation: twinkle 3.2s ease-in-out infinite; }
     @keyframes twinkle { 50% { transform: rotate(12deg) scale(1.1); } }
   }
@@ -151,7 +152,7 @@ const data = {
       d.append(s);
     }
     log.append(d);
-    log.scrollTop = log.scrollHeight;
+    if (!panel.hidden) log.scrollTop = log.scrollHeight; // reading scrollHeight forces layout, so skip it while closed
     return d;
   }
   function add(m: Msg) { msgs.push(m); save(); bubble(m); }

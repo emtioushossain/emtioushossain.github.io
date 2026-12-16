@@ -20,11 +20,11 @@ if (!still) {
     },
     { rootMargin: '0px 0px -6% 0px' },
   );
-  document.querySelectorAll<HTMLElement>('.reveal').forEach((el) => {
-    if (el.getBoundingClientRect().top > innerHeight) {
-      el.classList.add('pre');
-      io.observe(el);
-    }
+  // Read every position first, then write: interleaving them forces a style and layout pass per element.
+  const below = [...document.querySelectorAll<HTMLElement>('.reveal')].filter((el) => el.getBoundingClientRect().top > innerHeight);
+  below.forEach((el) => {
+    el.classList.add('pre');
+    io.observe(el);
   });
 }
 

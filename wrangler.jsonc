@@ -1,0 +1,18 @@
+{
+  // The portfolio site itself, served as static assets from a Cloudflare Worker.
+  // This is separate from the chat Worker in worker/ (portfolio-agent).
+  // Deploy from the repo root with:  corepack pnpm deploy:cf
+  "name": "emtioushossain-portfolio",
+  "compatibility_date": "2026-12-01",
+  // Only the main workers.dev URL. Preview URLs would be extra public copies of the site.
+  "preview_urls": false,
+
+  "assets": {
+    // Astro's static build output
+    "directory": "./dist",
+    // /about and /about/ both serve about/index.html
+    "html_handling": "auto-trailing-slash",
+    // Unknown paths get dist/404.html with a 404 status
+    "not_found_handling": "404-page"
+  }
+}
