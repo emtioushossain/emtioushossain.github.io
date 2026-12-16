@@ -175,10 +175,10 @@ const sealColors = ['var(--viz-product)', 'var(--viz-delivery)', 'var(--c3)'];
 </script>
 
 <style>
-  .home { padding-block: clamp(2.5rem, 7vw, 5rem) 4rem; }
+  .home { padding-block: clamp(1.25rem, 3vw, 2.25rem) 4rem; }
 
-  .hero { display: grid; grid-template-columns: 1fr 19rem; gap: 3.5rem; align-items: center; margin-bottom: clamp(3rem, 7vw, 5rem); min-height: min(78vh, 44rem); }
-  .hero h1 { font-size: var(--fs-hero); letter-spacing: -0.038em; font-weight: 800; margin: 1.3rem 0 1.1rem; line-height: 1; max-width: 13ch; }
+  .hero { display: grid; grid-template-columns: 1fr 19rem; gap: 3.5rem; align-items: start; margin-bottom: clamp(3rem, 7vw, 5rem); }
+  .hero h1 { font-size: var(--fs-hero); letter-spacing: -0.038em; font-weight: 800; margin: 1rem 0 0.9rem; line-height: 1; max-width: 13ch; }
   .name .w { display: inline-block; }
   .name .w:last-of-type { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: 0.05em; }
   @media (prefers-reduced-motion: no-preference) {
@@ -235,7 +235,8 @@ const sealColors = ['var(--viz-product)', 'var(--viz-delivery)', 'var(--c3)'];
     @keyframes bob { 50% { transform: translateY(-5px); } }
   }
 
-  .id-wrap { position: relative; }
+  /* the portrait sits beside the name and stays in view while the hero text scrolls */
+  .id-wrap { position: sticky; top: 5rem; margin-top: 0.5rem; }
   .id-wrap::before {
     content: ''; position: absolute; inset: -14%; z-index: -1; border-radius: 50%;
     background: conic-gradient(from var(--angle), var(--r1), var(--r2), var(--r3), var(--r1));
@@ -252,7 +253,7 @@ const sealColors = ['var(--viz-product)', 'var(--viz-delivery)', 'var(--c3)'];
     transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
     transition: transform .25s var(--ease), box-shadow .25s;
   }
-  .id-photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 4.2; object-fit: cover; border-radius: 15px; }
+  .id-photo { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: top; border-radius: 15px; }
   .creds { display: flex; gap: 0.4rem; list-style: none; padding-inline: 0.25rem; }
   .creds li { flex: 1; text-align: center; font-family: var(--mono); font-size: 0.75rem; font-weight: 600; padding: 0.35em 0; border-radius: 8px; background: var(--card-2); border: 1px solid var(--line); }
   .facts { margin: 0; padding: 0 0.4rem 0.3rem; }
@@ -349,7 +350,8 @@ const sealColors = ['var(--viz-product)', 'var(--viz-delivery)', 'var(--c3)'];
 
   @media (max-width: 960px) { .lgrid { grid-template-columns: repeat(3, 1fr); } }
   @media (max-width: 760px) {
-    .hero { grid-template-columns: 1fr; min-height: 0; }
+    .hero { grid-template-columns: 1fr; }
+    .id-wrap { position: relative; top: 0; margin-top: 0; }
     .id-card { display: grid; grid-template-columns: 8rem 1fr; align-items: center; gap: 0.6rem 0.9rem; }
     .id-photo { grid-row: 1 / span 2; height: 100%; aspect-ratio: auto; min-height: 8.5rem; }
     .lgrid, .sgrid { grid-template-columns: 1fr 1fr; }
