@@ -22,7 +22,7 @@ const sealColors = ['var(--viz-product)', 'var(--viz-delivery)', 'var(--c3)'];
 <Base>
   <div class="wrap home">
     <section class="hero" aria-labelledby="hero-h">
-      <div class="hero-text reveal">
+      <div class="hero-text">
         <p class="pill"><span class="dot" aria-hidden="true"></span>{profile.roleLine}</p>
         <h1 id="hero-h" class="name">{profile.name.split(' ').map((w, i) => <><span class="w" style={`--i:${i}`}>{w}</span>{' '}</>)}</h1>
         <p class="tagline">Product Manager turning <span class="swap grad-text" data-swap="AI analytics|AI assistants|agentic AI">AI and data</span> into products teams trust, and an Agile Project Manager who ships them.</p>
@@ -64,7 +64,7 @@ const sealColors = ['var(--viz-product)', 'var(--viz-delivery)', 'var(--c3)'];
         </div>
       </div>
 
-      <div class="id-wrap reveal" style="--d:2">
+      <div class="id-wrap">
       <aside class="id-card" data-tilt aria-label="At a glance">
         <Image class="id-photo" src={portrait} alt={`Portrait of ${profile.name}`} width={540} loading="eager" fetchpriority="high" />
         <ul class="creds" aria-label="Certifications">
@@ -183,7 +183,7 @@ const sealColors = ['var(--viz-product)', 'var(--viz-delivery)', 'var(--c3)'];
   .name .w:last-of-type { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: 0.05em; }
   @media (prefers-reduced-motion: no-preference) {
     .name .w { animation: word .8s var(--ease) backwards; animation-delay: calc(120ms + var(--i) * 90ms); }
-    @keyframes word { from { opacity: 0; transform: translateY(0.35em) rotate(2deg); filter: blur(10px); } }
+    @keyframes word { from { opacity: 0; transform: translateY(0.35em) rotate(2deg); } }
   }
   .tagline { font-family: var(--display); font-size: clamp(1.3rem, 1.1rem + 0.9vw, 1.7rem); font-weight: 600; letter-spacing: -0.022em; line-height: 1.3; margin-bottom: 0.8rem; }
   .swap { display: inline-block; }
@@ -194,7 +194,6 @@ const sealColors = ['var(--viz-product)', 'var(--viz-delivery)', 'var(--c3)'];
   .ask-box {
     max-width: 40rem; margin-top: 2rem; padding: 1rem;
     border: 1px solid var(--line); border-radius: 20px; background: var(--card);
-    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
   }
   .ask-title { display: flex; align-items: center; gap: 0.55rem; margin: 0 0 0.7rem; color: var(--ink-3); }
   .ask-bar {
@@ -239,11 +238,12 @@ const sealColors = ['var(--viz-product)', 'var(--viz-delivery)', 'var(--c3)'];
   .id-wrap { position: sticky; top: 4.5rem; margin-top: 0.25rem; }
   .id-wrap::before {
     content: ''; position: absolute; inset: -14%; z-index: -1; border-radius: 50%;
-    background: conic-gradient(from var(--angle), var(--r1), var(--r2), var(--r3), var(--r1));
-    filter: blur(60px); opacity: 0.35;
+    background: conic-gradient(var(--r1), var(--r2), var(--r3), var(--r1));
+    filter: blur(60px); opacity: 0.35; will-change: transform;
   }
   @media (prefers-reduced-motion: no-preference) {
-    .id-wrap::before { animation: spin 14s linear infinite; }
+    .id-wrap::before { animation: turn 14s linear infinite; }
+    @keyframes turn { to { transform: rotate(1turn); } }
     .id-card { animation: float 7s ease-in-out infinite; }
     @keyframes float { 50% { translate: 0 -8px; } }
   }
@@ -268,10 +268,11 @@ const sealColors = ['var(--viz-product)', 'var(--viz-delivery)', 'var(--c3)'];
   .h4 { font-size: var(--fs-h4); margin-bottom: 0.25rem; }
   .sm { font-size: 0.9rem; margin-bottom: 0.9rem; }
   .before { margin: 1rem 0 0; }
-  .live-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--live); box-shadow: 0 0 0 3px color-mix(in srgb, var(--live) 22%, transparent); }
+  .live-dot { position: relative; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--live); box-shadow: 0 0 0 3px color-mix(in srgb, var(--live) 22%, transparent); }
+  .live-dot::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--live); opacity: 0; }
   @media (prefers-reduced-motion: no-preference) {
-    .live-dot { animation: pulse 2s ease-out infinite; }
-    @keyframes pulse { from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--live) 50%, transparent); } to { box-shadow: 0 0 0 8px transparent; } }
+    .live-dot::after { animation: pulse 2s ease-out infinite; }
+    @keyframes pulse { from { opacity: 0.5; transform: scale(1); } to { opacity: 0; transform: scale(3.3); } }
   }
 
   .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 1rem; align-content: start; }
