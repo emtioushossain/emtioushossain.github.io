@@ -6,6 +6,7 @@
 const SITE = "https://emtioushossain.github.io";
 const ALLOWED_ORIGINS = [
   SITE,
+  "https://emtioushossain-portfolio.emtious16.workers.dev", // the site on Cloudflare Workers (wrangler.jsonc at the repo root)
   "http://localhost:4321", // Astro dev server, so you can test locally
 ];
 const MODEL = "@cf/google/gemma-4-26b-a4b-it";
