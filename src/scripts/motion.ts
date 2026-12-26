@@ -1,4 +1,4 @@
-// Site-wide motion: scroll reveals, count-ups, card spotlight, portrait tilt,
+// Site-wide motion: scroll reveals, count-ups, card spotlight
 // and the touch stand-in for hover. Content is visible without this script.
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -30,15 +30,26 @@ if (!still) {
 
 /* Count up metrics such as "92%" or "50%+", ending on the exact source text. */
 if (!still) {
+  let printing = false;
+  addEventListener('beforeprint', () => { printing = true; finish.forEach((f) => f()); });
+  addEventListener('afterprint', () => { printing = false; });
+  // Printing mid-count would put a wrong figure on paper, so each running count can be ended early.
+  const finish = new Set<() => void>();
   const count = (el: HTMLElement) => {
     const text = el.textContent ?? '';
     const m = text.match(/^(\D*)(\d+)(.*)$/);
     if (!m) return;
+    if (printing) return;
     const start = performance.now();
+    let done = false;
+    const end = () => { done = true; el.textContent = text; finish.delete(end); };
+    finish.add(end);
     const step = (now: number) => {
-      const t = Math.min(1, Math.max(0, (now - start) / 1400));
-      el.textContent = t < 1 ? m[1] + Math.round(+m[2] * (1 - (1 - t) ** 3)) + m[3] : text;
-      if (t < 1) requestAnimationFrame(step);
+      if (done) return;
+      const t = Math.min(1, Math.max(0, (now - start) / 900));
+      if (t === 1) return end();
+      el.textContent = m[1] + Math.round(+m[2] * (1 - (1 - t) ** 3)) + m[3];
+      requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
   };
@@ -55,7 +66,7 @@ if (!still) {
 /* Spotlight that follows the pointer across a card. */
 if (finePointer) {
   document.addEventListener('pointermove', (e) => {
-    const card = (e.target as Element).closest?.<HTMLElement>('.card, .id-card');
+    const card = (e.target as Element).closest?.<HTMLElement>('.card');
     if (!card) return;
     const r = card.getBoundingClientRect();
     card.style.setProperty('--mx', `${e.clientX - r.left}px`);
@@ -82,43 +93,11 @@ if (backdrop && finePointer && !still) {
   });
 }
 
-/* Portrait card tilt. */
-const tilt = document.querySelector<HTMLElement>('[data-tilt]');
-if (tilt && finePointer && !still) {
-  tilt.addEventListener('pointermove', (e) => {
-    const r = tilt.getBoundingClientRect();
-    tilt.style.setProperty('--ry', `${((e.clientX - r.left) / r.width - 0.5) * 9}deg`);
-    tilt.style.setProperty('--rx', `${((e.clientY - r.top) / r.height - 0.5) * -9}deg`);
-  });
-  tilt.addEventListener('pointerleave', () => {
-    tilt.style.removeProperty('--rx');
-    tilt.style.removeProperty('--ry');
-  });
-}
-
 /* No hover on touch: light whatever crosses the middle of the screen. */
 if (matchMedia('(hover: none)').matches) {
   const io = new IntersectionObserver(
     (entries) => entries.forEach((e) => e.target.toggleAttribute('data-lit', e.isIntersecting)),
     { rootMargin: '-50% 0px -50% 0px' },
   );
-  document.querySelectorAll('.card:not(.no-glow), .id-card, .rail').forEach((el) => io.observe(el));
-}
-
-/* Tagline: one pass through the product areas, then it rests on the original line. */
-const swap = document.querySelector<HTMLElement>('[data-swap]');
-if (swap && !still) {
-  const final = swap.textContent!;
-  const words = [...swap.dataset.swap!.split('|'), final];
-  let i = 0;
-  // Class toggles rather than awaited animations, so the word can never be left hidden.
-  const next = () => {
-    swap.classList.add('out');
-    setTimeout(() => {
-      swap.textContent = words[i++];
-      swap.classList.remove('out');
-      if (i < words.length) setTimeout(next, 1500);
-    }, 200);
-  };
-  setTimeout(next, 1500);
+  document.querySelectorAll('.card:not(.no-glow), .rail').forEach((el) => io.observe(el));
 }

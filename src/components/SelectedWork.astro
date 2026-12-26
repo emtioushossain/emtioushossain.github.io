@@ -1,0 +1,79 @@
+---
+// Three products told as problem, decision, result; the rest as one-line rows.
+import AskLink from './AskLink.astro';
+import { products, featuredProducts } from '../data/profile';
+const featured = featuredProducts.map((s) => {
+  const p = products.find((x) => x.slug === s);
+  if (!p) throw new Error(`featuredProducts: unknown product "${s}"`);
+  return p;
+});
+const rest = products.filter((p) => !featuredProducts.includes(p.slug));
+---
+<section class="sec reveal" id="work" aria-labelledby="work-h">
+  <div class="sec-top">
+    <h2 id="work-h" class="sec-title">Selected work</h2>
+    <AskLink q="Which products has Emtious helped build?" />
+  </div>
+
+  {featured.map((p) => (
+    <article class="case">
+      <div class="c-main">
+        <p class="c-kind">{p.kind}, {p.context}</p>
+        <h3><a href={`/projects/${p.slug}/`}>{p.name}</a></h3>
+        <dl>
+          <div><dt>Problem</dt><dd>{p.problem}</dd></div>
+          <div><dt>Decision</dt><dd>{p.decisions[0]}</dd></div>
+        </dl>
+      </div>
+      <div class="c-result">
+        {p.result
+          ? <p><span class="big-num">{p.result.value}</span><span class="c-rl">{p.result.label}</span></p>
+          : <p class="c-words">{p.outcome}</p>}
+        <span class="link" aria-hidden="true">Read the case study</span>
+      </div>
+    </article>
+  ))}
+
+  <h3 class="more-h">More products</h3>
+  <ul class="rows more">
+    {rest.map((p) => (
+      <li><a href={`/projects/${p.slug}/`}><b>{p.name}</b><span>{p.headline}</span><i aria-hidden="true">→</i></a></li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .case {
+    position: relative; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 1.5rem 4rem;
+    padding-block: clamp(1.75rem, 4vw, 2.75rem); border-top: 1px solid var(--line-2);
+  }
+  .c-kind { margin: 0 0 0.35rem; color: var(--ink-3); font-size: 0.92rem; }
+  .case h3 { font-size: var(--fs-h2); margin-bottom: 1.25rem; }
+  /* the whole row is the link target */
+  .case h3 a::after { content: ''; position: absolute; inset: 0; }
+  .case h3 a:focus-visible { outline: 0; }
+  .case:has(a:focus-visible) { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 6px; }
+  .case h3 a { transition: color .15s; }
+  @media (hover: hover) { .case:hover h3 a { color: var(--accent); } .case:hover .link::after { transform: translateX(3px); } }
+  dl { margin: 0; display: grid; gap: 0.7rem; }
+  dl > div { display: grid; grid-template-columns: 5.5rem minmax(0, 34rem); gap: 1rem; }
+  dt { color: var(--ink-4); }
+  dd { margin: 0; color: var(--ink-2); }
+  .c-result { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 1.5rem; }
+  .c-result p { margin: 0; }
+  .c-rl { display: block; margin-top: 0.5rem; font-weight: 600; }
+  .c-words { font-family: var(--display); font-size: var(--fs-h3); font-weight: 650; line-height: 1.35; letter-spacing: -0.018em; }
+  .more-h { margin: 2rem 0 0.9rem; font-size: var(--fs-h4); color: var(--ink-3); }
+  .more a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto; gap: 0.2rem 1.5rem; align-items: baseline; padding: 1rem 0; transition: color .15s; }
+  .more b { font-family: var(--display); font-weight: 650; font-size: 1.05rem; }
+  .more span { color: var(--ink-3); }
+  .more i { font-style: normal; color: var(--ink-4); transition: transform .2s var(--ease); }
+  .more a:hover { color: var(--accent); }
+  .more a:hover i { transform: translateX(3px); color: var(--accent); }
+  @media (max-width: 760px) {
+    .case { grid-template-columns: minmax(0, 1fr); }
+    .more a { grid-template-columns: minmax(0, 1fr) auto; }
+    .more span { grid-row: 2; }
+  }
+  @media (max-width: 480px) { dl > div { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; } }
+</style>

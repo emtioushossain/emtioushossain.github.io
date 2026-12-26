@@ -1,0 +1,43 @@
+---
+// What Emtious brings, then the product loop with one proof per step.
+import AskLink from './AskLink.astro';
+import { strengths, productLoop } from '../data/profile';
+---
+<section class="sec reveal" aria-labelledby="bring-h">
+  <div class="sec-split">
+    <h2 id="bring-h" class="sec-title">What I bring</h2>
+    <ul class="rows three">
+      {strengths.map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}
+    </ul>
+  </div>
+
+  <div class="how">
+    <div class="sec-top">
+      <h2 id="loop-h">How I work</h2>
+      <AskLink q="How does Emtious run product discovery?" />
+    </div>
+    <ol class="steps">
+      {productLoop.map((s) => (
+        <li>
+          <h3>{s.step}</h3>
+          <p>{s.proof}</p>
+          <p class="where">{s.where}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .three li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 0.4rem 2rem; padding: 1.4rem 0; }
+  .three p { margin: 0; color: var(--ink-2); }
+  .how { margin-top: clamp(3rem, 6vw, 4.5rem); }
+  .how .sec-top { margin-bottom: 1.5rem; }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; }
+  .steps li { padding-top: 1rem; border-top: 2px solid var(--accent); }
+  .steps h3 { margin-bottom: 0.5rem; }
+  .steps p { margin: 0; color: var(--ink-2); font-size: 0.95rem; line-height: 1.55; }
+  .steps .where { margin-top: 0.5rem; color: var(--ink-4); font-size: 0.85rem; }
+  @media (max-width: 860px) { .steps { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .steps, .three li { grid-template-columns: minmax(0, 1fr); } }
+</style>

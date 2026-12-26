@@ -25,7 +25,7 @@ export const profile = {
   openTo: ['Product Manager', 'Associate Product Manager', 'Business Analyst'],
 
   intro:
-    'I own the roadmap and backlog for AI, data and analytics products used by IQVIA and its global life sciences clients, and I lead the 9 Scrum teams that ship them. Nine years in, I moved from writing the code as a full-stack engineer to deciding what gets built.',
+    'I own the roadmap and backlog for AI, data and analytics products built for IQVIA and its global life sciences clients, and I lead the 9 Scrum teams that ship them. I started as a full-stack engineer and moved from writing the code to deciding what gets built.',
 
   summary:
     'Product Manager and Agile Project Manager with 9+ years of experience in SaaS product development, moving from full-stack software engineer to leading AI, data and analytics products for IQVIA and its global life sciences clients. I translate voice of the customer and user research into product strategy, product roadmaps, PRDs, user stories and a prioritized product backlog, then deliver with Engineering, UX/UI design and Data/Analytics teams using Agile and Scrum. I use KPIs, OKRs, A/B testing, adoption metrics and product health signals for data-driven decisions.',
@@ -56,6 +56,21 @@ export const profile = {
     },
   ],
 };
+
+// What Emtious brings to a team, in three lines. Shown on the homepage.
+export const strengths = [
+  { title: "Decide what's worth building", text: 'I turn user research and voice of the customer into strategy, PRDs and a backlog that balances customer requests, technical debt and new investments.' },
+  { title: 'Make AI people can trust', text: 'Assistant answers are grounded in trusted sources. Agents run only where the steps and human review points are clear.' },
+  { title: 'Get it shipped', text: 'Clear acceptance criteria, sprint readiness checks and TDD/BDD, with tradeoffs and risks shown to senior leadership.' },
+];
+
+// The four figures under the hero. The full list is gaugeGroups.
+export const headlineNumbers = [
+  { value: '50%+', label: 'faster reports', where: 'Orchestrated Analytics, with AI in the workflow' },
+  { value: '10+', label: 'global clients', where: 'on one AI analytics platform' },
+  { value: '100+', label: 'people led', where: 'across 9 global Scrum teams at Streams Tech' },
+  { value: '92%', label: 'sprint success', where: 'after reworking backlog prioritization' },
+];
 
 // Product principles, each taken from the wording of a résumé bullet.
 export const principles = [
@@ -154,8 +169,8 @@ export type Role = {
   start: string;
   end: string;
   current?: boolean;
+  scope: string; // one line for the homepage
   bullets: Bullet[];
-  featured: number[]; // bullets shown on the homepage, in this order
   tags: string[];
 };
 
@@ -170,6 +185,7 @@ export const roles: Role[] = [
     start: 'Dec 2022',
     end: 'Present',
     current: true,
+    scope: 'Own the product roadmap and backlog, and lead the global Scrum teams building AI, data and analytics SaaS products.',
     bullets: [
       { lens: ['product', 'project'], t: 'Lead 9 global Scrum teams (100+ people) building AI, data and analytics SaaS products for IQVIA and its life sciences clients; own the product roadmap and product backlog with engineering, UX/UI and data leads.' },
       { lens: ['product'], product: 'orchestrated-analytics', t: 'Orchestrated Analytics: AI analytics platform giving commercial and medical teams at 10+ global clients one view of market trends, production forecasts, health reporting and doctor collaboration. Built AI into the reporting workflow, making reports **50%+ faster**.' },
@@ -180,7 +196,6 @@ export const roles: Role[] = [
       { lens: ['project', 'engineering'], t: 'Introduced TDD/BDD practices and aligned engineering and UX/UI on user needs before development, reducing defects by **35%**; presented tradeoffs, risks and release plans to senior leadership.' },
       { lens: ['product'], product: 'flat-suit', t: 'FLAT SUIT (non-IQVIA client): property management SaaS platform for rental and commercial buildings; automated routine operations, reducing manual work by **30%+** and improving security.' },
     ],
-    featured: [0, 1, 5, 6],
     tags: ['AI products', 'Product roadmap', 'Backlog', 'Agentic AI', 'Scrum', 'TDD/BDD', 'Life sciences'],
   },
   {
@@ -191,13 +206,13 @@ export const roles: Role[] = [
     location: 'Dhaka, Bangladesh',
     start: 'Nov 2019',
     end: 'Jul 2021',
+    scope: 'Owned web and mobile applications end to end, from discovery to iteration, with user research and testing before development.',
     bullets: [
       { lens: ['product'], product: 'bmms', t: 'BMMS (Microfinance Monitoring System): field application used by 500+ monitoring staff to verify loan disbursements and run investigations. Automated the monitoring workflow, improving loan accuracy by **35%**.' },
       { lens: ['project', 'product'], t: 'Owned end-to-end delivery of 3+ web and mobile applications from discovery to iteration, achieving **94%** on-time delivery and **25%** faster time-to-market.' },
       { lens: ['project', 'engineering'], t: 'Led API and ERP integrations that reduced system downtime and operating costs by **20-30%**.' },
       { lens: ['product', 'project'], t: 'Validated problems through user research and user testing before development; presented tradeoffs and release plans to leadership and mentored 10+ team members.' },
     ],
-    featured: [0, 1, 3, 2],
     tags: ['User research', 'Web & mobile', 'API integration', 'ERP integration', 'Mentoring'],
   },
   {
@@ -208,12 +223,12 @@ export const roles: Role[] = [
     location: 'Dhaka, Bangladesh',
     start: 'Nov 2016',
     end: 'Nov 2019',
+    scope: 'Built SaaS web applications for UNICEF, BRAC and UNDP, and ran A/B tests with product and analytics teams.',
     bullets: [
       { lens: ['engineering', 'product'], product: 'health-evaluation-system', t: 'Health Evaluation System: national survey application that UNICEF and BRAC field teams used in 64 districts to assess beneficiary health and nutrition, improving monitoring by **40%+**.' },
       { lens: ['engineering'], t: 'Built 10+ SaaS web applications for UNICEF, BRAC and UNDP across 64+ sub-districts, including survey platforms with role-based access control (RBAC) and automated real-time data collection.' },
       { lens: ['engineering', 'product'], t: 'Optimized dashboards and database queries for faster reporting and ran A/B tests on user-facing workflows with product and analytics teams.' },
     ],
-    featured: [0, 1, 2],
     tags: ['Full stack', 'SaaS', 'RBAC', 'Dashboards', 'A/B testing'],
   },
 ];
@@ -251,7 +266,7 @@ export const gaugeGroups: { id: string; name: string; items: Gauge[] }[] = [
       { pct: 94, kind: 'rate', value: '94%', label: 'On-time delivery', where: 'BRAC', text: 'Owned end-to-end delivery of 3+ web and mobile applications, from discovery to iteration.' },
       { pct: 30, value: '30%', label: 'Delivery efficiency', where: 'Streams Tech', text: 'Gained by prioritizing the backlog around high-impact features and balancing customer requests, technical debt and new investments.' },
       { pct: 35, value: '35%', label: 'Fewer defects', where: 'Streams Tech', text: 'Introduced TDD/BDD practices and aligned engineering and UX/UI on user needs before development started.' },
-      { pct: 25, value: '25%', label: 'Faster time-to-market', where: 'BRAC', text: 'Delivered 3+ web and mobile applications from discovery to iteration, 94% of them on time.' },
+      { pct: 25, value: '25%', label: 'Faster time-to-market', where: 'BRAC', text: 'Delivered 3+ web and mobile applications from discovery to iteration, with 94% on-time delivery.' },
       { pct: 30, lo: 20, value: '20-30%', label: 'Lower downtime and costs', where: 'BRAC', text: 'Led API and ERP integrations that reduced system downtime and operating costs.' },
     ],
   },
@@ -271,29 +286,10 @@ export const counters = [
 
 export const clients = ['IQVIA', 'UNICEF', 'BRAC', 'UNDP'];
 
-// Headline tiles and per-role scale for the Results dashboard. All from the résumé.
-export const kpis = [
-  { value: '9+', label: 'years in SaaS product development' },
-  { value: '100+', label: 'people across 9 global Scrum teams' },
-  { value: '10+', label: 'global clients on one AI analytics platform' },
-  { value: '7', label: 'products led or built, from AI to field apps' },
-];
-export const roleScale: Record<string, string[]> = {
-  streams: ['9 Scrum teams', '100+ people', '10+ global clients'],
-  brac: ['500+ field staff on BMMS', '3+ apps delivered', '10+ mentored'],
-  mpower: ['10+ SaaS apps', '64 districts', 'UNICEF, BRAC, UNDP'],
-};
-
-/** "Nov 2016" → fractional year (2016.83); "Present" → now. */
-export function yearOf(d: string): number {
-  if (d === 'Present') { const n = new Date(); return n.getFullYear() + n.getMonth() / 12; }
-  const [m, y] = d.split(' ');
-  return Number(y) + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'].indexOf(m) / 12;
-}
-
 export type Product = {
   slug: string;
   name: string;
+  headline: string; // the case study's title
   kind: string;
   context: string;
   roleId: string; // the role this product belongs to
@@ -302,8 +298,10 @@ export type Product = {
   problem: string;
   users: string;
   decisions: string[];
+  decisionsLabel?: string; // defaults to "What I decided"
   outcome: string;
   metric?: string;
+  result?: { value: string; label: string }; // the metric as one large figure
   categories: string[];
   pm: string[]; // product-management responsibilities, for the filter
 };
@@ -312,6 +310,7 @@ export const products: Product[] = [
   {
     slug: 'orchestrated-analytics',
     name: 'Orchestrated Analytics',
+    headline: 'One view of the market, with reports 50%+ faster',
     kind: 'AI analytics platform',
     context: 'Streams Tech, for IQVIA',
     roleId: 'streams',
@@ -321,6 +320,7 @@ export const products: Product[] = [
     users: 'Commercial and medical teams at 10+ global life sciences clients of IQVIA.',
     decisions: ['Built AI into the reporting workflow, rather than beside it.', 'Brought market trends, production forecasts, health reporting and doctor collaboration into one view.'],
     outcome: 'Reports are 50%+ faster.',
+    result: { value: '50%+', label: 'faster reports' },
     metric: 'Reports 50%+ faster with AI in the workflow',
     categories: ['AI', 'Analytics', 'SaaS'],
     pm: ['Roadmap & backlog', 'AI product'],
@@ -328,6 +328,7 @@ export const products: Product[] = [
   {
     slug: 'ai-assistant',
     name: 'AI Assistant',
+    headline: 'Answers grounded in trusted sources',
     kind: 'Grounded assistant',
     context: 'Streams Tech, for IQVIA',
     roleId: 'streams',
@@ -343,6 +344,7 @@ export const products: Product[] = [
   {
     slug: 'ai-agent',
     name: 'AI Agent',
+    headline: 'Agents only where human review is clear',
     kind: 'Agentic workflows',
     context: 'Streams Tech, for IQVIA',
     roleId: 'streams',
@@ -358,6 +360,7 @@ export const products: Product[] = [
   {
     slug: 'data-service',
     name: 'Data Service Product',
+    headline: 'Many data sources, with privacy and quality built in',
     kind: 'Data platform',
     context: 'Streams Tech, for IQVIA',
     roleId: 'streams',
@@ -373,6 +376,7 @@ export const products: Product[] = [
   {
     slug: 'flat-suit',
     name: 'FLAT SUIT',
+    headline: 'Building operations with 30%+ less manual work',
     kind: 'Property management SaaS',
     context: 'Streams Tech, non-IQVIA client',
     roleId: 'streams',
@@ -382,6 +386,7 @@ export const products: Product[] = [
     users: 'Teams running rental and commercial buildings.',
     decisions: ['Automated routine operations.', 'Improved security.'],
     outcome: 'Manual work cut by 30%+.',
+    result: { value: '30%+', label: 'less manual work' },
     metric: 'Manual work cut by 30%+',
     categories: ['SaaS'],
     pm: ['Delivery'],
@@ -389,6 +394,7 @@ export const products: Product[] = [
   {
     slug: 'bmms',
     name: 'BMMS',
+    headline: 'Loan accuracy up 35% for 500+ field staff',
     kind: 'Microfinance Monitoring System',
     context: 'BRAC',
     roleId: 'brac',
@@ -398,6 +404,7 @@ export const products: Product[] = [
     users: '500+ BRAC monitoring staff.',
     decisions: ['Automated the monitoring workflow.'],
     outcome: 'Loan accuracy up 35%.',
+    result: { value: '35%', label: 'better loan accuracy' },
     metric: 'Loan accuracy up 35%',
     categories: ['Mobile', 'Social impact'],
     pm: ['Discovery', 'Delivery'],
@@ -405,6 +412,7 @@ export const products: Product[] = [
   {
     slug: 'health-evaluation-system',
     name: 'Health Evaluation System',
+    headline: 'A national health survey across 64 districts',
     kind: 'National survey application',
     context: 'mPower, for UNICEF and BRAC',
     roleId: 'mpower',
@@ -412,13 +420,18 @@ export const products: Product[] = [
     text: 'Used by field teams in 64 districts to assess beneficiary health and nutrition.',
     problem: 'UNICEF and BRAC needed to assess beneficiary health and nutrition across the country.',
     users: 'UNICEF and BRAC field teams in 64 districts.',
+    decisionsLabel: 'What I built',
     decisions: ['A national survey application for field teams.'],
     outcome: 'Monitoring improved 40%+.',
+    result: { value: '40%+', label: 'better monitoring' },
     metric: 'Monitoring improved 40%+',
     categories: ['Data', 'Social impact'],
     pm: ['Engineering'],
   },
 ];
+
+// Shown large on the homepage, in this order; the rest follow as one-line rows.
+export const featuredProducts = ['orchestrated-analytics', 'ai-assistant', 'bmms'];
 
 export const productCategories = ['AI', 'Analytics', 'Data', 'SaaS', 'Mobile', 'Social impact'];
 export const pmResponsibilities = ['Roadmap & backlog', 'AI product', 'Discovery', 'Data & integration', 'Delivery', 'Engineering'];
@@ -503,13 +516,13 @@ export const education = {
 };
 
 export const certGroups = ['Product', 'Project and Agile', 'Management and other'] as const;
-// `short` marks the core credentials, shown as featured badges in the hero and the certifications row.
+// `short` marks the core credentials, featured on the homepage.
 export const certifications: { name: string; issuer: string; year: string; group: (typeof certGroups)[number]; short?: string; lens?: string; practice?: string }[] = [
-  { name: 'Certified Scrum Product Owner (CSPO)', short: 'CSPO', lens: 'Product ownership', practice: 'Owns the product roadmap and backlog for AI, data and analytics products at Streams Tech.', issuer: 'Scrum Alliance', year: '2025', group: 'Product' },
+  { name: 'Certified Scrum Product Owner (CSPO)', short: 'CSPO', lens: 'Product ownership', issuer: 'Scrum Alliance', year: '2025', group: 'Product' },
   { name: 'Product Management Career Bootcamp', issuer: 'Human Development Network Bangladesh (HDNB)', year: '2026', group: 'Product' },
   { name: 'Digital Product Management', issuer: 'Ostad', year: '2025', group: 'Product' },
-  { name: 'Project Management Professional (PMP)', short: 'PMP', lens: 'Project management', practice: '94% on-time delivery and 25% faster time-to-market at BRAC.', issuer: 'Project Management Institute (PMI)', year: '2025', group: 'Project and Agile' },
-  { name: 'Certified ScrumMaster (CSM)', short: 'CSM', lens: 'Agile delivery', practice: 'Leads 9 global Scrum teams; sprint success up to 92%.', issuer: 'Scrum Alliance', year: '2025', group: 'Project and Agile' },
+  { name: 'Project Management Professional (PMP)', short: 'PMP', lens: 'Project management', issuer: 'Project Management Institute (PMI)', year: '2025', group: 'Project and Agile' },
+  { name: 'Certified ScrumMaster (CSM)', short: 'CSM', lens: 'Agile delivery', issuer: 'Scrum Alliance', year: '2025', group: 'Project and Agile' },
   { name: 'Advanced Certificate for Management Professionals (ACMP)', issuer: 'Institute of Business Administration (IBA), University of Dhaka', year: '2023', group: 'Management and other' },
   { name: 'Responsive Website Design and Development', issuer: 'Coders Trust Bangladesh', year: '2018', group: 'Management and other' },
 ];

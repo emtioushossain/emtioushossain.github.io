@@ -1,8 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
+import AskLink from '../components/AskLink.astro';
 import Roadmap from '../components/Roadmap.astro';
-import { profile } from '../data/profile';
+import { profile, leadership } from '../data/profile';
 const rails = ['c1', 'c2', 'c3', 'c4', 'c5'];
 ---
 <Base title="About" description={profile.summary}>
@@ -43,6 +44,19 @@ const rails = ['c1', 'c2', 'c3', 'c4', 'c5'];
             <div class:list={['rail', rails[i]]}>
               <h2>{f.title}</h2>
               <p class="faint">{f.text}</p>
+            </div>
+          ))}
+        </div>
+      </article>
+
+      <article class="card span-6 reveal" style="--d:5">
+        <div class="card-label">Leadership and volunteering <span class="end faint">KUET, 2012 to 2016</span><AskLink q="What has Emtious led as a volunteer?" /></div>
+        <div class="focus">
+          {leadership.map((l, i) => (
+            <div class:list={['rail', rails[i]]}>
+              <p class="faint">{l.years}</p>
+              <h2>{l.role}</h2>
+              <p class="faint">{l.org}</p>
             </div>
           ))}
         </div>
