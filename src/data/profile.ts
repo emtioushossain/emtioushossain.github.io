@@ -1,5 +1,5 @@
 // Single source of site content. Every fact here must trace back to
-// base_resume/ATS_Emtious_Md_Sazzad_Hossain_Resume.pdf — do not invent.
+// base_resume/ATS_Emtious_Md_Sazzad_Hossain_Resume.pdf, or be marked "From Emtious" — do not invent.
 
 export const profile = {
   name: 'Emtious Md. Sazzad Hossain',
@@ -300,6 +300,8 @@ export type Product = {
   decisions: string[];
   decisionsLabel?: string; // defaults to "What I decided"
   outcome: string;
+  improvements?: string[]; // what got better, in words; no figures without a source
+  scale?: string; // size of the organization served
   metric?: string;
   result?: { value: string; label: string }; // the metric as one large figure
   categories: string[];
@@ -400,14 +402,37 @@ export const products: Product[] = [
     roleId: 'brac',
     myRole: 'Technical Project Manager, owning end-to-end delivery from discovery to iteration.',
     text: 'Field application used by 500+ monitoring staff to verify loan disbursements and run investigations, with an automated monitoring workflow.',
-    problem: 'Monitoring staff had to verify loan disbursements and run investigations in the field.',
+    // The loan-audit details (problem, decisions, improvements) are from Emtious; the 35% and 500+ are in the PDF.
+    problem: 'Monitoring staff had to verify loan disbursements and run investigations in the field. Checking loans, defaults and complaints by hand across many branches made irregularities hard to spot.',
     users: '500+ BRAC monitoring staff.',
-    decisions: ['Automated the monitoring workflow.'],
+    decisionsLabel: 'What we built',
+    decisions: ['Automated the monitoring workflow.', 'Brought loan, default and complaint monitoring across branches into one place.'],
     outcome: 'Loan accuracy up 35%.',
+    improvements: ['Less manual audit work', 'Better detection of loan defaults', 'Clearer view of loans across branches', 'Better complaint resolution', 'More transparent financial oversight'],
     result: { value: '35%', label: 'better loan accuracy' },
     metric: 'Loan accuracy up 35%',
-    categories: ['Mobile', 'Social impact'],
+    categories: ['Mobile', 'Finance', 'Social impact'],
     pm: ['Discovery', 'Delivery'],
+  },
+  {
+    // From Emtious directly; not in the résumé PDF. No percentages: none are documented.
+    slug: 'incentive-management',
+    name: 'Incentive Management',
+    headline: 'One set of incentive rules across 500+ branches',
+    kind: 'Staff incentive system',
+    context: 'BRAC microfinance',
+    roleId: 'brac',
+    myRole: 'Technical Project Manager, contributing to the development and delivery of the system.',
+    text: 'Standardizes incentive rules and automates incentive calculation for microfinance staff across a network of 500+ branches.',
+    problem: 'Staff incentives depended on many activities, performance measures, calculation rules and branch-level data. Manual calculation and inconsistent rules can cause delays, errors and disputes.',
+    users: 'Microfinance staff and branch teams at BRAC.',
+    scale: '500+ branches, in a microfinance operation serving 7 million customers.',
+    decisionsLabel: 'What we built',
+    decisions: ['Standard incentive rules for every branch.', 'An automated calculation workflow in place of manual calculation.', 'A clearer view of staff performance.'],
+    outcome: 'Faster incentive processing, with fewer disputes.',
+    improvements: ['Less manual calculation', 'More accurate incentive calculations', 'Fewer incentive disputes', 'Better visibility of staff performance', 'The same rules in every branch'],
+    categories: ['Finance'],
+    pm: ['Delivery'],
   },
   {
     slug: 'health-evaluation-system',
@@ -433,7 +458,7 @@ export const products: Product[] = [
 // Shown large on the homepage, in this order; the rest follow as one-line rows.
 export const featuredProducts = ['orchestrated-analytics', 'ai-assistant', 'bmms'];
 
-export const productCategories = ['AI', 'Analytics', 'Data', 'SaaS', 'Mobile', 'Social impact'];
+export const productCategories = ['AI', 'Analytics', 'Data', 'SaaS', 'Finance', 'Mobile', 'Social impact'];
 export const pmResponsibilities = ['Roadmap & backlog', 'AI product', 'Discovery', 'Data & integration', 'Delivery', 'Engineering'];
 
 export const skillGroups = [
@@ -538,7 +563,7 @@ export const leadership = [
 // Questions the site's AI assistant answers straight from the résumé, without calling the model.
 // `suggest` shows the question as a chip in the hero and in an empty chat.
 export const askTopics: { q: string; a: string; suggest?: boolean }[] = [
-  { q: 'Is Emtious a product manager or a project manager?', suggest: true, a: 'Both, with product first. At Streams Tech, Emtious owns the product roadmap and product backlog for AI, data and analytics products for IQVIA, and leads the 9 global Scrum teams (100+ people) that build them.\n\nProduct side: discovery, PRDs, user stories, backlog prioritization, KPIs and A/B testing. Reports on Orchestrated Analytics are 50%+ faster.\nDelivery side: sprint success up to 92%, defects down 35%, and 94% on-time delivery at BRAC.\n\nCredentials cover both: CSPO for product, PMP and CSM for project delivery.' },
+  { q: 'Is Emtious a product manager or a project manager?', suggest: true, a: 'Both, with product first. At Streams Tech, Emtious owns the product roadmap and product backlog for AI, data and analytics products for IQVIA, and leads the 9 global Scrum teams (100+ people) that build them.\n\nProduct side: discovery, PRDs, user stories, backlog prioritization, KPIs and A/B testing. Reports on Orchestrated Analytics are 50%+ faster.\nDelivery side: sprint success up to 92%, defects down 35%, and 94% on-time delivery at BRAC.\n\nThe formal job title is Agile Project Manager. Credentials cover both: CSPO for product, PMP and CSM for project delivery.' },
   { q: 'What roles is Emtious open to?', suggest: true, a: `${profile.openTo.slice(0, -1).join(', ')} and ${profile.openTo.at(-1)} roles.\n\nFor product roles: Emtious owns the product roadmap and backlog for AI, data and analytics products at Streams Tech (client IQVIA), and holds the CSPO.\nFor business analysis: PRDs, user stories, acceptance criteria and user research, plus data analytics, dashboards, SQL and Power BI.\n\nThe fastest way to talk is email: ${profile.email}` },
   { q: 'What does Emtious work on for IQVIA?', a: 'At Streams Tech, Emtious leads 9 global Scrum teams (100+ people) building AI, data and analytics SaaS products for IQVIA and its life sciences clients. They include Orchestrated Analytics, an AI Assistant, an AI Agent and a Data Service Product.' },
   { q: 'Tell me about Orchestrated Analytics', suggest: true, a: 'Orchestrated Analytics is an AI analytics platform that gives commercial and medical teams at 10+ global clients one view of market trends, production forecasts, health reporting and doctor collaboration. Emtious built AI into the reporting workflow, making reports 50%+ faster.' },
@@ -553,7 +578,7 @@ export const askTopics: { q: string; a: string; suggest?: boolean }[] = [
   // One per product, used by the "Ask AI" link on each case study.
   ...products.filter((p) => p.slug !== 'orchestrated-analytics').map((p) => ({
     q: `Tell me about ${p.name}`,
-    a: `${p.name} is a ${p.kind.toLowerCase()} (${p.context}). ${p.text}\n\nProblem: ${p.problem}\nEmtious's role: ${p.myRole}\nOutcome: ${p.outcome}`,
+    a: `${p.name} is a ${p.kind.toLowerCase()} (${p.context}). ${p.text}\n\nProblem: ${p.problem}\nEmtious's role: ${p.myRole}\nOutcome: ${p.outcome}${p.improvements ? `\nWhat improved: ${p.improvements.join('; ')}.` : ''}`,
   })),
   { q: 'What did Emtious study?', a: `${education.degree} at ${education.school}, ${education.years}.` },
   { q: 'Which certifications does Emtious hold?', a: certifications.map((c) => `• ${c.name}, ${c.issuer}, ${c.year}`).join('\n') },

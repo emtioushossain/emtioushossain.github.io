@@ -38,7 +38,7 @@ export const GET: APIRoute = ({ site }) => {
     '## Quick facts',
     `- Education: ${education.degree}, ${education.school}, ${education.years}.`,
     `- Experience: 9+ years in SaaS product development in total, across these roles: ${[...roles].reverse().map((r) => `${r.title} (${r.start} to ${r.end})`).join(', then ')}.`,
-    `- No role is listed between ${roles[1].end} and ${roles[0].start}. The résumé doesn't give a reason.`,
+    `- No role is listed between ${roles[1].end} and ${roles[0].start}. The résumé doesn't give a reason; questions about it are best put to Emtious directly.`,
     `- Certifications: ${certifications.map((c) => c.name).join('; ')}.`,
     '',
     '## Contact',
@@ -101,6 +101,8 @@ export const GET: APIRoute = ({ site }) => {
       `Role of Emtious: ${p.myRole}`,
       `Product decisions: ${p.decisions.join(' ')}`,
       `Outcome: ${p.outcome}`,
+      ...(p.improvements ? [`What improved: ${p.improvements.join('; ')}.`] : []),
+      ...(p.scale ? [`Scale: ${p.scale}`] : []),
     );
   }
 

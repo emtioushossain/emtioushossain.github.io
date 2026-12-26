@@ -1,5 +1,5 @@
 ---
-// One case study per product. Every field comes from profile.ts, which traces to the résumé PDF.
+// One case study per product. Every field comes from profile.ts, which traces to the résumé PDF or to Emtious.
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import AskLink from '../../components/AskLink.astro';
@@ -29,6 +29,7 @@ const next = products[(i + 1) % products.length];
           <div><dt>My title</dt><dd>{role.title}</dd></div>
           <div><dt>Made for</dt><dd>{p.context}</dd></div>
           <div><dt>Users</dt><dd>{p.users}</dd></div>
+          {p.scale && <div><dt>Scale</dt><dd>{p.scale}</dd></div>}
           <div><dt>Time in role</dt><dd>{role.start} to {role.end}</dd></div>
           <div><dt>Skills shown</dt><dd>{(skills.length ? skills : p.pm).join(', ')}</dd></div>
         </dl>
@@ -42,7 +43,7 @@ const next = products[(i + 1) % products.length];
           <ul class="large">{p.decisions.map((d) => <li>{d}</li>)}</ul>
           <p class="muted">{p.myRole}</p>
         </section>
-        <section><h2>The result</h2><p class="outcome">{p.outcome}</p></section>
+        <section><h2>The result</h2><p class="outcome">{p.outcome}</p>{p.improvements && <ul class="better">{p.improvements.map((x) => <li>{x}</li>)}</ul>}</section>
         <section>
           <h2>How the team worked</h2>
           <p class="muted">Across all products at {role.company.replace(' (Head Office)', '').replace(/\.$/, '')}.</p>
@@ -56,7 +57,7 @@ const next = products[(i + 1) % products.length];
       <a href={`/projects/${prev.slug}/`}><span>← Previous</span>{prev.name}</a>
       <a href={`/projects/${next.slug}/`} class="nx"><span>Next →</span>{next.name}</a>
     </nav>
-    <p class="faint note">Every detail here comes from the résumé; client work is described at that level only.</p>
+    <p class="faint note">Based on my résumé and my own account of the work. Client work is described in general terms only.</p>
   </div>
 </Base>
 
@@ -80,6 +81,7 @@ const next = products[(i + 1) % products.length];
   .large { font-size: clamp(1.1rem, 1.05rem + 0.3vw, 1.25rem); line-height: 1.55; color: var(--ink-2); }
   .large + .muted { margin-top: 1rem; }
   .outcome { font-family: var(--display); font-size: var(--fs-h2); font-weight: 700; letter-spacing: -0.025em; line-height: 1.25; }
+  .better { margin-top: 1.1rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); color: var(--ink-2); }
   .practices { color: var(--ink-2); }
   .cta { margin-top: 2.5rem; }
 
