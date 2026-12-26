@@ -1,82 +1,68 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
-import ProductCard from '../../components/ProductCard.astro';
-import { products, productCategories, pmResponsibilities } from '../../data/profile';
-const colors = ['var(--accent)', 'var(--c2)', 'var(--c3)', 'var(--c1)', 'var(--c4)', 'var(--c5)', 'var(--c2)', 'var(--c3)'];
+import { products, productCategories } from '../../data/profile';
 ---
-<Base title="Products" description="AI, analytics, data and SaaS products I've led or built.">
+<Base title="Products" description="AI, analytics, data and SaaS products I've worked on, each with a short case study.">
   <div class="wrap page">
-    <PageHead crumb="Products" eyebrow="Products" title="Selected work."
-      lede="AI analytics for life sciences, field apps for microfinance and public health, and the SaaS platforms in between. Each one opens as a short case study: the problem, the users, the product decisions and the outcome." />
+    <PageHead crumb="Products" eyebrow="Products" title="Products I've worked on"
+      lede="AI analytics for life sciences, microfinance and public health applications, and property management SaaS. Each opens as a short case study: the problem, the approach and the result." />
 
-    <div class="filters reveal" style="--d:1" role="group" aria-label="Filter products by area">
-      <span class="faint">Area</span>
-      <button type="button" aria-pressed="true" data-filter="all">All <span>{products.length}</span></button>
-      {productCategories.map((c) => (
-        <button type="button" aria-pressed="false" data-filter={c}>
-          {c} <span>{products.filter((p) => p.categories.includes(c)).length}</span>
-        </button>
-      ))}
+    <div class="filters no-print" role="group" aria-label="Filter products by area" hidden>
+      <button type="button" aria-pressed="true" data-filter="all">All</button>
+      {productCategories.map((c) => <button type="button" aria-pressed="false" data-filter={c}>{c}</button>)}
+      <span class="faint" aria-live="polite" id="count">{products.length} products</span>
     </div>
-    <div class="filters reveal" style="--d:1" role="group" aria-label="Filter products by my role">
-      <span class="faint">My role</span>
-      {pmResponsibilities.map((c) => (
-        <button type="button" aria-pressed="false" data-filter={c}>
-          {c} <span>{products.filter((p) => p.pm.includes(c)).length}</span>
-        </button>
-      ))}
-    </div>
-    <p class="faint count" aria-live="polite" id="count">Showing all {products.length} products</p>
 
-    <div class="grid">
-      {products.map((p, i) => <ProductCard product={p} color={colors[i]} delay={i + 2} />)}
-    </div>
+    <ul class="rows list">
+      {products.map((p) => (
+        <li data-categories={p.categories.join('|')}>
+          <div>
+            <p class="ctx">{p.context}</p>
+            <h2><a href={`/projects/${p.slug}/`}>{p.name}</a></h2>
+          </div>
+          <p class="text">{p.text}</p>
+          <p class="res">{p.result ? <><b>{p.result.value}</b>{p.result.label}</> : p.outcome}</p>
+        </li>
+      ))}
+    </ul>
   </div>
 </Base>
 
-<style>
-  .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; margin-bottom: 0.75rem; }
-  .filters .faint { margin-right: 0.4rem; min-width: 4.5rem; }
-  .filters button {
-    font: inherit; font-size: 0.85rem; cursor: pointer;
-    padding: 0.35em 0.8em; border-radius: 8px;
-    border: 1px solid var(--line); background: var(--card); color: var(--ink-2);
-  }
-  .filters button span { color: var(--ink-4); margin-left: 0.25em; font-family: var(--mono); font-size: 0.75rem; }
-  .filters button:hover { border-color: var(--line-2); color: var(--ink); }
-  .filters button[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
-  .filters button[aria-pressed='true'] span { color: inherit; opacity: 0.6; }
-  .count { margin: 0.25rem 0 1.25rem; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); gap: 1rem; }
-</style>
-
 <script>
-  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
-  const cards = document.querySelectorAll<HTMLElement>('[data-categories]');
+  // Filters need JS, so they stay hidden without it.
+  const bar = document.querySelector<HTMLElement>('.filters')!;
+  const items = [...document.querySelectorAll<HTMLElement>('.list > li')];
   const count = document.getElementById('count')!;
-  let current: ViewTransition | undefined;
-  buttons.forEach((btn) =>
-    btn.addEventListener('click', () => {
-      const f = btn.dataset.filter!;
-      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-      const matches = (c: HTMLElement) => f === 'all' || c.dataset.categories!.split('|').includes(f);
-      const shown = [...cards].filter(matches).length;
-      const apply = () => cards.forEach((c) => {
-        c.classList.remove('reveal', 'pre');
-        c.hidden = !matches(c);
-      });
-      // Cards glide to their new places where the browser supports it.
-      if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        cards.forEach((c, i) => c.style.setProperty('view-transition-name', `product-${i}`));
-        const vt = document.startViewTransition(apply);
-        vt.ready.catch(() => {});
-        current = vt;
-        vt.finished.finally(() => {
-          if (current === vt) cards.forEach((c) => c.style.removeProperty('view-transition-name'));
-        });
-      } else apply();
-      count.textContent = f === 'all' ? `Showing all ${shown} products` : `Showing ${shown} ${f} product${shown === 1 ? '' : 's'}`;
-    }),
-  );
+  const buttons = bar.querySelectorAll<HTMLButtonElement>('button');
+  bar.hidden = false;
+  buttons.forEach((btn) => btn.addEventListener('click', () => {
+    const f = btn.dataset.filter!;
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    items.forEach((li) => { li.hidden = f !== 'all' && !li.dataset.categories!.split('|').includes(f); });
+    const n = items.filter((li) => !li.hidden).length;
+    count.textContent = `${n} product${n === 1 ? '' : 's'}`;
+  }));
 </script>
+
+<style>
+  .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; margin-bottom: 1.5rem; }
+  .filters[hidden], .list > li[hidden] { display: none; }
+  .filters button { font: inherit; font-size: 0.88rem; cursor: pointer; padding: 0.35em 0.8em; border-radius: 8px; border: 1px solid var(--line-2); background: var(--card); color: var(--ink-2); }
+  .filters button:hover { color: var(--ink); border-color: var(--ink-4); }
+  .filters button[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .filters .faint { margin-left: 0.5rem; }
+  .list > li { position: relative; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.8fr) minmax(0, 1fr); gap: 0.75rem 2.5rem; padding: 1.75rem 0; align-items: start; }
+  .list p { margin: 0; }
+  .ctx { color: var(--ink-3); font-size: 0.88rem; margin-bottom: 0.25rem !important; }
+  h2 { font-size: var(--fs-h3); }
+  h2 a { transition: color .15s; }
+  h2 a::after { content: ''; position: absolute; inset: 0; }
+  h2 a:focus-visible { outline: 0; }
+  .list > li:has(a:focus-visible) { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
+  @media (hover: hover) { .list > li:hover h2 a { color: var(--accent); } }
+  .text { color: var(--ink-2); }
+  .res { font-weight: 550; line-height: 1.45; }
+  .res b { display: block; font-family: var(--display); font-size: var(--fs-h2); font-weight: 750; letter-spacing: -0.045em; line-height: 1.1; }
+  @media (max-width: 760px) { .list > li { grid-template-columns: minmax(0, 1fr); } }
+</style>

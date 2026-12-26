@@ -48,7 +48,7 @@ import {
 
       <section>
         <h3>Summary</h3>
-        <p class="txt">{profile.summary} {profile.summaryExtra}</p>
+        <p class="txt">{profile.resumeSummary}</p>
       </section>
 
       <section>
@@ -95,7 +95,7 @@ import {
 </Base>
 
 <style>
-  .glance { margin-bottom: 1rem; }
+  .glance { max-width: 54rem; margin-bottom: 1rem; }
   .g-title { font-size: var(--fs-h3); margin-bottom: 1.1rem; max-width: 40ch; }
   .g-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 2rem; }
   .g-name { margin: 0 0 0.5rem; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; }

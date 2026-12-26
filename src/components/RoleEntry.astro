@@ -48,7 +48,7 @@ const { role, color, delay = 0 } = Astro.props;
   .org { margin-top: 0.3rem !important; font-size: 1rem; }
   .loc { color: var(--ink-4); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; white-space: nowrap; }
   .bullets {
-    list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 2.5rem;
+    list-style: none; display: grid; gap: 0.75rem; max-width: 50rem;
     color: var(--ink-2); font-size: 0.94rem;
   }
   .bullets li { position: relative; padding-left: 1rem; margin: 0; }
@@ -60,7 +60,6 @@ const { role, color, delay = 0 } = Astro.props;
   .bullets li::before { content: ''; position: absolute; left: 0; top: 0.65em; width: 4px; height: 4px; border-radius: 50%; background: var(--ink-4); }
   .foot { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
   @media (max-width: 760px) {
-    .bullets { grid-template-columns: 1fr; }
     .top { flex-direction: column-reverse; }
     .entry { padding-left: 1.5rem; }
   }

@@ -1,5 +1,5 @@
-// Single source of site content. Every fact here must trace back to
-// base_resume/ATS_Emtious_Md_Sazzad_Hossain_Resume.pdf, or be marked "From Emtious" — do not invent.
+// Single source of the site and of the résumé PDF (`corepack pnpm resume` rebuilds it).
+// Every fact here comes from Emtious — do not invent.
 
 export const profile = {
   name: 'Emtious Md. Sazzad Hossain',
@@ -33,6 +33,10 @@ export const profile = {
 
   summaryExtra:
     'Skilled in stakeholder management, cross-functional leadership and influence without direct authority; trained in go-to-market (GTM) strategy and B2C eCommerce product catalog concepts.',
+
+  // The summary as printed on the résumé (PDF and /resume/).
+  resumeSummary:
+    'Product Manager and Agile Project Manager with 9+ years of experience in SaaS product development, moving from full-stack software engineer to leading AI, data and analytics products for IQVIA and its global life sciences clients. Translates voice of the customer and user research into product strategy, product roadmaps, product requirements documents (PRDs), user stories and a prioritized product backlog, then delivers with Engineering, UX/UI design and Data/Analytics teams using Agile and Scrum. Uses KPIs, OKRs, A/B testing, adoption metrics and product health signals for data-driven decisions. Skilled in stakeholder management, cross-functional leadership and influence without direct authority; trained in go-to-market (GTM) strategy and B2C eCommerce product catalog concepts.',
 
   focus: [
     {
@@ -209,12 +213,13 @@ export const roles: Role[] = [
     end: 'Jul 2021',
     scope: 'Owned web and mobile applications end to end, from discovery to iteration, with user research and testing before development.',
     bullets: [
-      { lens: ['product'], product: 'bmms', t: 'BMMS (Microfinance Monitoring System): field application used by 500+ monitoring staff to verify loan disbursements and run investigations. Automated the monitoring workflow, improving loan accuracy by **35%**.' },
+      { lens: ['product'], product: 'bmms', t: 'BMMS (Microfinance Monitoring System): loan audit and monitoring application used by 500+ monitoring staff to verify loan disbursements and run investigations. Automated the monitoring workflow and brought loan, default and complaint monitoring into one place, reducing manual audit work and improving loan accuracy by **35%**.' },
+      { lens: ['product', 'project'], product: 'incentive-management', t: 'Incentive Management: staff incentive system for a microfinance network of 500+ branches. Contributed to standard incentive rules and automated calculation, reducing manual processing and incentive disputes.' },
       { lens: ['project', 'product'], t: 'Owned end-to-end delivery of 3+ web and mobile applications from discovery to iteration, achieving **94%** on-time delivery and **25%** faster time-to-market.' },
       { lens: ['project', 'engineering'], t: 'Led API and ERP integrations that reduced system downtime and operating costs by **20-30%**.' },
       { lens: ['product', 'project'], t: 'Validated problems through user research and user testing before development; presented tradeoffs and release plans to leadership and mentored 10+ team members.' },
     ],
-    tags: ['User research', 'Web & mobile', 'API integration', 'ERP integration', 'Mentoring'],
+    tags: ['User research', 'Microfinance', 'Web & mobile', 'API integration', 'ERP integration', 'Mentoring'],
   },
   {
     id: 'mpower',
@@ -306,7 +311,7 @@ export type Product = {
   metric?: string;
   result?: { value: string; label: string }; // the metric as one large figure
   categories: string[];
-  pm: string[]; // product-management responsibilities, for the filter
+  pm: string[]; // product-management responsibilities shown on the case study
 };
 
 export const products: Product[] = [
@@ -403,7 +408,6 @@ export const products: Product[] = [
     roleId: 'brac',
     myRole: 'Technical Project Manager, owning end-to-end delivery from discovery to iteration.',
     text: 'Field application used by 500+ monitoring staff to verify loan disbursements and run investigations, with an automated monitoring workflow.',
-    // The loan-audit details (problem, decisions, improvements) are from Emtious; the 35% and 500+ are in the PDF.
     problem: 'Monitoring staff had to verify loan disbursements and run investigations in the field. Checking loans, defaults and complaints by hand across many branches can make irregularities hard to spot.',
     users: '500+ BRAC monitoring staff.',
     decisionsLabel: 'What we built',
@@ -416,7 +420,7 @@ export const products: Product[] = [
     pm: ['Discovery', 'Delivery'],
   },
   {
-    // From Emtious directly; not in the résumé PDF. No percentages: none are documented.
+    // From Emtious directly. No percentages: none are documented.
     slug: 'incentive-management',
     name: 'Incentive Management',
     headline: 'One set of incentive rules across 500+ branches',
@@ -460,7 +464,6 @@ export const products: Product[] = [
 export const featuredProducts = ['orchestrated-analytics', 'ai-assistant', 'bmms'];
 
 export const productCategories = ['AI', 'Analytics', 'Data', 'SaaS', 'Finance', 'Mobile', 'Social impact'];
-export const pmResponsibilities = ['Roadmap & backlog', 'AI product', 'Discovery', 'Data & integration', 'Delivery', 'Engineering'];
 
 export const skillGroups = [
   {
