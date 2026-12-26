@@ -30,7 +30,7 @@ export const GET: APIRoute = ({ site }) => {
   add(
     `# ${profile.name}`,
     `Headline: ${profile.headline} (${profile.credentials.join(', ')})`,
-    `Current role: ${profile.roleLine}`,
+    `Current job title: ${profile.currentRole}`,
     `Location: ${profile.location} (${profile.tzLabel})`,
     `Open to: ${profile.openTo.join(', ')} roles (stated by Emtious; salary, notice period, visa and relocation are not covered).`,
     '',
@@ -99,7 +99,7 @@ export const GET: APIRoute = ({ site }) => {
       `Problem: ${p.problem}`,
       `Users: ${p.users}`,
       `Role of Emtious: ${p.myRole}`,
-      `Product decisions: ${p.decisions.join(' ')}`,
+      `Approach: ${p.decisions.join(' ')}`,
       `Outcome: ${p.outcome}`,
       ...(p.improvements ? [`What improved: ${p.improvements.join('; ')}.`] : []),
       ...(p.scale ? [`Scale: ${p.scale}`] : []),

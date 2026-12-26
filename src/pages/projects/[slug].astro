@@ -39,14 +39,14 @@ const next = products[(i + 1) % products.length];
       <div class="story">
         <section><h2>The problem</h2><p class="large">{p.problem}</p></section>
         <section>
-          <h2>{p.decisionsLabel ?? 'What I decided'}</h2>
+          <h2>{p.decisionsLabel ?? 'Key choices'}</h2>
           <ul class="large">{p.decisions.map((d) => <li>{d}</li>)}</ul>
           <p class="muted">{p.myRole}</p>
         </section>
         <section><h2>The result</h2><p class="outcome">{p.outcome}</p>{p.improvements && <ul class="better">{p.improvements.map((x) => <li>{x}</li>)}</ul>}</section>
         <section>
           <h2>How the team worked</h2>
-          <p class="muted">Across all products at {role.company.replace(' (Head Office)', '').replace(/\.$/, '')}.</p>
+          <p class="muted">Across all the work at {role.company.replace(' (Head Office)', '').replace(/\.$/, '')}, not this product alone.</p>
           <ul class="practices">{practices.map((b) => <li set:html={md(b.t)} />)}</ul>
         </section>
         <p class="btn-row cta no-print"><a class="btn" href="/#contact">Get in touch</a><a class="btn btn-ghost" href="/projects/">All products</a></p>

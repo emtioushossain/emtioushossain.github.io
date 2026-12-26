@@ -9,7 +9,7 @@ const total = gaugeGroups.reduce((n, g) => n + g.items.length, 0);
   <dl class="nums">
     {headlineNumbers.map((n) => (
       <div>
-        <dt><span class="big-num" data-count>{n.value}</span><span class="n-label">{n.label}</span></dt>
+        <dt><span class="big-num">{n.value}</span><span class="n-label">{n.label}</span></dt>
         <dd>{n.where}</dd>
       </div>
     ))}

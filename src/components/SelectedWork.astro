@@ -22,7 +22,7 @@ const rest = products.filter((p) => !featuredProducts.includes(p.slug));
         <h3><a href={`/projects/${p.slug}/`}>{p.name}</a></h3>
         <dl>
           <div><dt>Problem</dt><dd>{p.problem}</dd></div>
-          <div><dt>Decision</dt><dd>{p.decisions[0]}</dd></div>
+          <div><dt>Approach</dt><dd>{p.decisions[0]}</dd></div>
         </dl>
       </div>
       <div class="c-result">

@@ -9,7 +9,6 @@ export const profile = {
   // The second pillar, shown next to the headline wherever both fit.
   secondLine: 'Agile Project Manager',
   credentials: ['CSPO', 'CSM', 'PMP'],
-  roleLine: 'Product & Agile Project Manager · Streams Tech, client IQVIA',
   location: 'Dhaka, Bangladesh',
   timezone: 'Asia/Dhaka',
   tzLabel: 'GMT+6',
@@ -22,10 +21,12 @@ export const profile = {
   githubLabel: 'github.com/emtioushossain',
   resumePdf: '/resume.pdf',
   // Roles Emtious is looking for. Given by Emtious directly; not in the résumé PDF.
+  // Formal title, shown beside the headline so the two are never confused.
+  currentRole: 'Agile Project Manager, Streams Tech (client IQVIA)',
   openTo: ['Product Manager', 'Associate Product Manager', 'Business Analyst'],
 
   intro:
-    'I own the roadmap and backlog for AI, data and analytics products built for IQVIA and its global life sciences clients, and I lead the 9 Scrum teams that ship them. I started as a full-stack engineer and moved from writing the code to deciding what gets built.',
+    'I work on AI, data and analytics products for IQVIA and its life sciences clients. I own the roadmap and backlog together with engineering, UX/UI and data leads, and lead the 9 Scrum teams that build them. I started as a full-stack engineer.',
 
   summary:
     'Product Manager and Agile Project Manager with 9+ years of experience in SaaS product development, moving from full-stack software engineer to leading AI, data and analytics products for IQVIA and its global life sciences clients. I translate voice of the customer and user research into product strategy, product roadmaps, PRDs, user stories and a prioritized product backlog, then deliver with Engineering, UX/UI design and Data/Analytics teams using Agile and Scrum. I use KPIs, OKRs, A/B testing, adoption metrics and product health signals for data-driven decisions.',
@@ -59,8 +60,8 @@ export const profile = {
 
 // What Emtious brings to a team, in three lines. Shown on the homepage.
 export const strengths = [
-  { title: "Decide what's worth building", text: 'I turn user research and voice of the customer into strategy, PRDs and a backlog that balances customer requests, technical debt and new investments.' },
-  { title: 'Make AI people can trust', text: 'Assistant answers are grounded in trusted sources. Agents run only where the steps and human review points are clear.' },
+  { title: 'Turn needs into a clear backlog', text: 'I turn user research and voice of the customer into strategy, PRDs and a backlog that balances customer requests, technical debt and new investments.' },
+  { title: 'Build AI with care', text: 'Assistant answers are grounded in trusted sources. Agents run only where the steps and human review points are clear.' },
   { title: 'Get it shipped', text: 'Clear acceptance criteria, sprint readiness checks and TDD/BDD, with tradeoffs and risks shown to senior leadership.' },
 ];
 
@@ -68,8 +69,8 @@ export const strengths = [
 export const headlineNumbers = [
   { value: '50%+', label: 'faster reports', where: 'Orchestrated Analytics, with AI in the workflow' },
   { value: '10+', label: 'global clients', where: 'on one AI analytics platform' },
-  { value: '100+', label: 'people led', where: 'across 9 global Scrum teams at Streams Tech' },
-  { value: '92%', label: 'sprint success', where: 'after reworking backlog prioritization' },
+  { value: '100+', label: 'people', where: 'in the 9 global Scrum teams I lead at Streams Tech' },
+  { value: '92%', label: 'sprint success', where: 'at Streams Tech, with a clearer backlog and sprint readiness checks' },
 ];
 
 // Product principles, each taken from the wording of a résumé bullet.
@@ -85,7 +86,7 @@ export const disciplines = [
   {
     id: 'product',
     name: 'Product management',
-    lede: 'Deciding what to build, for whom, and how we will know it worked.',
+    lede: 'Working out what to build, for whom, and how to tell if it worked.',
     items: [
       'Own the product roadmap and product backlog with engineering, UX/UI and data leads',
       'Turn voice of the customer and user research into strategy, PRDs, user stories and acceptance criteria',
@@ -178,7 +179,7 @@ export const roles: Role[] = [
   {
     id: 'streams',
     title: 'Agile Project Manager',
-    stage: 'Product leadership',
+    stage: 'Product and delivery',
     company: 'Streams Tech Ltd.',
     client: 'IQVIA',
     location: 'Dhaka, Bangladesh',
@@ -201,7 +202,7 @@ export const roles: Role[] = [
   {
     id: 'brac',
     title: 'Technical Project Manager',
-    stage: 'Product delivery',
+    stage: 'Project delivery',
     company: 'BRAC NGO (Head Office)',
     location: 'Dhaka, Bangladesh',
     start: 'Nov 2019',
@@ -234,10 +235,10 @@ export const roles: Role[] = [
 ];
 
 export const impact = [
-  { value: '9+', unit: 'years', text: 'in SaaS product development, from engineer to product lead' },
+  { value: '9+', unit: 'years', text: 'in SaaS product development, from engineering to product and delivery' },
   { value: '100+', unit: 'people', text: 'across 9 global Scrum teams building AI, data and analytics products' },
   { value: '50%+', unit: 'faster', text: 'reporting after building AI into the Orchestrated Analytics workflow' },
-  { value: '92%', unit: 'sprint success', text: 'after reworking backlog prioritization and sprint readiness checks' },
+  { value: '92%', unit: 'sprint success', text: 'with a prioritized backlog, clear acceptance criteria and sprint readiness checks' },
   { value: '30%', unit: 'delivery efficiency', text: 'gained alongside the 92% sprint success at Streams Tech' },
   { value: '35%', unit: 'fewer defects', text: 'after introducing TDD/BDD and aligning engineering with UX/UI' },
   { value: '10+', unit: 'global clients', text: 'using Orchestrated Analytics for one view of their market' },
@@ -262,7 +263,7 @@ export const gaugeGroups: { id: string; name: string; items: Gauge[] }[] = [
     id: 'delivery',
     name: 'Delivery outcomes',
     items: [
-      { pct: 92, kind: 'rate', value: '92%', label: 'Sprint success', where: 'Streams Tech', text: 'Reworked backlog prioritization around high-impact features, with clear acceptance criteria and sprint readiness checks.' },
+      { pct: 92, kind: 'rate', value: '92%', label: 'Sprint success', where: 'Streams Tech', text: 'Prioritized the backlog around high-impact features, with clear acceptance criteria and sprint readiness checks.' },
       { pct: 94, kind: 'rate', value: '94%', label: 'On-time delivery', where: 'BRAC', text: 'Owned end-to-end delivery of 3+ web and mobile applications, from discovery to iteration.' },
       { pct: 30, value: '30%', label: 'Delivery efficiency', where: 'Streams Tech', text: 'Gained by prioritizing the backlog around high-impact features and balancing customer requests, technical debt and new investments.' },
       { pct: 35, value: '35%', label: 'Fewer defects', where: 'Streams Tech', text: 'Introduced TDD/BDD practices and aligned engineering and UX/UI on user needs before development started.' },
@@ -298,7 +299,7 @@ export type Product = {
   problem: string;
   users: string;
   decisions: string[];
-  decisionsLabel?: string; // defaults to "What I decided"
+  decisionsLabel?: string; // defaults to "Key choices"
   outcome: string;
   improvements?: string[]; // what got better, in words; no figures without a source
   scale?: string; // size of the organization served
@@ -320,7 +321,7 @@ export const products: Product[] = [
     text: 'Gives commercial and medical teams at 10+ global clients one view of market trends, production forecasts, health reporting and doctor collaboration.',
     problem: 'Commercial and medical teams needed one view of market trends, production forecasts, health reporting and doctor collaboration.',
     users: 'Commercial and medical teams at 10+ global life sciences clients of IQVIA.',
-    decisions: ['Built AI into the reporting workflow, rather than beside it.', 'Brought market trends, production forecasts, health reporting and doctor collaboration into one view.'],
+    decisions: ['Built AI into the reporting workflow.', 'Brought market trends, production forecasts, health reporting and doctor collaboration into one view.'],
     outcome: 'Reports are 50%+ faster.',
     result: { value: '50%+', label: 'faster reports' },
     metric: 'Reports 50%+ faster with AI in the workflow',
@@ -352,8 +353,8 @@ export const products: Product[] = [
     roleId: 'streams',
     myRole: 'Owned the product roadmap and backlog with engineering, UX/UI and data leads.',
     text: 'Runs repeatable, multi-step research and operational workflows. Agentic AI is used only where steps and human review points are clear.',
-    problem: 'Repeatable, multi-step research and operational workflows took manual effort and did not always run the same way.',
-    users: 'Life sciences research and operations teams at IQVIA and its clients.',
+    problem: 'Repeatable, multi-step research and operational workflows took manual effort.',
+    users: 'Teams running research and operational workflows.',
     decisions: ['Applied agentic AI only where the steps and the human review points were clear.'],
     outcome: 'Less manual effort, and workflows that run consistently.',
     categories: ['AI'],
@@ -384,7 +385,7 @@ export const products: Product[] = [
     roleId: 'streams',
     myRole: 'Agile Project Manager for a non-IQVIA client at Streams Tech.',
     text: 'Property management platform for rental and commercial buildings that automates routine operations and improves security.',
-    problem: 'Routine operations in rental and commercial buildings were done by hand.',
+    problem: 'Running rental and commercial buildings involves routine operations that take manual work.',
     users: 'Teams running rental and commercial buildings.',
     decisions: ['Automated routine operations.', 'Improved security.'],
     outcome: 'Manual work cut by 30%+.',
@@ -396,14 +397,14 @@ export const products: Product[] = [
   {
     slug: 'bmms',
     name: 'BMMS',
-    headline: 'Loan accuracy up 35% for 500+ field staff',
+    headline: 'Loan monitoring in the field, with accuracy up 35%',
     kind: 'Microfinance Monitoring System',
     context: 'BRAC',
     roleId: 'brac',
     myRole: 'Technical Project Manager, owning end-to-end delivery from discovery to iteration.',
     text: 'Field application used by 500+ monitoring staff to verify loan disbursements and run investigations, with an automated monitoring workflow.',
     // The loan-audit details (problem, decisions, improvements) are from Emtious; the 35% and 500+ are in the PDF.
-    problem: 'Monitoring staff had to verify loan disbursements and run investigations in the field. Checking loans, defaults and complaints by hand across many branches made irregularities hard to spot.',
+    problem: 'Monitoring staff had to verify loan disbursements and run investigations in the field. Checking loans, defaults and complaints by hand across many branches can make irregularities hard to spot.',
     users: '500+ BRAC monitoring staff.',
     decisionsLabel: 'What we built',
     decisions: ['Automated the monitoring workflow.', 'Brought loan, default and complaint monitoring across branches into one place.'],
@@ -563,11 +564,11 @@ export const leadership = [
 // Questions the site's AI assistant answers straight from the résumé, without calling the model.
 // `suggest` shows the question as a chip in the hero and in an empty chat.
 export const askTopics: { q: string; a: string; suggest?: boolean }[] = [
-  { q: 'Is Emtious a product manager or a project manager?', suggest: true, a: 'Both, with product first. At Streams Tech, Emtious owns the product roadmap and product backlog for AI, data and analytics products for IQVIA, and leads the 9 global Scrum teams (100+ people) that build them.\n\nProduct side: discovery, PRDs, user stories, backlog prioritization, KPIs and A/B testing. Reports on Orchestrated Analytics are 50%+ faster.\nDelivery side: sprint success up to 92%, defects down 35%, and 94% on-time delivery at BRAC.\n\nThe formal job title is Agile Project Manager. Credentials cover both: CSPO for product, PMP and CSM for project delivery.' },
+  { q: 'Is Emtious a product manager or a project manager?', suggest: true, a: 'By title, a project manager: Agile Project Manager at Streams Tech (client IQVIA). The work covers both.\n\nProduct side: owning the product roadmap and backlog with engineering, UX/UI and data leads, plus PRDs, user stories, user research and KPIs.\nDelivery side: leading 9 global Scrum teams (100+ people), sprint planning, releases and risk.\n\nEmtious is now looking for product roles and holds the CSPO, CSM and PMP.' },
   { q: 'What roles is Emtious open to?', suggest: true, a: `${profile.openTo.slice(0, -1).join(', ')} and ${profile.openTo.at(-1)} roles.\n\nFor product roles: Emtious owns the product roadmap and backlog for AI, data and analytics products at Streams Tech (client IQVIA), and holds the CSPO.\nFor business analysis: PRDs, user stories, acceptance criteria and user research, plus data analytics, dashboards, SQL and Power BI.\n\nThe fastest way to talk is email: ${profile.email}` },
   { q: 'What does Emtious work on for IQVIA?', a: 'At Streams Tech, Emtious leads 9 global Scrum teams (100+ people) building AI, data and analytics SaaS products for IQVIA and its life sciences clients. They include Orchestrated Analytics, an AI Assistant, an AI Agent and a Data Service Product.' },
   { q: 'Tell me about Orchestrated Analytics', suggest: true, a: 'Orchestrated Analytics is an AI analytics platform that gives commercial and medical teams at 10+ global clients one view of market trends, production forecasts, health reporting and doctor collaboration. Emtious built AI into the reporting workflow, making reports 50%+ faster.' },
-  { q: 'How did Emtious go from engineer to product leader?', suggest: true, a: 'In three steps:\n\n• Nov 2016 to Nov 2019: full-stack software engineer at mPower\n• Nov 2019 to Jul 2021: Technical Project Manager at BRAC, owning delivery of 3+ web and mobile applications\n• Dec 2022 to now: Agile Project Manager at Streams Tech, client IQVIA, owning the product roadmap and backlog' },
+  { q: 'How did Emtious move from engineering to product work?', suggest: true, a: 'In three steps:\n\n• Nov 2016 to Nov 2019: full-stack software engineer at mPower\n• Nov 2019 to Jul 2021: Technical Project Manager at BRAC, owning delivery of 3+ web and mobile applications\n• Dec 2022 to now: Agile Project Manager at Streams Tech, client IQVIA, owning the product roadmap and backlog' },
   { q: 'How does Emtious run product discovery?', a: 'By validating the problem before anything is built. At BRAC, Emtious validated problems through user research and user testing before development, then owned delivery from discovery to iteration.\n\nToday that research and the voice of the customer feed product strategy, roadmaps, PRDs, user stories and acceptance criteria for the AI and analytics products at Streams Tech.' },
   { q: 'How does Emtious prioritize a backlog?', a: 'Around high-impact features, with clear acceptance criteria and sprint readiness checks, balancing customer requests, technical debt and new investments. At Streams Tech this raised sprint success to 92% and delivery efficiency by 30%.' },
   { q: 'How can I get in touch with Emtious?', suggest: true, a: `Email is the fastest way: ${profile.email}\n\nPhone: ${profile.phone}\nLinkedIn: ${profile.linkedinLabel}\n\nEmtious is based in ${profile.location} (${profile.tzLabel}).` },
