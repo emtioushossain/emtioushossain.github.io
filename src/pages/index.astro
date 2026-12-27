@@ -31,6 +31,7 @@ const openTo = `${profile.openTo.slice(0, -1).join(', ')} and ${profile.openTo.a
       <dl class="facts">
         <div><dt>Now</dt><dd>{profile.currentRole}</dd></div>
         <div><dt>Open to</dt><dd>{openTo} roles</dd></div>
+        <div><dt>Available for</dt><dd>{profile.workMode}, {profile.noticePeriod} notice</dd></div>
         <div><dt>Certified</dt><dd>{profile.credentials.join(', ')}</dd></div>
         <div><dt>Based in</dt><dd>{profile.location} ({profile.tzLabel})</dd></div>
       </dl>

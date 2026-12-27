@@ -24,6 +24,9 @@ export const profile = {
   // Formal title, shown beside the headline so the two are never confused.
   currentRole: 'Agile Project Manager, Streams Tech (client IQVIA)',
   openTo: ['Product Manager', 'Associate Product Manager', 'Business Analyst'],
+  // Also from Emtious directly. Relocation, visa and salary are not stated.
+  workMode: 'Remote work',
+  noticePeriod: '1 month',
 
   intro:
     'I work on AI, data and analytics products for IQVIA and its life sciences clients. I own the roadmap and backlog together with engineering, UX/UI and data leads, and lead the 9 Scrum teams that build them. I started as a full-stack engineer.',
@@ -492,7 +495,7 @@ export const products: Product[] = [
       fix: [
         'Raised the limit and moved skills near the top of the file.',
         'Added a check that stops the site from publishing if the file outgrows the limit.',
-        'Wrote nine test questions with known answers to run against the live assistant. They cover listed skills, real gaps, and questions it should decline.',
+        'Wrote a set of test questions with known answers to run against the live assistant. They cover listed skills, real gaps, and questions it should decline.',
       ],
       lesson: '"It only uses trusted sources" is not enough. You also have to check that the sources arrive complete.',
     },
@@ -618,6 +621,7 @@ export const leadership = [
 export const askTopics: { q: string; a: string; suggest?: boolean }[] = [
   { q: 'Is Emtious a product manager or a project manager?', suggest: true, a: 'By title, a project manager: Agile Project Manager at Streams Tech (client IQVIA). The work covers both.\n\nProduct side: owning the product roadmap and backlog with engineering, UX/UI and data leads, plus PRDs, user stories, user research and KPIs.\nDelivery side: leading 9 global Scrum teams (100+ people), sprint planning, releases and risk.\n\nEmtious is now looking for product roles and holds the CSPO, CSM and PMP.' },
   { q: 'What roles is Emtious open to?', suggest: true, a: `${profile.openTo.slice(0, -1).join(', ')} and ${profile.openTo.at(-1)} roles.\n\nFor product roles: Emtious owns the product roadmap and backlog for AI, data and analytics products at Streams Tech (client IQVIA), and holds the CSPO.\nFor business analysis: PRDs, user stories, acceptance criteria and user research, plus data analytics, dashboards, SQL and Power BI.\n\nThe fastest way to talk is email: ${profile.email}` },
+  { q: 'Is Emtious open to remote work, and what is the notice period?', a: `Yes, Emtious is open to remote work. The notice period is ${profile.noticePeriod}.\n\nEmtious is based in ${profile.location} (${profile.tzLabel}). For relocation or salary, please email ${profile.email}` },
   { q: 'What does Emtious work on for IQVIA?', a: 'At Streams Tech, Emtious leads 9 global Scrum teams (100+ people) building AI, data and analytics SaaS products for IQVIA and its life sciences clients. They include Orchestrated Analytics, an AI Assistant, an AI Agent and a Data Service Product.' },
   { q: 'Tell me about Orchestrated Analytics', suggest: true, a: 'Orchestrated Analytics is an AI analytics platform that gives commercial and medical teams at 10+ global clients one view of market trends, production forecasts, health reporting and doctor collaboration. Emtious built AI into the reporting workflow, making reports 50%+ faster.' },
   { q: 'How did Emtious move from engineering to product work?', suggest: true, a: 'In three steps:\n\n• Nov 2016 to Nov 2019: full-stack software engineer at mPower\n• Nov 2019 to Jul 2021: Technical Project Manager at BRAC, owning delivery of 3+ web and mobile applications\n• Dec 2022 to now: Agile Project Manager at Streams Tech, client IQVIA, owning the product roadmap and backlog' },

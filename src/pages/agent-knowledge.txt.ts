@@ -37,7 +37,8 @@ export const GET: APIRoute = ({ site }) => {
     `Headline: ${profile.headline} (${profile.credentials.join(', ')})`,
     `Current job title: ${profile.currentRole}`,
     `Location: ${profile.location} (${profile.tzLabel})`,
-    `Open to: ${profile.openTo.join(', ')} roles (stated by Emtious; salary, notice period, visa and relocation are not covered).`,
+    `Open to: ${profile.openTo.join(', ')} roles (stated by Emtious).`,
+    `Work terms, stated by Emtious: open to ${profile.workMode.toLowerCase()}; notice period ${profile.noticePeriod}. Salary, visa and relocation are not covered.`,
     '',
     // The model misses facts that sit deep in the file, so the most asked ones come first.
     '## Quick facts',
