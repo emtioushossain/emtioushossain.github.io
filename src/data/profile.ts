@@ -298,16 +298,18 @@ export type Product = {
   headline: string; // the case study's title
   kind: string;
   context: string;
-  roleId: string; // the role this product belongs to
+  roleId?: string; // the role this product belongs to; none for a personal project
+  when?: string; // shown instead of the role's dates
   myRole: string; // what Emtious did, from the role title and bullets
   text: string;
   problem: string;
   users: string;
-  decisions: { what: string; why?: string }[]; // `why` only restates what the résumé or Emtious says
+  decisions: { what: string; why?: string; cost?: string }[]; // `why` only restates what the résumé or Emtious says
   decisionsLabel?: string; // defaults to "Key choices"
   outcome: string;
   improvements?: string[]; // what got better, in words; no figures without a source
   scale?: string; // size of the organization served
+  story?: { wrong: string[]; fix: string[]; lesson: string }; // what went wrong, on the page only: the AI assistant must not read it as résumé gaps
   metric?: string;
   result?: { value: string; label: string }; // the metric as one large figure
   categories: string[];
@@ -464,11 +466,45 @@ export const products: Product[] = [
     categories: ['Data', 'Social impact'],
     pm: ['Engineering'],
   },
+  {
+    // Traces to this repository's code and history, not to the résumé PDF.
+    slug: 'portfolio-assistant',
+    name: 'Portfolio AI assistant',
+    headline: 'My own AI missed skills that are on my résumé',
+    kind: 'Résumé chatbot',
+    context: 'Personal project',
+    when: 'December 2026',
+    myRole: 'Personal project, built with an AI coding tool.',
+    text: 'Answers visitors\' questions on this site and compares the résumé with a job description.',
+    problem: 'Recruiters have little time, and a wrong answer about a candidate is worse than no answer: the reader may never mention it.',
+    users: 'Recruiters and hiring managers visiting this site.',
+    decisions: [
+      { what: 'Answer only from the facts on this site.', why: 'If something is missing, the assistant says so and suggests an email.', cost: "It can't answer fair questions, such as salary or relocation." },
+      { what: 'Give common questions a prepared answer.', why: 'They are instant and always the same.', cost: 'They are less conversational.' },
+      { what: 'Give no score and no hiring advice in the role check.', why: 'It lists matches, partial matches and gaps, and leaves the judgement to the recruiter.', cost: 'There is no quick number to look at.' },
+      { what: 'Work out time in each role with code, not the AI model.', why: 'The model got date arithmetic wrong.', cost: 'It is one more piece to maintain.' },
+    ],
+    story: {
+      wrong: [
+        'A test job description asked for SQL, Power BI and Jira. Three times out of three, the role check said they were not shown in my résumé. All three were there.',
+        "The AI model wasn't the cause. The facts file had grown to 21,694 characters, but the system kept only the first 20,000. Most of my skills were in the part that was cut, and nothing gave a warning. An AI-assisted review of the site found it.",
+      ],
+      fix: [
+        'Raised the limit and moved skills near the top of the file.',
+        'Added a check that stops the site from publishing if the file outgrows the limit.',
+        'Wrote nine test questions with known answers to run against the live assistant. They cover listed skills, real gaps, and questions it should decline.',
+      ],
+      lesson: '"It only uses trusted sources" is not enough. You also have to check that the sources arrive complete.',
+    },
+    outcome: 'The same job description now finds all three skills.',
+    categories: ['AI'],
+    pm: ['AI product', 'Testing AI answers', 'Tradeoffs'],
+  },
 ];
 
 // The full case studies, in this order, shown large on the homepage. Reviewers want 3 to 4;
 // every other product gets a short page.
-export const featuredProducts = ['orchestrated-analytics', 'ai-assistant', 'ai-agent', 'bmms'];
+export const featuredProducts = ['orchestrated-analytics', 'ai-assistant', 'bmms', 'portfolio-assistant'];
 export const caseStudies = featuredProducts.map((s) => {
   const p = products.find((x) => x.slug === s);
   if (!p) throw new Error(`featuredProducts: unknown product "${s}"`);

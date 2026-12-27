@@ -9,6 +9,7 @@
     "build": "astro build && node scripts/check-links.mjs",
     "preview": "astro preview",
     "deploy:cf": "astro build && node scripts/check-links.mjs && corepack pnpm dlx wrangler@4.60.0 deploy",
+    "check:ai": "node scripts/check-assistant.mjs",
     "resume": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/resume-pdf.mjs"
   },
   "dependencies": {

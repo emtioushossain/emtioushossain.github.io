@@ -108,7 +108,7 @@ export const GET: APIRoute = ({ site }) => {
       `Problem: ${p.problem}`,
       `Users: ${p.users}`,
       `Role of Emtious: ${p.myRole}`,
-      `Approach: ${p.decisions.map((d) => (d.why ? `${d.what} Why: ${d.why}` : d.what)).join(' ')}`,
+      `Approach: ${p.decisions.map((d) => ([d.what, d.why && `Why: ${d.why}`, d.cost && `Cost: ${d.cost}`].filter(Boolean).join(' '))).join(' ')}`,
       `Outcome: ${p.outcome}`,
       ...(p.improvements ? [`What improved: ${p.improvements.join('; ')}.`] : []),
       ...(p.scale ? [`Scale: ${p.scale}`] : []),
