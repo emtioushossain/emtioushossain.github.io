@@ -1,15 +1,22 @@
 ---
-import { nav, profile, caseStudies, otherProducts } from '../data/profile';
+import { nav, profile, caseStudies, otherProducts, skillGroups, roles, certifications } from '../data/profile';
 
-type Item = { label: string; hint: string; group: string; href?: string; action?: string; value?: string; download?: boolean };
+type Item = { label: string; hint: string; group: string; href?: string; action?: string; value?: string; download?: boolean; keys?: string };
+// Words that should find a page although its name doesn't contain them, such as "SQL" or "BRAC".
+const keys: Record<string, string> = {
+  '/skills/': skillGroups.flatMap((g) => g.items).join(' '),
+  '/experience/': roles.map((r) => `${r.title} ${r.company} ${r.client ?? ''}`).join(' '),
+  '/resume/': 'resume cv',
+};
 const items: Item[] = [
   { label: 'Home', hint: '/', group: 'Pages', href: '/' },
-  ...nav.map((n) => ({ label: n.label, hint: n.href, group: 'Pages', href: n.href })),
+  ...nav.map((n) => ({ label: n.label, hint: n.href, group: 'Pages', href: n.href, keys: keys[n.href] })),
   { label: 'How I work', hint: 'About', group: 'Pages', href: '/about/#loop-h' },
+  { label: 'Certifications', hint: 'Home', group: 'Pages', href: '/#certifications', keys: certifications.map((c) => c.name).join(' ') },
   { label: 'Contact', hint: 'Home', group: 'Pages', href: '/#contact' },
   ...caseStudies.map((p) => ({ label: `${p.name} case study`, hint: p.kind, group: 'Case studies', href: `/projects/${p.slug}/` })),
   ...otherProducts.map((p) => ({ label: p.name, hint: p.kind, group: 'Products', href: `/projects/${p.slug}/` })),
-  { label: 'Download résumé (PDF)', hint: 'PDF', group: 'Actions', href: profile.resumePdf, download: true },
+  { label: 'Download résumé (PDF)', hint: 'PDF', group: 'Actions', href: profile.resumePdf, download: true, keys: 'resume cv' },
   { label: 'Copy email address', hint: profile.email, group: 'Actions', action: 'copy', value: profile.email },
   { label: 'Copy phone number', hint: profile.phone, group: 'Actions', action: 'copy', value: profile.phone },
   { label: 'Switch light or dark theme', hint: 'Theme', group: 'Actions', action: 'theme' },
@@ -28,7 +35,7 @@ const items: Item[] = [
   <ul id="p-list" role="listbox">
     {items.map((it, i) => (
       <li role="option" id={`p-${i}`} aria-selected="false"
-        data-label={it.label.toLowerCase() + ' ' + it.hint.toLowerCase()}
+        data-label={[it.label, it.hint, it.keys].filter(Boolean).join(' ').toLowerCase()}
         data-group={it.group}
         data-href={it.href} data-action={it.action} data-value={it.value} data-download={it.download ? '1' : undefined}>
         <span class="g">{it.group}</span>

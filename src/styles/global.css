@@ -148,6 +148,7 @@ h4 { font-size: var(--fs-h4); font-weight: 650; line-height: 1.3; letter-spacing
 p { margin: 0 0 1em; }
 a { color: inherit; text-decoration: none; }
 strong { font-weight: 600; color: var(--ink); }
+li > strong, li > span > strong { white-space: nowrap; } /* keep "20-30%" on one line */
 ul { margin: 0; padding: 0; }
 ::selection { background: color-mix(in srgb, var(--accent) 32%, transparent); color: var(--ink); }
 
@@ -343,6 +344,8 @@ main { overflow-x: clip; }
 /* rows that open for detail: summary first, the rest on demand */
 .folds details { border-top: 1px solid var(--line-2); }
 .folds details:last-child { border-bottom: 1px solid var(--line-2); }
+/* the next section draws its own rule */
+.sec > .folds:last-child details:last-child { border-bottom: 0; }
 .folds summary { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 1.25rem; gap: 0.3rem 2rem; align-items: center; padding: 1.1rem 0; cursor: pointer; list-style: none; }
 .folds summary::-webkit-details-marker { display: none; }
 .folds summary::after { content: '+'; justify-self: end; font-size: 1.5rem; line-height: 1; color: var(--ink-3); }

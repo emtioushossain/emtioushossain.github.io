@@ -5,7 +5,7 @@ import {
   profile, roles, skillGroups, education, certifications, leadership, md, gaugeGroups,
 } from '../data/profile';
 ---
-<Base title="Résumé" description={`Résumé of ${profile.name}.`}>
+<Base title="Résumé" description={`Résumé of ${profile.name}, ${profile.headline} and ${profile.secondLine} (${profile.credentials.join(', ')}). Read it online or download the PDF.`}>
   <div class="wrap page">
     <div class="no-print">
       <PageHead crumb="Résumé" eyebrow="Résumé" title="Résumé"

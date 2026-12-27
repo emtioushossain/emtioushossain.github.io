@@ -122,7 +122,8 @@ const data = {
   let opener: HTMLElement = toggleBtn;
 
   // The chat carries over between pages in the same tab.
-  try { msgs = JSON.parse(sessionStorage.getItem(STORE) || '[]'); } catch { /* storage blocked */ }
+  const OPEN = 'cw-open';
+  const saveOpen = () => { try { panel.hidden ? sessionStorage.removeItem(OPEN) : sessionStorage.setItem(OPEN, '1'); } catch { /* storage blocked */ } };
   const save = () => { try { sessionStorage.setItem(STORE, JSON.stringify(msgs)); } catch { /* storage blocked */ } };
 
   // Emails and links become clickable. Built as nodes, so a reply can't inject HTML.
@@ -187,18 +188,20 @@ const data = {
     toggleBtn.setAttribute('aria-expanded', 'true');
     log.scrollTop = log.scrollHeight;
     input.focus({ preventScroll: true });
+    saveOpen();
   }
   function setFull(on: boolean) {
     panel.classList.toggle('full', on);
     expand.setAttribute('aria-pressed', String(on));
     document.documentElement.style.overflow = on ? 'hidden' : '';
-    log.scrollTop = log.scrollHeight;
+    if (!panel.hidden) log.scrollTop = log.scrollHeight;
   }
   function close() {
     setFull(false);
     panel.hidden = true;
     toggleBtn.setAttribute('aria-expanded', 'false');
     opener.focus({ preventScroll: true });
+    saveOpen();
   }
 
   // Shorter wordings a job description is likely to use for the same skill
@@ -315,19 +318,24 @@ const data = {
     else ask(q);
   });
 
-  setFit(false);
-  render();
-
-  // Stay open when the visitor moves to another page mid-conversation.
-  const OPEN = 'cw-open';
-  try {
-    if (msgs.length && sessionStorage.getItem(OPEN)) {
-      panel.hidden = false;
-      toggleBtn.setAttribute('aria-expanded', 'true');
-      log.scrollTop = log.scrollHeight;
-    }
-  } catch { /* storage blocked */ }
-  addEventListener('pagehide', () => {
-    try { panel.hidden ? sessionStorage.removeItem(OPEN) : sessionStorage.setItem(OPEN, '1'); } catch { /* storage blocked */ }
-  });
+  // Show the saved chat, and stay open when the visitor moves to another page mid-conversation.
+  function restore() {
+    chat++; // drops a reply that was still on its way
+    busy = send.disabled = false;
+    let wasOpen = false;
+    try {
+      msgs = JSON.parse(sessionStorage.getItem(STORE) || '[]');
+      wasOpen = !!sessionStorage.getItem(OPEN);
+    } catch { /* storage blocked */ }
+    setFit(false);
+    setFull(false);
+    render();
+    panel.hidden = !(msgs.length && wasOpen);
+    toggleBtn.setAttribute('aria-expanded', String(!panel.hidden));
+    if (!panel.hidden) log.scrollTop = log.scrollHeight;
+  }
+  restore();
+  // A page that was prerendered, or kept in the back/forward cache, has an old copy of the chat.
+  document.addEventListener('prerenderingchange', restore);
+  addEventListener('pageshow', (e) => { if (e.persisted) restore(); });
 </script>

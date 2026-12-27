@@ -21,9 +21,9 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
       <span class="clock" title={`Local time in ${profile.location}`}>
         <span class="muted-l">Dhaka</span> <time id="clock" data-tz={profile.timezone}></time>
       </span>
-      <button class="icon-btn kbd-btn" type="button" data-open-palette aria-label="Search and quick actions (Ctrl K)">
+      <button class="icon-btn kbd-btn" type="button" data-open-palette aria-label="Search and quick actions" aria-keyshortcuts="Control+K Meta+K">
         <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        <kbd>⌘K</kbd>
+        <kbd data-mod-k>Ctrl K</kbd>
       </button>
       <button class="icon-btn theme-btn" type="button" aria-label="Switch to dark theme">
         <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17Z" fill="currentColor"/></svg>
@@ -105,6 +105,14 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
     .nav ul { flex-direction: column; }
     .nav a { padding: 0.7rem 0.75rem; font-size: 1rem; }
   }
+  /* without JS the menu button can't open, so the links show as a second row */
+  @media (max-width: 940px) and (scripting: none) {
+    .menu-btn { display: none; }
+    .bar { flex-wrap: wrap; padding-block: 0.5rem; }
+    .nav { display: block; position: static; order: 1; width: 100%; padding: 0; border: 0; background: none; }
+    .nav ul { flex-flow: row wrap; }
+    .nav a { padding: 0.35rem 0.6rem; font-size: 0.9rem; }
+  }
   @media (max-width: 560px) { .cta { display: none; } }
   @media (max-width: 420px) { .bar { gap: 0.4rem; } .ask svg { display: none; } .tools { gap: 0.1rem; } .brand { font-size: 0.88rem; } }
 </style>
@@ -112,12 +120,18 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
 <script>
   const root = document.documentElement;
   const themeBtn = document.querySelector<HTMLButtonElement>('.theme-btn')!;
-  const label = () =>
-    themeBtn.setAttribute('aria-label', root.dataset.theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+  // Button label and browser bar follow the theme that is showing, not the system's.
+  const label = () => {
+    const dark = root.dataset.theme === 'dark';
+    themeBtn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+    document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((m) => (m.content = dark ? '#0e0f13' : '#f5f5f8'));
+  };
   label();
+  document.addEventListener('prerenderingchange', label);
+  addEventListener('pageshow', label);
   const setTheme = () => {
     root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    localStorage.setItem('theme', root.dataset.theme);
+    try { localStorage.setItem('theme', root.dataset.theme); } catch { /* storage blocked */ }
     label();
   };
   // The new theme opens as a circle from the toggle button.
@@ -139,11 +153,22 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
 
   const menuBtn = document.querySelector<HTMLButtonElement>('.menu-btn')!;
   const nav = document.getElementById('site-nav')!;
-  menuBtn.addEventListener('click', () => {
-    const open = nav.classList.toggle('open');
+  const setMenu = (open: boolean) => {
+    nav.classList.toggle('open', open);
     menuBtn.setAttribute('aria-expanded', String(open));
     menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+  const menuOpen = () => nav.classList.contains('open');
+  menuBtn.addEventListener('click', () => setMenu(!menuOpen()));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menuOpen()) { setMenu(false); menuBtn.focus(); }
   });
+  document.addEventListener('click', (e) => {
+    if (menuOpen() && !(e.target as Element).closest('.nav, .menu-btn')) setMenu(false);
+  });
+  addEventListener('pageshow', (e) => { if (e.persisted) setMenu(false); });
+
+  if (/Mac|iPhone|iPad/.test(navigator.platform)) document.querySelectorAll('[data-mod-k]').forEach((k) => (k.textContent = '⌘K'));
 
   const clock = document.getElementById('clock');
   if (clock) {

@@ -55,7 +55,8 @@ const id = (s: string) => 'ev-' + s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
   .card-label::before { background: var(--c) !important; }
   .note { font-size: 1.05rem; font-weight: 500; letter-spacing: -0.01em; margin-bottom: 1rem; }
   .chip { font-size: 0.82rem; }
-  .ev-chip { font: inherit; font-size: 0.82rem; line-height: inherit; cursor: pointer; position: relative; padding-right: 1.4em; }
+  .chips li { display: flex; }
+  .ev-chip { font: 450 0.82rem/1.3 var(--font); cursor: pointer; position: relative; padding-right: 1.4em; }
   .ev-chip::after {
     content: ''; position: absolute; right: 0.6em; top: 50%; width: 5px; height: 5px; margin-top: -2.5px;
     border-radius: 50%; background: var(--c);
