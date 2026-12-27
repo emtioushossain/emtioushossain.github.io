@@ -5,7 +5,7 @@ type Item = { label: string; hint: string; group: string; href?: string; action?
 const items: Item[] = [
   { label: 'Home', hint: '/', group: 'Pages', href: '/' },
   ...nav.map((n) => ({ label: n.label, hint: n.href, group: 'Pages', href: n.href })),
-  { label: 'How I work', hint: 'Home', group: 'Pages', href: '/#loop-h' },
+  { label: 'How I work', hint: 'About', group: 'Pages', href: '/about/#loop-h' },
   { label: 'Contact', hint: 'Home', group: 'Pages', href: '/#contact' },
   ...caseStudies.map((p) => ({ label: `${p.name} case study`, hint: p.kind, group: 'Case studies', href: `/projects/${p.slug}/` })),
   ...otherProducts.map((p) => ({ label: p.name, hint: p.kind, group: 'Products', href: `/projects/${p.slug}/` })),

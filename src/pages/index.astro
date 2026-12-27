@@ -2,9 +2,8 @@
 import { Image } from 'astro:assets';
 import portrait from '../assets/portrait.jpg';
 import Base from '../layouts/Base.astro';
-import Numbers from '../components/Numbers.astro';
+import Dashboard from '../components/Dashboard.astro';
 import SelectedWork from '../components/SelectedWork.astro';
-import Strengths from '../components/Strengths.astro';
 import CareerList from '../components/CareerList.astro';
 import Credentials from '../components/Credentials.astro';
 import AskBox from '../components/AskBox.astro';
@@ -37,9 +36,8 @@ const openTo = `${profile.openTo.slice(0, -1).join(', ')} and ${profile.openTo.a
       </dl>
     </section>
 
-    <Numbers />
+    <Dashboard />
     <SelectedWork />
-    <Strengths />
     <CareerList />
     <Credentials />
     <div class="talk">

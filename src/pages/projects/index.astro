@@ -49,6 +49,9 @@ import { products, caseStudies, otherProducts, productCategories } from '../../d
     const n = items.filter((li) => !li.hidden).length;
     count.textContent = `${n} product${n === 1 ? '' : 's'}`;
   }));
+  // the homepage chart links here with ?area=AI
+  const area = new URLSearchParams(location.search).get('area');
+  [...buttons].find((b) => b.dataset.filter === area)?.click();
 </script>
 
 <style>

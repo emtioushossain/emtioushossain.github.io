@@ -1,34 +1,26 @@
 ---
-// Three roles, newest first, with the exact job titles. Details live on /experience/.
+// Three roles, newest first, with the exact job titles. Each opens for its main points.
 import AskLink from './AskLink.astro';
-import { roles } from '../data/profile';
+import { roles, md } from '../data/profile';
 ---
-<section class="sec sec-split reveal" aria-labelledby="career-h">
-  <div>
-    <h2 id="career-h" class="sec-title">From engineering to product and delivery</h2>
-    <p class="c-links"><a class="link" href="/experience/">Full experience</a><AskLink q="How did Emtious move from engineering to product work?" /></p>
+<section class="sec reveal" aria-labelledby="career-h">
+  <div class="sec-top">
+    <h2 id="career-h" class="sec-title">Experience</h2>
+    <AskLink q="How did Emtious move from engineering to product work?" />
   </div>
-  <ol class="rows">
+  <div class="folds">
     {roles.map((r) => (
-      <li>
-        <p class="when">{r.start} to {r.end}</p>
-        <div>
-          <h3>{r.title}</h3>
-          <p class="org">{r.company}{r.client ? `, client ${r.client}` : ''}</p>
-          <p class="scope">{r.scope}</p>
+      <details>
+        <summary>
+          <span class="f-main"><h3>{r.title}</h3><span class="f-sub">{r.company}{r.client ? `, client ${r.client}` : ''}</span></span>
+          <span class="f-side">{r.start} to {r.end}</span>
+        </summary>
+        <div class="f-body">
+          <p>{r.scope}</p>
+          <ul>{r.bullets.filter((b) => !b.product).slice(0, 3).map((b) => <li set:html={md(b.t)} />)}</ul>
+          <a class="link" href={`/experience/#${r.id}`}>Full role<span class="visually-hidden">: {r.title}</span></a>
         </div>
-      </li>
+      </details>
     ))}
-  </ol>
+  </div>
 </section>
-
-<style>
-  .c-links { display: flex; align-items: center; gap: 1rem; margin: 1rem 0 0; }
-  .c-links :global(.ask-link) { margin: 0; }
-  .rows li { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 0.3rem 1.5rem; padding: 1.5rem 0; }
-  p { margin: 0; }
-  .when { color: var(--ink-3); font-size: 0.92rem; font-variant-numeric: tabular-nums; padding-top: 0.15rem; }
-  .org { color: var(--ink-3); margin-top: 0.15rem; }
-  .scope { margin-top: 0.7rem; color: var(--ink-2); max-width: 38rem; }
-  @media (max-width: 560px) { .rows li { grid-template-columns: minmax(0, 1fr); } }
-</style>

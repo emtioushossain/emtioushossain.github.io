@@ -28,6 +28,11 @@ if (!still) {
   });
 }
 
+/* A closed disclosure would be missing from the printed page. */
+const opened: HTMLDetailsElement[] = [];
+addEventListener('beforeprint', () => document.querySelectorAll<HTMLDetailsElement>('details:not([open])').forEach((d) => { d.open = true; opened.push(d); }));
+addEventListener('afterprint', () => opened.splice(0).forEach((d) => { d.open = false; }));
+
 /* Safari and Firefox don't prerender from the speculation rules in Base.astro, so fetch a page once its link is pointed at or touched. */
 if (!HTMLScriptElement.supports?.('speculationrules')) {
   const fetched = new Set([location.pathname]);

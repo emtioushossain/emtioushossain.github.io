@@ -72,12 +72,12 @@ export const strengths = [
   { title: 'Get it shipped', text: 'Clear acceptance criteria, sprint readiness checks and TDD/BDD, with tradeoffs and risks shown to senior leadership.' },
 ];
 
-// The four figures under the hero. The full list is gaugeGroups.
+// The four scale figures on the homepage dashboard. Its charts are drawn from gaugeGroups.
 export const headlineNumbers = [
-  { value: '50%+', label: 'faster reports', where: 'Orchestrated Analytics, with AI in the workflow' },
-  { value: '10+', label: 'global clients', where: 'on one AI analytics platform' },
-  { value: '100+', label: 'people', where: 'in the 9 global Scrum teams I lead at Streams Tech' },
-  { value: '92%', label: 'sprint success', where: 'at Streams Tech, with a clearer backlog and sprint readiness checks' },
+  { value: '9+', label: 'Years', where: 'in SaaS product development' },
+  { value: '100+', label: 'People', where: 'in the 9 global Scrum teams I lead' },
+  { value: '10+', label: 'Global clients', where: 'on one AI analytics platform' },
+  { value: '500+', label: 'Field users', where: 'of the BMMS loan monitoring app at BRAC' },
 ];
 
 // Product principles, each taken from the wording of a résumé bullet.
@@ -499,7 +499,7 @@ export const products: Product[] = [
       ],
       lesson: '"It only uses trusted sources" is not enough. You also have to check that the sources arrive complete.',
     },
-    outcome: 'The same job description now finds all three skills.',
+    outcome: 'It now finds the skills it had missed.',
     categories: ['AI'],
     pm: ['AI product', 'Testing AI answers', 'Tradeoffs'],
   },

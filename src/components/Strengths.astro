@@ -3,7 +3,7 @@
 import AskLink from './AskLink.astro';
 import { strengths, productLoop } from '../data/profile';
 ---
-<section class="sec reveal" aria-labelledby="bring-h">
+<section class="sec bring" aria-labelledby="bring-h">
   <div class="sec-split">
     <h2 id="bring-h" class="sec-title">What I bring</h2>
     <ul class="rows three">
@@ -29,6 +29,7 @@ import { strengths, productLoop } from '../data/profile';
 </section>
 
 <style>
+  .bring { margin-top: 3rem; border-top: 0; }
   .three li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 0.4rem 2rem; padding: 1.4rem 0; }
   .three p { margin: 0; color: var(--ink-2); }
   .how { margin-top: clamp(3rem, 6vw, 4.5rem); }
