@@ -7,14 +7,14 @@ const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
 if (!still) {
   document.addEventListener('animationend', (e) => {
     const el = e.target as HTMLElement;
-    if (e.animationName === 'rise') el.classList.remove('reveal');
+    if (e.animationName === 'rise') el.classList.remove('reveal', 'in');
   });
   const io = new IntersectionObserver(
     (entries) => {
       entries.filter((e) => e.isIntersecting).forEach((e, i) => {
         const el = e.target as HTMLElement;
         el.style.setProperty('--d', String(i));
-        el.classList.remove('pre');
+        el.classList.replace('pre', 'in');
         io.unobserve(el);
       });
     },
@@ -26,6 +26,19 @@ if (!still) {
     el.classList.add('pre');
     io.observe(el);
   });
+}
+
+/* Safari and Firefox don't prerender from the speculation rules in Base.astro, so fetch a page once its link is pointed at or touched. */
+if (!HTMLScriptElement.supports?.('speculationrules')) {
+  const fetched = new Set([location.pathname]);
+  const warm = (e: Event) => {
+    const a = (e.target as Element).closest?.<HTMLAnchorElement>('a[href]');
+    if (!a || a.origin !== location.origin || !a.pathname.endsWith('/') || fetched.has(a.pathname)) return;
+    fetched.add(a.pathname);
+    fetch(a.pathname).catch(() => {});
+  };
+  document.addEventListener('pointerover', warm, { passive: true });
+  document.addEventListener('touchstart', warm, { passive: true });
 }
 
 /* Spotlight that follows the pointer across a card. */

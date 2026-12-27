@@ -1,5 +1,5 @@
 ---
-import { md, type Role } from '../data/profile';
+import { md, featuredProducts, type Role } from '../data/profile';
 interface Props { role: Role; color: string; delay?: number; }
 const { role, color, delay = 0 } = Astro.props;
 ---
@@ -21,7 +21,7 @@ const { role, color, delay = 0 } = Astro.props;
       {role.bullets.map((b) => (
         <li data-lens={b.lens.join(' ')}>
           <span set:html={md(b.t)} />
-          {b.product && <a class="case" href={`/projects/${b.product}/`}>Case study</a>}
+          {b.product && <a class="case" href={`/projects/${b.product}/`}>{featuredProducts.includes(b.product) ? 'Case study' : 'About this product'}</a>}
         </li>
       ))}
     </ul>

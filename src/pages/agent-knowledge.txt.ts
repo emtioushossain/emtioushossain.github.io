@@ -98,17 +98,17 @@ export const GET: APIRoute = ({ site }) => {
   add('', '## How Emtious works (product loop)', ...productLoop.map((s) => `- ${s.step}: ${s.terms.join(', ')}. Evidence (${s.where}): ${s.proof}`));
   add('', '## Product principles', ...principles.map((p) => `- ${p.title}: ${p.text} (${p.where})`));
 
-  add('', '## Products (each has a case study page)');
+  add('', '## Products (each has its own page)');
   for (const p of products) {
     add(
       '',
       `### ${p.name} (${p.kind}; ${p.context})`,
-      `Case study: ${url(`/projects/${p.slug}/`)}`,
+      `Page: ${url(`/projects/${p.slug}/`)}`,
       p.text,
       `Problem: ${p.problem}`,
       `Users: ${p.users}`,
       `Role of Emtious: ${p.myRole}`,
-      `Approach: ${p.decisions.join(' ')}`,
+      `Approach: ${p.decisions.map((d) => (d.why ? `${d.what} Why: ${d.why}` : d.what)).join(' ')}`,
       `Outcome: ${p.outcome}`,
       ...(p.improvements ? [`What improved: ${p.improvements.join('; ')}.`] : []),
       ...(p.scale ? [`Scale: ${p.scale}`] : []),

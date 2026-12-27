@@ -346,14 +346,14 @@ main { overflow-x: clip; }
 
 /* entrance: one orchestrated stagger for cards */
 @media (prefers-reduced-motion: no-preference) {
-  .reveal { animation: rise .7s var(--ease) backwards; animation-delay: calc(var(--d, 0) * 70ms); }
+  .reveal.in { animation: rise .7s var(--ease) backwards; animation-delay: calc(var(--d, 0) * 70ms); }
   /* below the fold: motion.ts holds these back until they scroll into view */
-  .reveal.pre { animation: none; opacity: 0; }
+  .reveal.pre { opacity: 0; }
   @keyframes rise { from { opacity: 0; transform: translateY(22px) scale(.985); } }
 
   /* pages cross-fade while the header stays put */
   @view-transition { navigation: auto; }
-  ::view-transition-group(*) { animation-duration: .28s; }
+  ::view-transition-group(*) { animation-duration: .12s; }
   .site-header { view-transition-name: site-header; }
   .theme-vt .site-header { view-transition-name: none; }
   .theme-vt::view-transition-old(root), .theme-vt::view-transition-new(root) { animation: none; mix-blend-mode: normal; }

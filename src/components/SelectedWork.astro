@@ -1,13 +1,7 @@
 ---
-// Three products told as problem, decision, result; the rest as one-line rows.
+// The case studies told as problem, decision, result; the rest as one-line rows.
 import AskLink from './AskLink.astro';
-import { products, featuredProducts } from '../data/profile';
-const featured = featuredProducts.map((s) => {
-  const p = products.find((x) => x.slug === s);
-  if (!p) throw new Error(`featuredProducts: unknown product "${s}"`);
-  return p;
-});
-const rest = products.filter((p) => !featuredProducts.includes(p.slug));
+import { caseStudies, otherProducts } from '../data/profile';
 ---
 <section class="sec reveal" id="work" aria-labelledby="work-h">
   <div class="sec-top">
@@ -15,14 +9,14 @@ const rest = products.filter((p) => !featuredProducts.includes(p.slug));
     <AskLink q="Which products has Emtious helped build?" />
   </div>
 
-  {featured.map((p) => (
+  {caseStudies.map((p) => (
     <article class="case">
       <div class="c-main">
         <p class="c-kind">{p.kind}, {p.context}</p>
         <h3><a href={`/projects/${p.slug}/`}>{p.name}</a></h3>
         <dl>
           <div><dt>Problem</dt><dd>{p.problem}</dd></div>
-          <div><dt>Approach</dt><dd>{p.decisions[0]}</dd></div>
+          <div><dt>Approach</dt><dd>{p.decisions[0].what}</dd></div>
         </dl>
       </div>
       <div class="c-result">
@@ -36,7 +30,7 @@ const rest = products.filter((p) => !featuredProducts.includes(p.slug));
 
   <h3 class="more-h">More products</h3>
   <ul class="rows more">
-    {rest.map((p) => (
+    {otherProducts.map((p) => (
       <li><a href={`/projects/${p.slug}/`}><b>{p.name}</b><span>{p.headline}</span><i aria-hidden="true">→</i></a></li>
     ))}
   </ul>

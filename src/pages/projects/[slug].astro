@@ -1,23 +1,26 @@
 ---
-// One case study per product. Every field comes from profile.ts, which traces to the résumé PDF or to Emtious.
+// One page per product: a full case study for featuredProducts, a short page for the rest. Every field comes from profile.ts, which traces to the résumé PDF or to Emtious.
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import AskLink from '../../components/AskLink.astro';
-import { products, roles, skillEvidence, md, type Product } from '../../data/profile';
+import { products, caseStudies, otherProducts, roles, skillEvidence, md, type Product } from '../../data/profile';
 
 export function getStaticPaths() {
-  return products.map((p, i) => ({ params: { slug: p.slug }, props: { p, i } }));
+  return products.map((p) => ({ params: { slug: p.slug }, props: { p } }));
 }
 
-const { p, i } = Astro.props as { p: Product; i: number };
+const { p } = Astro.props as { p: Product };
+const full = caseStudies.includes(p);
+const set = full ? caseStudies : otherProducts;
+const i = set.indexOf(p);
 const role = roles.find((r) => r.id === p.roleId)!;
 // Bullets about the team's way of working, not about one product.
 const practices = role.bullets.filter((b) => !b.product);
 const skills = Object.entries(skillEvidence).filter(([, ids]) => ids.includes(p.slug)).map(([s]) => s);
-const prev = products[(i - 1 + products.length) % products.length];
-const next = products[(i + 1) % products.length];
+const prev = set[(i - 1 + set.length) % set.length];
+const next = set[(i + 1) % set.length];
 ---
-<Base title={`${p.name} case study`} description={`${p.name}: ${p.text}`}>
+<Base title={full ? `${p.name} case study` : p.name} description={`${p.name}: ${p.text}`}>
   <div class="wrap page">
     <PageHead parent={{ href: '/projects/', label: 'Products' }} crumb={p.name}
       eyebrow={`${p.name} · ${p.kind}`} title={p.headline} lede={p.text} />
@@ -40,20 +43,20 @@ const next = products[(i + 1) % products.length];
         <section><h2>The problem</h2><p class="large">{p.problem}</p></section>
         <section>
           <h2>{p.decisionsLabel ?? 'Key choices'}</h2>
-          <ul class="large">{p.decisions.map((d) => <li>{d}</li>)}</ul>
-          <p class="muted">{p.myRole}</p>
+          <ul class="large">{p.decisions.map((d) => <li>{d.what}{d.why && <span class="why">{d.why}</span>}</li>)}</ul>
         </section>
+        <section><h2>My part</h2><p class="large">{p.myRole}</p></section>
         <section><h2>The result</h2><p class="outcome">{p.outcome}</p>{p.improvements && <ul class="better">{p.improvements.map((x) => <li>{x}</li>)}</ul>}</section>
-        <section>
+        {full && <section>
           <h2>How the team worked</h2>
           <p class="muted">Across all the work at {role.company.replace(' (Head Office)', '').replace(/\.$/, '')}, not this product alone.</p>
           <ul class="practices">{practices.map((b) => <li set:html={md(b.t)} />)}</ul>
-        </section>
+        </section>}
         <p class="btn-row cta no-print"><a class="btn" href="/#contact">Get in touch</a><a class="btn btn-ghost" href="/projects/">All products</a></p>
       </div>
     </div>
 
-    <nav class="pager" aria-label="More case studies">
+    <nav class="pager" aria-label={full ? 'More case studies' : 'More products'}>
       <a href={`/projects/${prev.slug}/`}><span>← Previous</span>{prev.name}</a>
       <a href={`/projects/${next.slug}/`} class="nx"><span>Next →</span>{next.name}</a>
     </nav>
@@ -79,7 +82,7 @@ const next = products[(i + 1) % products.length];
   .story ul { padding-left: 1.2rem; display: grid; gap: 0.6rem; }
   .story li::marker { color: var(--accent); }
   .large { font-size: clamp(1.1rem, 1.05rem + 0.3vw, 1.25rem); line-height: 1.55; color: var(--ink-2); }
-  .large + .muted { margin-top: 1rem; }
+  .why { display: block; margin-top: 0.2rem; font-size: 1rem; color: var(--ink-3); }
   .outcome { font-family: var(--display); font-size: var(--fs-h2); font-weight: 700; letter-spacing: -0.025em; line-height: 1.25; }
   .better { margin-top: 1.1rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); color: var(--ink-2); }
   .practices { color: var(--ink-2); }

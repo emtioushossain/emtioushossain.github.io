@@ -303,7 +303,7 @@ export type Product = {
   text: string;
   problem: string;
   users: string;
-  decisions: string[];
+  decisions: { what: string; why?: string }[]; // `why` only restates what the résumé or Emtious says
   decisionsLabel?: string; // defaults to "Key choices"
   outcome: string;
   improvements?: string[]; // what got better, in words; no figures without a source
@@ -326,7 +326,10 @@ export const products: Product[] = [
     text: 'Gives commercial and medical teams at 10+ global clients one view of market trends, production forecasts, health reporting and doctor collaboration.',
     problem: 'Commercial and medical teams needed one view of market trends, production forecasts, health reporting and doctor collaboration.',
     users: 'Commercial and medical teams at 10+ global life sciences clients of IQVIA.',
-    decisions: ['Built AI into the reporting workflow.', 'Brought market trends, production forecasts, health reporting and doctor collaboration into one view.'],
+    decisions: [
+      { what: 'Built AI into the reporting workflow.', why: 'Reports are now 50%+ faster.' },
+      { what: 'Brought market trends, production forecasts, health reporting and doctor collaboration into one view.', why: 'Commercial and medical teams needed one view.' },
+    ],
     outcome: 'Reports are 50%+ faster.',
     result: { value: '50%+', label: 'faster reports' },
     metric: 'Reports 50%+ faster with AI in the workflow',
@@ -344,7 +347,7 @@ export const products: Product[] = [
     text: 'Helps life sciences teams, clinicians and researchers find and summarize information, with every answer grounded in trusted sources.',
     problem: 'Life sciences teams, clinicians and researchers need to find and summarize information they can rely on.',
     users: 'Life sciences teams, clinicians and researchers.',
-    decisions: ['Grounded every answer in trusted sources.'],
+    decisions: [{ what: 'Grounded every answer in trusted sources.', why: 'Clinicians and researchers need information they can rely on.' }],
     outcome: 'Users reach reliable information faster.',
     categories: ['AI'],
     pm: ['Roadmap & backlog', 'AI product'],
@@ -360,7 +363,7 @@ export const products: Product[] = [
     text: 'Runs repeatable, multi-step research and operational workflows. Agentic AI is used only where steps and human review points are clear.',
     problem: 'Repeatable, multi-step research and operational workflows took manual effort.',
     users: 'Teams running research and operational workflows.',
-    decisions: ['Applied agentic AI only where the steps and the human review points were clear.'],
+    decisions: [{ what: 'Applied agentic AI only where the steps and the human review points were clear.', why: 'It cut manual effort and kept workflows consistent.' }],
     outcome: 'Less manual effort, and workflows that run consistently.',
     categories: ['AI'],
     pm: ['Roadmap & backlog', 'AI product'],
@@ -376,7 +379,7 @@ export const products: Product[] = [
     text: 'Connects data from multiple sources for life sciences companies, healthcare providers and researchers, with data privacy and data quality checks built in.',
     problem: 'Life sciences companies, healthcare providers and researchers need data from multiple sources, connected, before they can use it.',
     users: 'Life sciences companies, healthcare providers and researchers.',
-    decisions: ['Built data privacy and data quality checks into the product.', 'Connected data from multiple sources in one service.'],
+    decisions: [{ what: 'Built data privacy and data quality checks into the product.' }, { what: 'Connected data from multiple sources in one service.' }],
     outcome: 'Connected data ready for analysis, planning and patient-focused decisions.',
     categories: ['Data', 'Analytics'],
     pm: ['Roadmap & backlog', 'Data & integration'],
@@ -392,7 +395,7 @@ export const products: Product[] = [
     text: 'Property management platform for rental and commercial buildings that automates routine operations and improves security.',
     problem: 'Running rental and commercial buildings involves routine operations that take manual work.',
     users: 'Teams running rental and commercial buildings.',
-    decisions: ['Automated routine operations.', 'Improved security.'],
+    decisions: [{ what: 'Automated routine operations.' }, { what: 'Improved security.' }],
     outcome: 'Manual work cut by 30%+.',
     result: { value: '30%+', label: 'less manual work' },
     metric: 'Manual work cut by 30%+',
@@ -411,7 +414,10 @@ export const products: Product[] = [
     problem: 'Monitoring staff had to verify loan disbursements and run investigations in the field. Checking loans, defaults and complaints by hand across many branches can make irregularities hard to spot.',
     users: '500+ BRAC monitoring staff.',
     decisionsLabel: 'What we built',
-    decisions: ['Automated the monitoring workflow.', 'Brought loan, default and complaint monitoring across branches into one place.'],
+    decisions: [
+      { what: 'Automated the monitoring workflow.', why: 'Checking by hand across many branches can make irregularities hard to spot.' },
+      { what: 'Brought loan, default and complaint monitoring across branches into one place.', why: 'It gives a clearer view of loans across branches and helps resolve complaints.' },
+    ],
     outcome: 'Loan accuracy up 35%.',
     improvements: ['Less manual audit work', 'Better detection of loan defaults', 'Clearer view of loans across branches', 'Better complaint resolution', 'More transparent financial oversight'],
     result: { value: '35%', label: 'better loan accuracy' },
@@ -433,7 +439,7 @@ export const products: Product[] = [
     users: 'Microfinance staff and branch teams at BRAC.',
     scale: '500+ branches, in a microfinance operation serving 7 million customers.',
     decisionsLabel: 'What we built',
-    decisions: ['Standard incentive rules for every branch.', 'An automated calculation workflow in place of manual calculation.', 'A clearer view of staff performance.'],
+    decisions: [{ what: 'Standard incentive rules for every branch.' }, { what: 'An automated calculation workflow in place of manual calculation.' }, { what: 'A clearer view of staff performance.' }],
     outcome: 'Faster incentive processing, with fewer disputes.',
     improvements: ['Less manual calculation', 'More accurate incentive calculations', 'Fewer incentive disputes', 'Better visibility of staff performance', 'The same rules in every branch'],
     categories: ['Finance'],
@@ -451,7 +457,7 @@ export const products: Product[] = [
     problem: 'UNICEF and BRAC needed to assess beneficiary health and nutrition across the country.',
     users: 'UNICEF and BRAC field teams in 64 districts.',
     decisionsLabel: 'What I built',
-    decisions: ['A national survey application for field teams.'],
+    decisions: [{ what: 'A national survey application for field teams.' }],
     outcome: 'Monitoring improved 40%+.',
     result: { value: '40%+', label: 'better monitoring' },
     metric: 'Monitoring improved 40%+',
@@ -460,8 +466,15 @@ export const products: Product[] = [
   },
 ];
 
-// Shown large on the homepage, in this order; the rest follow as one-line rows.
-export const featuredProducts = ['orchestrated-analytics', 'ai-assistant', 'bmms'];
+// The full case studies, in this order, shown large on the homepage. Reviewers want 3 to 4;
+// every other product gets a short page.
+export const featuredProducts = ['orchestrated-analytics', 'ai-assistant', 'ai-agent', 'bmms'];
+export const caseStudies = featuredProducts.map((s) => {
+  const p = products.find((x) => x.slug === s);
+  if (!p) throw new Error(`featuredProducts: unknown product "${s}"`);
+  return p;
+});
+export const otherProducts = products.filter((p) => !featuredProducts.includes(p.slug));
 
 export const productCategories = ['AI', 'Analytics', 'Data', 'SaaS', 'Finance', 'Mobile', 'Social impact'];
 
