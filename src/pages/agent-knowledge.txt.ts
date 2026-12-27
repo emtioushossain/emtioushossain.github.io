@@ -19,6 +19,11 @@ import {
   leadership,
   nav,
 } from '../data/profile';
+import workerSource from '../../worker/worker.js?raw';
+
+// The Worker drops everything past MAX_FACTS, so a longer file must fail the build.
+const maxFacts = Number(workerSource.match(/const MAX_FACTS = (\d+)/)?.[1]);
+if (!maxFacts) throw new Error('MAX_FACTS not found in worker/worker.js');
 
 const plain = (s: string) => s.replace(/\*\*(.+?)\*\*/g, '$1');
 
@@ -40,6 +45,10 @@ export const GET: APIRoute = ({ site }) => {
     `- Experience: 9+ years in SaaS product development in total, across these roles: ${[...roles].reverse().map((r) => `${r.title} (${r.start} to ${r.end})`).join(', then ')}.`,
     `- No role is listed between ${roles[1].end} and ${roles[0].start}. The résumé doesn't give a reason; questions about it are best put to Emtious directly.`,
     `- Certifications: ${certifications.map((c) => c.name).join('; ')}.`,
+    '',
+    // Skills sit near the top because role checks compare against them.
+    '## Skills',
+    ...skillGroups.map((g) => `- ${g.name}: ${g.items.join(', ')}`),
     '',
     '## Contact',
     `Email: ${profile.email}`,
@@ -113,9 +122,6 @@ export const GET: APIRoute = ({ site }) => {
     ...impact.map((i) => `- ${i.value} ${i.unit}: ${i.text}`),
     ...counters.map((c) => `- ${c.value} ${c.label}`),
     '',
-    '## Skills',
-    ...skillGroups.map((g) => `- ${g.name}: ${g.items.join(', ')}`),
-    '',
     '## Education',
     `${education.degree}, ${education.school}, ${education.years}`,
     '',
@@ -126,7 +132,11 @@ export const GET: APIRoute = ({ site }) => {
     ...leadership.map((l) => `- ${l.role}, ${l.org}, ${l.years}`),
   );
 
-  return new Response(lines.join('\n') + '\n', {
+  const text = lines.join('\n') + '\n';
+  if (text.length > maxFacts) {
+    throw new Error(`agent-knowledge.txt has ${text.length} characters, but the Worker keeps ${maxFacts}. Raise MAX_FACTS in worker/worker.js and redeploy it.`);
+  }
+  return new Response(text, {
     headers: { 'Content-Type': 'text/plain; charset=utf-8' },
   });
 };

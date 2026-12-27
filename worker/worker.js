@@ -12,6 +12,7 @@ const ALLOWED_ORIGINS = [
 const MODEL = "@cf/google/gemma-4-26b-a4b-it";
 const KNOWLEDGE_URL = `${SITE}/agent-knowledge.txt`; // generated from src/data/profile.ts
 const KNOWLEDGE_CACHE_MS = 10 * 60 * 1000; // each Worker instance re-reads the site every 10 minutes
+const MAX_FACTS = 60000; // characters kept of the knowledge file; the site build fails if the file is longer
 const MAX_MESSAGE = 2000; // characters kept per chat message
 const MAX_JOB = 8000; // characters kept of a pasted job description
 
@@ -123,7 +124,7 @@ async function loadFacts() {
     const r = await fetch(KNOWLEDGE_URL, { signal: AbortSignal.timeout(5000) });
     if (r.ok) {
       const text = (await r.text()).trim();
-      if (text.length > 100) cached = { text: text.slice(0, 20000), at: Date.now() };
+      if (text.length > 100) cached = { text: text.slice(0, MAX_FACTS), at: Date.now() };
     }
   } catch {}
   return cached.text || FALLBACK_FACTS; // an older copy beats the short fallback
