@@ -40,6 +40,7 @@ import {
         <p class="role">Product Manager | AI and Analytics SaaS | Agile Project Manager | {profile.credentials.join(', ')}</p>
         <p class="faint contact">
           <span>{profile.location}</span>
+          <span>Open to {profile.workMode.toLowerCase()}</span>
           <a href={profile.phoneHref}>{profile.phone}</a>
           <a href={`mailto:${profile.email}`}>{profile.email}</a>
           <a href={profile.linkedin}>{profile.linkedinLabel}</a>

@@ -30,7 +30,7 @@ ul { padding-left: 14pt; } li { margin-top: 1pt; break-inside: avoid; }
 </style>
 <header><h1>${profile.name}</h1>
 <p>Product Manager | AI and Analytics SaaS | Agile Project Manager | ${profile.credentials.join(', ')}</p>
-<p>${profile.location} | <a href="${profile.phoneHref}">${profile.phone}</a> | <a href="mailto:${profile.email}">${profile.email}</a></p>
+<p>${profile.location} | Open to ${profile.workMode.toLowerCase()} | <a href="${profile.phoneHref}">${profile.phone}</a> | <a href="mailto:${profile.email}">${profile.email}</a></p>
 <p><a href="${profile.linkedin}">${profile.linkedinLabel}</a> | <a href="https://${site}/">${site}</a></p></header>
 <h2>Summary</h2><p>${esc(profile.resumeSummary)}</p>
 <h2>Skills</h2>${skillGroups.map((g) => `<p><b>${esc(g.name)}:</b> ${esc(g.items.map(long).join(', '))}</p>`).join('')}
