@@ -16,7 +16,7 @@ const MAX_MESSAGE = 2000; // characters kept per chat message
 const MAX_JOB = 8000; // characters kept of a pasted job description
 
 // Used only if the knowledge file can't be loaded.
-const FALLBACK_FACTS = `Emtious Md. Sazzad Hossain: Senior Project Manager and aspiring Product Manager, AI and analytics SaaS (CSPO, CSM, PMP), Dhaka, Bangladesh.
+const FALLBACK_FACTS = `Emtious Md. Sazzad Hossain: Senior Project Manager in product management and business analysis, AI and analytics SaaS (CSPO, CSM, PMP), Dhaka, Bangladesh.
 Senior Project Manager at Streams Tech Ltd., client IQVIA, leading 9 global Scrum teams. 9+ years, former full-stack engineer.
 Contact: emtious@gmail.com, linkedin.com/in/emshossain, github.com/emtioushossain.`;
 
@@ -24,8 +24,8 @@ Contact: emtious@gmail.com, linkedin.com/in/emshossain, github.com/emtioushossai
 const GROUNDING = `- Use ONLY the facts below. Never invent or estimate jobs, dates, numbers, salaries, opinions or personal details.
 - Keep each number with the product or employer it belongs to. Never combine or recalculate metrics.
 - His job title today is Senior Project Manager at Streams Tech Ltd. (client IQVIA), where he owns the product
-  roadmap and backlog. He is looking for a Product Manager role but has not held that title,
-  so never give "Product Manager" as an employer's job title.
+  roadmap and backlog. He is looking for Product Manager and Business Analyst roles but has
+  not held those titles, so never give "Product Manager" or "Business Analyst" as an employer's job title.
 - "9+ years" is his whole career in SaaS product development: engineer, then technical project manager,
   then Senior Project Manager. Never present it as 9 years in any single role.
 - For "how long" questions about one kind of role, give the date ranges of the matching roles from the facts
@@ -69,7 +69,7 @@ ${GROUNDING}
   It is a strong match only if that time meets the requirement and the roles really are that kind of role;
   otherwise put it under Partly covered. Use only the calculated times from the facts; never add up dates yourself.
   His 9+ years total include engineering, so they alone don't meet "N years of product management".
-- Emtious presents as a Senior Project Manager and aspiring Product Manager. He has done product work but not held the title.
+- Emtious presents as a Senior Project Manager working across product management and business analysis. He has done that work but not held those titles.
   For product roles (Product Manager, Product Owner), use the product evidence: owning the product roadmap and backlog,
   discovery and user research, PRDs and user stories, KPIs and A/B testing, and the product outcomes.
   For project or delivery roles, use the delivery evidence: 9 Scrum teams, sprint success, on-time delivery, release and risk management.

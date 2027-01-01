@@ -5,11 +5,9 @@ export const profile = {
   name: 'Emtious Md. Sazzad Hossain',
   shortName: 'Emtious Hossain',
   initials: 'EH',
-  // Role title and focus areas, worded by Emtious. The formal job title is `currentRole`.
-  headline: 'Senior Project Manager | Aspiring Product Manager',
-  // The résumé leads with product skills instead of "aspiring", which reads as no experience.
-  resumeHeadline: 'Senior Project Manager | Product Strategy and Roadmap | AI and Analytics SaaS',
-  focusAreas: ['Product Strategy', 'Roadmap Ownership', 'User Research', 'Agile Delivery', 'Data-Driven Growth', 'Cross-Functional Leadership'],
+  // The formal job title, then the two fields Emtious works in and is looking for roles in.
+  headline: 'Senior Project Manager | Product Management and Business Analysis',
+  focusAreas: ['Product Strategy', 'Roadmap Ownership', 'User Research', 'Requirements and User Stories', 'Agile Delivery', 'Data-Driven Growth', 'Cross-Functional Leadership'],
   credentials: ['CSPO', 'CSM', 'PMP'],
   location: 'Dhaka, Bangladesh',
   timezone: 'Asia/Dhaka',
@@ -34,14 +32,14 @@ export const profile = {
     'I work on AI, data and analytics products for IQVIA and its life sciences clients. I own the roadmap and backlog together with engineering, UX/UI and data leads, and lead the 9 Scrum teams that build them. I started as a full-stack engineer.',
 
   summary:
-    'Senior Project Manager and aspiring Product Manager with 9+ years of experience in SaaS product development, moving from full-stack software engineer to leading AI, data and analytics products for IQVIA and its global life sciences clients. I translate voice of the customer and user research into product strategy, product roadmaps, PRDs, user stories and a prioritized product backlog, then deliver with Engineering, UX/UI design and Data/Analytics teams using Agile and Scrum. I use KPIs, OKRs, A/B testing, adoption metrics and product health signals for data-driven decisions.',
+    'Senior Project Manager working across product management and business analysis, with 9+ years of experience in SaaS product development. I moved from full-stack software engineer to leading AI, data and analytics products for IQVIA and its global life sciences clients. I translate voice of the customer and user research into product strategy, product roadmaps, PRDs, user stories and a prioritized product backlog, then deliver with Engineering, UX/UI design and Data/Analytics teams using Agile and Scrum. I use KPIs, OKRs, A/B testing, adoption metrics and product health signals for data-driven decisions.',
 
   summaryExtra:
     'Skilled in stakeholder management, cross-functional leadership and influence without direct authority; trained in go-to-market (GTM) strategy and B2C eCommerce product catalog concepts.',
 
   // The summary as printed on the résumé (PDF and /resume/).
   resumeSummary:
-    'Senior Project Manager with 9+ years of experience in SaaS product development, seeking a Product Manager role. Moved from full-stack software engineer to leading AI, data and analytics products for IQVIA and its global life sciences clients. Translates voice of the customer and user research into product strategy, product roadmaps, product requirements documents (PRDs), user stories and a prioritized product backlog, then delivers with Engineering, UX/UI design and Data/Analytics teams using Agile and Scrum. Uses KPIs, OKRs, A/B testing, adoption metrics and product health signals for data-driven decisions. Skilled in stakeholder management, cross-functional leadership and influence without direct authority; trained in go-to-market (GTM) strategy and B2C eCommerce product catalog concepts.',
+    'Senior Project Manager with 9+ years of experience in SaaS product development, working across product management and business analysis and seeking a Product Manager or Business Analyst role. Moved from full-stack software engineer to leading AI, data and analytics products for IQVIA and its global life sciences clients. Translates voice of the customer and user research into product strategy, product roadmaps, product requirements documents (PRDs), user stories and a prioritized product backlog, then delivers with Engineering, UX/UI design and Data/Analytics teams using Agile and Scrum. Uses KPIs, OKRs, A/B testing, adoption metrics and product health signals for data-driven decisions. Skilled in stakeholder management, cross-functional leadership and influence without direct authority; trained in go-to-market (GTM) strategy and B2C eCommerce product catalog concepts.',
 
   focus: [
     {
@@ -202,6 +200,7 @@ export const roles: Role[] = [
       { lens: ['product'], product: 'ai-assistant', t: 'AI Assistant: helps life sciences teams, clinicians and researchers find and summarize information. Grounded every answer in trusted sources, so users reach reliable information faster.' },
       { lens: ['product'], product: 'ai-agent', t: 'AI Agent: runs repeatable, multi-step research and operational workflows. Applied agentic AI only where steps and human review points were clear, reducing manual effort and making workflows consistent.' },
       { lens: ['product'], product: 'data-service', t: 'Data Service Product: connects data from multiple sources for life sciences companies, healthcare providers and researchers, with data privacy and data quality checks built in for analysis, planning and patient-focused decisions.' },
+      { lens: ['product'], t: 'Translate voice of the customer and user research into PRDs, user stories and acceptance criteria that engineering, UX/UI and data teams build from.' },
       { lens: ['product', 'project'], t: 'Prioritized the product backlog around high-impact features with clear acceptance criteria and sprint readiness checks, balancing customer requests, technical debt and new investments; increased sprint success to **92%** and delivery efficiency by **30%**.' },
       { lens: ['project', 'engineering'], t: 'Introduced TDD/BDD practices and aligned engineering and UX/UI on user needs before development, reducing defects by **35%**; presented tradeoffs, risks and release plans to senior leadership.' },
       { lens: ['product'], product: 'flat-suit', t: 'FLAT SUIT (non-IQVIA client): property management SaaS platform for rental and commercial buildings; automated routine operations, reducing manual work by **30%+** and improving security.' },
@@ -521,8 +520,8 @@ export const productCategories = ['AI', 'Analytics', 'Data', 'SaaS', 'Finance', 
 
 export const skillGroups = [
   {
-    name: 'Product management',
-    note: 'From discovery to launch and adoption.',
+    name: 'Product management and business analysis',
+    note: 'From discovery and requirements to launch and adoption.',
     items: ['Product Strategy', 'Product Roadmap', 'Product Discovery', 'User Research', 'Voice of the Customer', 'PRDs', 'User Stories', 'Acceptance Criteria', 'Backlog Prioritization', 'Product Lifecycle Management', 'Go-to-Market (GTM)', 'Product Launch', 'Adoption and Retention', 'KPIs', 'OKRs', 'A/B Testing', 'Data-Driven Decision Making', 'Product Health Monitoring'],
   },
   {
@@ -552,7 +551,10 @@ export const skillGroups = [
 export const skillEvidence: Record<string, string[]> = {
   'Product Roadmap': ['streams', 'orchestrated-analytics', 'ai-assistant', 'ai-agent', 'data-service'],
   'Product Discovery': ['brac', 'bmms'],
-  'User Research': ['brac', 'bmms'],
+  'User Research': ['streams', 'brac', 'bmms'],
+  'Voice of the Customer': ['streams'],
+  'PRDs': ['streams'],
+  'User Stories': ['streams'],
   'Acceptance Criteria': ['streams'],
   'Backlog Prioritization': ['streams'],
   'Product Lifecycle Management': ['brac'],
@@ -621,7 +623,7 @@ export const leadership = [
 // Questions the site's AI assistant answers straight from the résumé, without calling the model.
 // `suggest` shows the question as a chip in the hero and in an empty chat.
 export const askTopics: { q: string; a: string; suggest?: boolean }[] = [
-  { q: 'Is Emtious a product manager or a project manager?', suggest: true, a: 'By title, a project manager: Senior Project Manager at Streams Tech (client IQVIA). The work covers both.\n\nProduct side: owning the product roadmap and backlog with engineering, UX/UI and data leads, plus PRDs, user stories, user research and KPIs.\nDelivery side: leading 9 global Scrum teams (100+ people), sprint planning, releases and risk.\n\nEmtious is now looking for product roles and holds the CSPO, CSM and PMP.' },
+  { q: 'Is Emtious a product manager or a project manager?', suggest: true, a: 'By title, a project manager: Senior Project Manager at Streams Tech (client IQVIA). The work covers both.\n\nProduct side: owning the product roadmap and backlog with engineering, UX/UI and data leads, plus PRDs, user stories, user research and KPIs.\nDelivery side: leading 9 global Scrum teams (100+ people), sprint planning, releases and risk.\n\nEmtious is now looking for Product Manager and Business Analyst roles and holds the CSPO, CSM and PMP.' },
   { q: 'What roles is Emtious open to?', suggest: true, a: `${profile.openTo.slice(0, -1).join(', ')} and ${profile.openTo.at(-1)} roles.\n\nFor product roles: Emtious owns the product roadmap and backlog for AI, data and analytics products at Streams Tech (client IQVIA), and holds the CSPO.\nFor business analysis: PRDs, user stories, acceptance criteria and user research, plus data analytics, dashboards, SQL and Power BI.\n\nThe fastest way to talk is email: ${profile.email}` },
   { q: 'Is Emtious open to remote work, and what is the notice period?', a: `Yes, Emtious is open to remote work. The notice period is ${profile.noticePeriod}.\n\nEmtious is based in ${profile.location} (${profile.tzLabel}). For relocation or salary, please email ${profile.email}` },
   { q: 'What does Emtious work on for IQVIA?', a: 'At Streams Tech, Emtious leads 9 global Scrum teams (100+ people) building AI, data and analytics SaaS products for IQVIA and its life sciences clients. They include Orchestrated Analytics, an AI Assistant, an AI Agent and a Data Service Product.' },
