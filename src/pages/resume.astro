@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import {
-  profile, roles, skillGroups, education, certifications, leadership, md, gaugeGroups,
+  profile, roles, titlesOf, skillGroups, education, certifications, leadership, md, gaugeGroups,
 } from '../data/profile';
 ---
 <Base title="Résumé" description={`Résumé of ${profile.name}, ${profile.headline} (${profile.credentials.join(', ')}). Read it online or download the PDF.`}>
@@ -63,10 +63,12 @@ import {
         <h3>Work experience</h3>
         {roles.map((r) => (
           <div class="r-role">
-            <div class="r-line">
-              <h4>{r.title}{r.client ? ` (Client: ${r.client})` : ''}</h4>
-              <span class="mono faint">{r.start} – {r.end}</span>
-            </div>
+            {titlesOf(r).map((t) => (
+              <div class="r-line">
+                <h4>{t.title}{r.client ? ` (Client: ${r.client})` : ''}</h4>
+                <span class="mono faint">{t.start} – {t.end}</span>
+              </div>
+            ))}
             <p class="faint r-org">{r.company}, {r.location}</p>
             <ul class="txt">{r.bullets.map((b) => <li set:html={md(b.t)} />)}</ul>
           </div>

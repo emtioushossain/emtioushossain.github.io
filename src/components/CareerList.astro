@@ -1,7 +1,7 @@
 ---
 // Three roles, newest first, with the exact job titles. Each opens for its main points.
 import AskLink from './AskLink.astro';
-import { roles, md } from '../data/profile';
+import { roles, titlesOf, md } from '../data/profile';
 ---
 <section class="sec reveal" aria-labelledby="career-h">
   <div class="sec-top">
@@ -16,6 +16,7 @@ import { roles, md } from '../data/profile';
           <span class="f-side">{r.start} to {r.end}</span>
         </summary>
         <div class="f-body">
+          {r.titles && <p class="muted">{titlesOf(r).map((t) => `${t.title}, ${t.start} to ${t.end}`).join('. ')}.</p>}
           <p>{r.scope}</p>
           <ul>{r.bullets.filter((b) => !b.product).slice(0, 3).map((b) => <li set:html={md(b.t)} />)}</ul>
           <a class="link" href={`/experience/#${r.id}`}>Full role<span class="visually-hidden">: {r.title}</span></a>

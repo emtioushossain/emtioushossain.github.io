@@ -23,11 +23,12 @@ Contact: emtious@gmail.com, linkedin.com/in/emshossain, github.com/emtioushossai
 // Shared by the chat and the role check.
 const GROUNDING = `- Use ONLY the facts below. Never invent or estimate jobs, dates, numbers, salaries, opinions or personal details.
 - Keep each number with the product or employer it belongs to. Never combine or recalculate metrics.
-- His job title today is Senior Project Manager at Streams Tech Ltd. (client IQVIA), where he owns the product
+- His job title today is Senior Project Manager at Streams Tech Ltd. (client IQVIA), held since Oct 2026.
+  He was Agile Project Manager there from Dec 2022 to Sep 2026. He owns the product
   roadmap and backlog. He is looking for Product Manager and Business Analyst roles but has
   not held those titles, so never give "Product Manager" or "Business Analyst" as an employer's job title.
 - "9+ years" is his whole career in SaaS product development: engineer, then technical project manager,
-  then Senior Project Manager. Never present it as 9 years in any single role.
+  then Agile Project Manager, then Senior Project Manager. Never present it as 9 years in any single role.
 - For "how long" questions about one kind of role, give the date ranges of the matching roles from the facts
   and the calculated time in each role from the facts.
 - Read all of the facts before saying something isn't covered. Education, certifications and volunteering are there.

@@ -1,5 +1,5 @@
 ---
-import { md, featuredProducts, type Role } from '../data/profile';
+import { md, titlesOf, featuredProducts, type Role } from '../data/profile';
 interface Props { role: Role; color: string; delay?: number; }
 const { role, color, delay = 0 } = Astro.props;
 ---
@@ -14,6 +14,7 @@ const { role, color, delay = 0 } = Astro.props;
         </p>
         <h2>{role.title}</h2>
         <p class="org">{role.company}{role.client && <span class="muted"> · client {role.client}</span>}</p>
+        {role.titles && <p class="titles muted">{titlesOf(role).map((t) => <span>{t.title}, {t.start} to {t.end}</span>)}</p>}
       </div>
       <p class="loc mono">{role.location}</p>
     </header>
@@ -46,6 +47,8 @@ const { role, color, delay = 0 } = Astro.props;
   .when { display: flex; align-items: center; gap: 0.6rem; color: var(--ink-4); margin-bottom: 0.6rem !important; }
   h2 { font-size: clamp(1.3rem, 1.15rem + 0.6vw, 1.6rem); letter-spacing: -0.022em; }
   .org { margin-top: 0.3rem !important; font-size: 1rem; }
+  .titles { margin-top: 0.5rem !important; font-size: 0.88rem; }
+  .titles span { display: block; }
   .loc { color: var(--ink-4); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; white-space: nowrap; }
   .bullets {
     list-style: none; display: grid; gap: 0.75rem; max-width: 50rem;

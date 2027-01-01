@@ -5,7 +5,7 @@ import { copyFileSync, mkdtempSync, rmSync, statSync, writeFileSync } from 'node
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { profile, roles, skillGroups, education, certifications, leadership, md } from '../src/data/profile.ts';
+import { profile, roles, titlesOf, skillGroups, education, certifications, leadership, md } from '../src/data/profile.ts';
 
 const EDGE = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
 const OUT = resolve('base_resume/ATS_Emtious_Md_Sazzad_Hossain_Resume.pdf');
@@ -34,8 +34,8 @@ ul { padding-left: 14pt; } li { margin-top: 1pt; break-inside: avoid; }
 <p><a href="${profile.linkedin}">${profile.linkedinLabel}</a> | <a href="https://${site}/">${site}</a></p></header>
 <h2>Summary</h2><p>${esc(profile.resumeSummary)}</p>
 <h2>Skills</h2>${skillGroups.map((g) => `<p><b>${esc(g.name)}:</b> ${esc(g.items.map(long).join(', '))}</p>`).join('')}
-<h2>Work experience</h2>${roles.map((r) => `<h3>${esc(r.title)}${r.client ? ` (Client: ${r.client})` : ''}</h3>
-<p class="org">${esc(r.company)}, ${r.location} | ${r.start} - ${r.end}</p>${list(r.bullets.map((b) => esc(b.t)))}`).join('')}
+<h2>Work experience</h2>${roles.map((r) => `${titlesOf(r).map((t) => `<h3>${esc(t.title)}${r.client ? ` (Client: ${r.client})` : ''}</h3>
+<p class="org">${esc(r.company)}, ${r.location} | ${t.start} - ${t.end}</p>`).join('')}${list(r.bullets.map((b) => esc(b.t)))}`).join('')}
 <h2>Education</h2><h3>${esc(education.degree)}</h3><p class="org">${esc(education.school)}, ${education.location} | ${education.years}</p>
 <h2>Certifications</h2>${list(certifications.map((c) => esc(`${c.name}, ${c.issuer}, ${c.year}`)))}
 <h2>Leadership and volunteering</h2>${list(leadership.map((l) => esc(`${l.role}, ${l.org} (${l.years})`)))}

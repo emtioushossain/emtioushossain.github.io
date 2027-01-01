@@ -5,6 +5,7 @@ import type { APIRoute } from 'astro';
 import {
   profile,
   roles,
+  titlesOf,
   products,
   impact,
   gaugeGroups,
@@ -44,7 +45,7 @@ export const GET: APIRoute = ({ site }) => {
     // The model misses facts that sit deep in the file, so the most asked ones come first.
     '## Quick facts',
     `- Education: ${education.degree}, ${education.school}, ${education.years}.`,
-    `- Experience: 9+ years in SaaS product development in total, across these roles: ${[...roles].reverse().map((r) => `${r.title} (${r.start} to ${r.end})`).join(', then ')}.`,
+    `- Experience: 9+ years in SaaS product development in total, across these roles: ${[...roles].reverse().flatMap((r) => [...titlesOf(r)].reverse().map((t) => `${t.title}, ${r.company} (${t.start} to ${t.end})`)).join(', then ')}.`,
     `- No role is listed between ${roles[1].end} and ${roles[0].start}. The résumé doesn't give a reason; questions about it are best put to Emtious directly.`,
     `- Certifications: ${certifications.map((c) => c.name).join('; ')}.`,
     '',
@@ -75,7 +76,7 @@ export const GET: APIRoute = ({ site }) => {
     ...profile.focus.map((f) => `- ${f.title}: ${f.text}`),
     '',
     '## Career path, oldest first',
-    ...[...roles].reverse().map((r) => `- ${r.start} to ${r.end}: ${r.title}, ${r.company}`),
+    ...[...roles].reverse().flatMap((r) => [...titlesOf(r)].reverse().map((t) => `- ${t.start} to ${t.end}: ${t.title}, ${r.company}`)),
     '',
     '## Experience',
   );
@@ -85,6 +86,7 @@ export const GET: APIRoute = ({ site }) => {
       '',
       `### ${r.title}, ${r.company}${r.client ? ` (client: ${r.client})` : ''}`,
       `${r.start} to ${r.end}, ${r.location}`,
+      ...(r.titles ? [`Job titles in this period: ${titlesOf(r).map((t) => `${t.title}, ${t.start} to ${t.end}`).join('; ')}.`] : []),
       ...r.bullets.map((b) => `- ${plain(b.t)}`),
     );
   }
@@ -92,7 +94,7 @@ export const GET: APIRoute = ({ site }) => {
   add(
     '',
     '## Product management and project management',
-    'Emtious presents as a Senior Project Manager working across product management and business analysis, looking for Product Manager and Business Analyst roles. The formal job titles are Senior Project Manager (Streams Tech) and Technical Project Manager (BRAC); at Streams Tech, Emtious owns the product roadmap and product backlog.',
+    'Emtious presents as a Senior Project Manager working across product management and business analysis, looking for Product Manager and Business Analyst roles. The formal job titles are Senior Project Manager (Streams Tech, since Oct 2026), Agile Project Manager (Streams Tech, before that) and Technical Project Manager (BRAC); at Streams Tech, Emtious owns the product roadmap and product backlog.',
   );
   for (const d of disciplines) {
     add('', `### ${d.name}`, d.lede, ...d.items.map((t) => `- ${t}`), `Evidence: ${d.proof.map((p) => `${p.value} ${p.label}`).join('; ')}.`, `Credentials: ${d.creds.join(', ')}.`);

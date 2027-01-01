@@ -177,10 +177,14 @@ export type Role = {
   start: string;
   end: string;
   current?: boolean;
+  titles?: { title: string; start: string; end: string }[]; // job titles held in this role, newest first, after a promotion
   scope: string; // one line for the homepage
   bullets: Bullet[];
   tags: string[];
 };
+
+/** Every job title held in a role with its own dates, newest first. */
+export const titlesOf = (r: Role) => r.titles ?? [{ title: r.title, start: r.start, end: r.end }];
 
 export const roles: Role[] = [
   {
@@ -193,6 +197,10 @@ export const roles: Role[] = [
     start: 'Dec 2022',
     end: 'Present',
     current: true,
+    titles: [
+      { title: 'Senior Project Manager', start: 'Oct 2026', end: 'Present' },
+      { title: 'Agile Project Manager', start: 'Dec 2022', end: 'Sep 2026' },
+    ],
     scope: 'Own the product roadmap and backlog, and lead the global Scrum teams building AI, data and analytics SaaS products.',
     bullets: [
       { lens: ['product', 'project'], t: 'Lead 9 global Scrum teams (100+ people) building AI, data and analytics SaaS products for IQVIA and its life sciences clients; own the product roadmap and product backlog with engineering, UX/UI and data leads.' },
@@ -397,7 +405,7 @@ export const products: Product[] = [
     kind: 'Property management SaaS',
     context: 'Streams Tech, non-IQVIA client',
     roleId: 'streams',
-    myRole: 'Senior Project Manager for a non-IQVIA client at Streams Tech.',
+    myRole: 'Project manager for a non-IQVIA client at Streams Tech.',
     text: 'Property management platform for rental and commercial buildings that automates routine operations and improves security.',
     problem: 'Running rental and commercial buildings involves routine operations that take manual work.',
     users: 'Teams running rental and commercial buildings.',
@@ -623,12 +631,12 @@ export const leadership = [
 // Questions the site's AI assistant answers straight from the résumé, without calling the model.
 // `suggest` shows the question as a chip in the hero and in an empty chat.
 export const askTopics: { q: string; a: string; suggest?: boolean }[] = [
-  { q: 'Is Emtious a product manager or a project manager?', suggest: true, a: 'By title, a project manager: Senior Project Manager at Streams Tech (client IQVIA). The work covers both.\n\nProduct side: owning the product roadmap and backlog with engineering, UX/UI and data leads, plus PRDs, user stories, user research and KPIs.\nDelivery side: leading 9 global Scrum teams (100+ people), sprint planning, releases and risk.\n\nEmtious is now looking for Product Manager and Business Analyst roles and holds the CSPO, CSM and PMP.' },
+  { q: 'Is Emtious a product manager or a project manager?', suggest: true, a: 'By title, a project manager: Senior Project Manager at Streams Tech (client IQVIA) since Oct 2026, and Agile Project Manager there before that. The work covers both.\n\nProduct side: owning the product roadmap and backlog with engineering, UX/UI and data leads, plus PRDs, user stories, user research and KPIs.\nDelivery side: leading 9 global Scrum teams (100+ people), sprint planning, releases and risk.\n\nEmtious is now looking for Product Manager and Business Analyst roles and holds the CSPO, CSM and PMP.' },
   { q: 'What roles is Emtious open to?', suggest: true, a: `${profile.openTo.slice(0, -1).join(', ')} and ${profile.openTo.at(-1)} roles.\n\nFor product roles: Emtious owns the product roadmap and backlog for AI, data and analytics products at Streams Tech (client IQVIA), and holds the CSPO.\nFor business analysis: PRDs, user stories, acceptance criteria and user research, plus data analytics, dashboards, SQL and Power BI.\n\nThe fastest way to talk is email: ${profile.email}` },
   { q: 'Is Emtious open to remote work, and what is the notice period?', a: `Yes, Emtious is open to remote work. The notice period is ${profile.noticePeriod}.\n\nEmtious is based in ${profile.location} (${profile.tzLabel}). For relocation or salary, please email ${profile.email}` },
   { q: 'What does Emtious work on for IQVIA?', a: 'At Streams Tech, Emtious leads 9 global Scrum teams (100+ people) building AI, data and analytics SaaS products for IQVIA and its life sciences clients. They include Orchestrated Analytics, an AI Assistant, an AI Agent and a Data Service Product.' },
   { q: 'Tell me about Orchestrated Analytics', suggest: true, a: 'Orchestrated Analytics is an AI analytics platform that gives commercial and medical teams at 10+ global clients one view of market trends, production forecasts, health reporting and doctor collaboration. Emtious built AI into the reporting workflow, making reports 50%+ faster.' },
-  { q: 'How did Emtious move from engineering to product work?', suggest: true, a: 'In three steps:\n\n• Nov 2016 to Nov 2019: full-stack software engineer at mPower\n• Nov 2019 to Jul 2021: Technical Project Manager at BRAC, owning delivery of 3+ web and mobile applications\n• Dec 2022 to now: Senior Project Manager at Streams Tech, client IQVIA, owning the product roadmap and backlog' },
+  { q: 'How did Emtious move from engineering to product work?', suggest: true, a: 'In three steps:\n\n• Nov 2016 to Nov 2019: full-stack software engineer at mPower\n• Nov 2019 to Jul 2021: Technical Project Manager at BRAC, owning delivery of 3+ web and mobile applications\n• Dec 2022 to now: Streams Tech, client IQVIA, as Agile Project Manager and, since Oct 2026, Senior Project Manager, owning the product roadmap and backlog' },
   { q: 'How does Emtious run product discovery?', a: 'By validating the problem before anything is built. At BRAC, Emtious validated problems through user research and user testing before development, then owned delivery from discovery to iteration.\n\nToday that research and the voice of the customer feed product strategy, roadmaps, PRDs, user stories and acceptance criteria for the AI and analytics products at Streams Tech.' },
   { q: 'How does Emtious prioritize a backlog?', a: 'Around high-impact features, with clear acceptance criteria and sprint readiness checks, balancing customer requests, technical debt and new investments. At Streams Tech this raised sprint success to 92% and delivery efficiency by 30%.' },
   { q: 'How can I get in touch with Emtious?', suggest: true, a: `Email is the fastest way: ${profile.email}\n\nPhone: ${profile.phone}\nLinkedIn: ${profile.linkedinLabel}\n\nEmtious is based in ${profile.location} (${profile.tzLabel}).` },
