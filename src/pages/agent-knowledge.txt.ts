@@ -35,6 +35,7 @@ export const GET: APIRoute = ({ site }) => {
   add(
     `# ${profile.name}`,
     `Headline: ${profile.headline} (${profile.credentials.join(', ')})`,
+    `Professional focus: ${profile.focusAreas.join(', ')}`,
     `Current job title: ${profile.currentRole}`,
     `Location: ${profile.location} (${profile.tzLabel})`,
     `Open to: ${profile.openTo.join(', ')} roles (stated by Emtious).`,
@@ -91,7 +92,7 @@ export const GET: APIRoute = ({ site }) => {
   add(
     '',
     '## Product management and project management',
-    'Emtious is positioned as a Product Manager first and an Agile Project Manager second. The job titles are Agile Project Manager (Streams Tech) and Technical Project Manager (BRAC); at Streams Tech, Emtious owns the product roadmap and product backlog.',
+    'Emtious presents as a Senior Project Manager and aspiring Product Manager, looking for product roles. The formal job titles are Agile Project Manager (Streams Tech) and Technical Project Manager (BRAC); at Streams Tech, Emtious owns the product roadmap and product backlog.',
   );
   for (const d of disciplines) {
     add('', `### ${d.name}`, d.lede, ...d.items.map((t) => `- ${t}`), `Evidence: ${d.proof.map((p) => `${p.value} ${p.label}`).join('; ')}.`, `Credentials: ${d.creds.join(', ')}.`);

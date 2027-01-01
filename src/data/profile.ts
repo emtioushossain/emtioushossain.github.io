@@ -5,9 +5,9 @@ export const profile = {
   name: 'Emtious Md. Sazzad Hossain',
   shortName: 'Emtious Hossain',
   initials: 'EH',
-  headline: 'Product Manager for AI and analytics SaaS',
-  // The second pillar, shown next to the headline wherever both fit.
-  secondLine: 'Agile Project Manager',
+  // Role title and focus areas, worded by Emtious. The formal job title is `currentRole`.
+  headline: 'Senior Project Manager | Aspiring Product Manager',
+  focusAreas: ['Product Strategy', 'Roadmap Ownership', 'User Research', 'Agile Delivery', 'Data-Driven Growth', 'Cross-Functional Leadership'],
   credentials: ['CSPO', 'CSM', 'PMP'],
   location: 'Dhaka, Bangladesh',
   timezone: 'Asia/Dhaka',
@@ -32,14 +32,14 @@ export const profile = {
     'I work on AI, data and analytics products for IQVIA and its life sciences clients. I own the roadmap and backlog together with engineering, UX/UI and data leads, and lead the 9 Scrum teams that build them. I started as a full-stack engineer.',
 
   summary:
-    'Product Manager and Agile Project Manager with 9+ years of experience in SaaS product development, moving from full-stack software engineer to leading AI, data and analytics products for IQVIA and its global life sciences clients. I translate voice of the customer and user research into product strategy, product roadmaps, PRDs, user stories and a prioritized product backlog, then deliver with Engineering, UX/UI design and Data/Analytics teams using Agile and Scrum. I use KPIs, OKRs, A/B testing, adoption metrics and product health signals for data-driven decisions.',
+    'Senior Project Manager and aspiring Product Manager with 9+ years of experience in SaaS product development, moving from full-stack software engineer to leading AI, data and analytics products for IQVIA and its global life sciences clients. I translate voice of the customer and user research into product strategy, product roadmaps, PRDs, user stories and a prioritized product backlog, then deliver with Engineering, UX/UI design and Data/Analytics teams using Agile and Scrum. I use KPIs, OKRs, A/B testing, adoption metrics and product health signals for data-driven decisions.',
 
   summaryExtra:
     'Skilled in stakeholder management, cross-functional leadership and influence without direct authority; trained in go-to-market (GTM) strategy and B2C eCommerce product catalog concepts.',
 
   // The summary as printed on the résumé (PDF and /resume/).
   resumeSummary:
-    'Product Manager and Agile Project Manager with 9+ years of experience in SaaS product development, moving from full-stack software engineer to leading AI, data and analytics products for IQVIA and its global life sciences clients. Translates voice of the customer and user research into product strategy, product roadmaps, product requirements documents (PRDs), user stories and a prioritized product backlog, then delivers with Engineering, UX/UI design and Data/Analytics teams using Agile and Scrum. Uses KPIs, OKRs, A/B testing, adoption metrics and product health signals for data-driven decisions. Skilled in stakeholder management, cross-functional leadership and influence without direct authority; trained in go-to-market (GTM) strategy and B2C eCommerce product catalog concepts.',
+    'Senior Project Manager and aspiring Product Manager with 9+ years of experience in SaaS product development, moving from full-stack software engineer to leading AI, data and analytics products for IQVIA and its global life sciences clients. Translates voice of the customer and user research into product strategy, product roadmaps, product requirements documents (PRDs), user stories and a prioritized product backlog, then delivers with Engineering, UX/UI design and Data/Analytics teams using Agile and Scrum. Uses KPIs, OKRs, A/B testing, adoption metrics and product health signals for data-driven decisions. Skilled in stakeholder management, cross-functional leadership and influence without direct authority; trained in go-to-market (GTM) strategy and B2C eCommerce product catalog concepts.',
 
   focus: [
     {

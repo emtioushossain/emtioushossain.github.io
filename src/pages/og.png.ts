@@ -15,6 +15,7 @@ export const GET: APIRoute = async () => {
     .toBuffer();
 
   const [first, ...rest] = profile.name.split(' ');
+  const [title, nextTitle] = profile.headline.split(' | ');
   const svg = `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#b9aeff"/><stop offset="1" stop-color="#6fdcec"/></linearGradient>
@@ -28,8 +29,8 @@ export const GET: APIRoute = async () => {
       <text x="72" y="150" font-size="26" fill="#9d9fb0" letter-spacing="2">${esc(profile.credentials.join('  ·  '))}</text>
       <text x="72" y="240" font-size="60" font-weight="800" fill="#ececf1" letter-spacing="-2">${esc(first)}</text>
       <text x="72" y="312" font-size="60" font-weight="800" fill="url(#g)" letter-spacing="-2">${esc(rest.join(' '))}</text>
-      <text x="72" y="400" font-size="28" font-weight="600" fill="#ececf1">${esc(profile.headline)}</text>
-      <text x="72" y="445" font-size="26" fill="#c9cad6">and ${esc(profile.secondLine)}</text>
+      <text x="72" y="400" font-size="28" font-weight="600" fill="#ececf1">${esc(title)}</text>
+      <text x="72" y="445" font-size="26" fill="#c9cad6">${esc(nextTitle)}</text>
       <text x="72" y="560" font-size="24" fill="#868899">${esc(profile.location)}  ·  emtioushossain.github.io</text>
     </g>
     <rect x="${W - P - 72 - 3}" y="${(H - P) / 2 - 3}" width="${P + 6}" height="${P + 6}" rx="39" fill="url(#g)"/>

@@ -5,7 +5,7 @@ import {
   profile, roles, skillGroups, education, certifications, leadership, md, gaugeGroups,
 } from '../data/profile';
 ---
-<Base title="Résumé" description={`Résumé of ${profile.name}, ${profile.headline} and ${profile.secondLine} (${profile.credentials.join(', ')}). Read it online or download the PDF.`}>
+<Base title="Résumé" description={`Résumé of ${profile.name}, ${profile.headline} (${profile.credentials.join(', ')}). Read it online or download the PDF.`}>
   <div class="wrap page">
     <div class="no-print">
       <PageHead crumb="Résumé" eyebrow="Résumé" title="Résumé"
@@ -21,7 +21,7 @@ import {
 
     <section class="card no-glow glance no-print reveal" style="--d:1" aria-labelledby="glance-h">
       <p class="card-label">At a glance</p>
-      <h2 id="glance-h" class="g-title">{profile.headline}, and {profile.secondLine.toLowerCase()}. {profile.credentials.join(', ')}.</h2>
+      <h2 id="glance-h" class="g-title">{profile.headline}. {profile.credentials.join(', ')}.</h2>
       <div class="g-grid">
         {gaugeGroups.map((g) => (
           <div>
@@ -37,7 +37,7 @@ import {
     <article class="card no-glow resume reveal" style="--d:2">
       <header class="r-head">
         <h2>{profile.name}</h2>
-        <p class="role">Product Manager | AI and Analytics SaaS | Agile Project Manager | {profile.credentials.join(', ')}</p>
+        <p class="role">{profile.headline} | AI and Analytics SaaS | {profile.credentials.join(', ')}</p>
         <p class="faint contact">
           <span>{profile.location}</span>
           <span>Open to {profile.workMode.toLowerCase()}</span>
