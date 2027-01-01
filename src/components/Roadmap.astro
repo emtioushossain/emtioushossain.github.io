@@ -10,7 +10,7 @@ const colors = ['var(--c1)', 'var(--c2)', 'var(--accent)'];
       <span class="node" aria-hidden="true"></span>
       <p class="when mono">{r.start} to {r.end}</p>
       <p class="stage">{r.stage}</p>
-      <p class="what">{r.title}</p>
+      <p class="what">{r.title}{r.titles && ` (since ${r.titles[0].start})`}</p>
       <p class="where">{r.company}{r.client ? `, client ${r.client}` : ''}</p>
     </li>
   ))}

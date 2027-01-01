@@ -12,7 +12,7 @@ import { roles, titlesOf, md } from '../data/profile';
     {roles.map((r) => (
       <details>
         <summary>
-          <span class="f-main"><h3>{r.title}</h3><span class="f-sub">{r.company}{r.client ? `, client ${r.client}` : ''}</span></span>
+          <span class="f-main"><h3>{r.title}</h3><span class="f-sub">{r.company}{r.client ? `, client ${r.client}` : ''}{r.titles && `. Senior since ${r.titles[0].start}`}</span></span>
           <span class="f-side">{r.start} to {r.end}</span>
         </summary>
         <div class="f-body">
