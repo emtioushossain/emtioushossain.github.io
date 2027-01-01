@@ -37,7 +37,7 @@
   --spot: rgb(164 151 255 / 0.09);
   --ease: cubic-bezier(.2, .7, .2, 1);
 
-  --font: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font: 'Geist Variable', 'Hind Siliguri', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --display: 'Manrope Variable', var(--font);
 
   /* type scale: one fluid size per heading level */

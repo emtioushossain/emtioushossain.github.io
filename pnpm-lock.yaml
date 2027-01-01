@@ -17,6 +17,9 @@ importers:
       '@fontsource-variable/manrope':
         specifier: ^5.3.2
         version: 5.3.2
+      '@fontsource/hind-siliguri':
+        specifier: ^6.0.0
+        version: 6.0.0
       astro:
         specifier: ^5
         version: 5.18.2(rollup@4.71.0)(typescript@5.9.3)
@@ -387,6 +390,9 @@ packages:
 
   '@fontsource-variable/manrope@5.3.2':
     resolution: {integrity: sha512-j5bkPIJfdCdwLbeqxTn+/eCWEA5MYDC47nQTQI55OaXT6JfjjeHZpSkFpVsEVHaZC9DU63RITWnw0UDoro6raw==}
+
+  '@fontsource/hind-siliguri@6.0.0':
+    resolution: {integrity: sha512-VZmHx6SkuM2cWFfQFGa46teM5xl3iU8cy7JUkQrR9ts+PtqcobjF9BPkKuGllW2M8h5WG/ewSU5awUfzCzFmow==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -1902,6 +1908,8 @@ snapshots:
   '@fontsource-variable/geist@5.3.1': {}
 
   '@fontsource-variable/manrope@5.3.2': {}
+
+  '@fontsource/hind-siliguri@6.0.0': {}
 
   '@img/colour@1.1.0': {}
 
