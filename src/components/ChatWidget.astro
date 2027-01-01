@@ -8,8 +8,9 @@ const data = {
 };
 ---
 <div id="cw" class="no-print" data-cw={JSON.stringify(data)}>
-  <button id="cw-toggle" type="button" aria-label="Ask the AI assistant" aria-expanded="false" aria-controls="cw-panel">
+  <button id="cw-toggle" type="button" aria-label="Ask AI assistant" aria-expanded="false" aria-controls="cw-panel">
     <svg class="cw-spark" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3.5l1.8 5.2 5.2 1.8-5.2 1.8-1.8 5.2-1.8-5.2-5.2-1.8 5.2-1.8Z" fill="currentColor"/><path d="M18 14.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9Z" fill="currentColor" opacity=".75"/><circle cx="18.5" cy="5" r="1.3" fill="currentColor" opacity=".6"/></svg>
+    <span class="cw-label">Ask AI</span>
     <svg class="cw-x" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
   </button>
   <section id="cw-panel" role="dialog" aria-labelledby="cw-title" hidden>
@@ -38,14 +39,16 @@ const data = {
 <style is:global>
   #cw { position: fixed; right: 20px; bottom: 20px; z-index: 60; font-family: var(--font); }
   #cw button { font-family: inherit; cursor: pointer; }
-  #cw-toggle { position: relative; isolation: isolate; width: 58px; height: 58px; border-radius: 18px; border: none; display: grid; place-items: center;
+  #cw-toggle { position: relative; isolation: isolate; min-width: 58px; height: 58px; padding: 0 18px 0 14px; border-radius: 18px; border: none; display: flex; align-items: center; justify-content: center; gap: 8px;
                background: var(--grad); color: var(--accent-ink); box-shadow: var(--glow), 0 8px 22px rgb(14 15 19 / .3);
                transition: transform .25s var(--ease), border-radius .25s var(--ease); }
   #cw-toggle::before { content: ''; position: absolute; inset: -3px; z-index: -1; border-radius: 21px;
                background: conic-gradient(from var(--angle), var(--r1), var(--r2), var(--r3), var(--r1)); filter: blur(6px); opacity: .7; }
-  #cw-toggle > svg { grid-area: 1 / 1; transition: opacity .2s, transform .3s var(--ease); }
-  #cw-toggle .cw-x { opacity: 0; transform: rotate(-90deg) scale(.6); }
-  #cw-toggle[aria-expanded='true'] { border-radius: 50%; }
+  #cw-toggle .cw-label { font-size: 1rem; font-weight: 600; white-space: nowrap; }
+  #cw-toggle > svg { flex: none; transition: opacity .2s, transform .3s var(--ease); }
+  #cw-toggle .cw-x { position: absolute; inset: 0; margin: auto; opacity: 0; transform: rotate(-90deg) scale(.6); }
+  #cw-toggle[aria-expanded='true'] { padding: 0; border-radius: 50%; }
+  #cw-toggle[aria-expanded='true'] .cw-label { display: none; }
   #cw-toggle[aria-expanded='true']::before { border-radius: 50%; }
   #cw-toggle[aria-expanded='true'] .cw-spark { opacity: 0; transform: rotate(90deg) scale(.6); }
   #cw-toggle[aria-expanded='true'] .cw-x { opacity: 1; transform: none; }
