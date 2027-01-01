@@ -12,7 +12,7 @@ This is a GitHub Pages **user site** repo (`emtioushossain.github.io`) for a per
 
 - Don't overstate: no "product leader", "I decided" or sole ownership. The formal title (`profile.currentRole`) stays visible beside the headline, and the roadmap is owned *with* engineering, UX/UI and data leads. Numbers are shown as they are, with no count-up.
 - Do not invent roles, projects, metrics, dates, or certifications. Every number on the site (e.g. "50%+ faster", "92% sprint success") must trace back to the PDF.
-- Positioning to preserve: **Senior Project Manager | Aspiring Product Manager** (`profile.headline`, worded by Emtious, with `profile.focusAreas`), focused on AI and analytics SaaS (CSPO, CSM, PMP), with a career path from full-stack engineer to product leadership. Current work (Streams Tech, client IQVIA) centers on AI analytics, AI assistant, agentic AI and data-service products.
+- Positioning to preserve: **Senior Project Manager | Aspiring Product Manager** (`profile.headline`, worded by Emtious, with `profile.focusAreas`; the résumé uses `profile.resumeHeadline`, without "aspiring"), focused on AI and analytics SaaS (CSPO, CSM, PMP), with a career path from full-stack engineer to product leadership. The formal Streams Tech title is Senior Project Manager, confirmed by Emtious. Current work (Streams Tech, client IQVIA) centers on AI analytics, AI assistant, agentic AI and data-service products.
 - Keep the PDF in the repo and link it from the site as the downloadable resume.
 
 ## Development

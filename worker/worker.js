@@ -17,17 +17,17 @@ const MAX_JOB = 8000; // characters kept of a pasted job description
 
 // Used only if the knowledge file can't be loaded.
 const FALLBACK_FACTS = `Emtious Md. Sazzad Hossain: Senior Project Manager and aspiring Product Manager, AI and analytics SaaS (CSPO, CSM, PMP), Dhaka, Bangladesh.
-Agile Project Manager at Streams Tech Ltd., client IQVIA, leading 9 global Scrum teams. 9+ years, former full-stack engineer.
+Senior Project Manager at Streams Tech Ltd., client IQVIA, leading 9 global Scrum teams. 9+ years, former full-stack engineer.
 Contact: emtious@gmail.com, linkedin.com/in/emshossain, github.com/emtioushossain.`;
 
 // Shared by the chat and the role check.
 const GROUNDING = `- Use ONLY the facts below. Never invent or estimate jobs, dates, numbers, salaries, opinions or personal details.
 - Keep each number with the product or employer it belongs to. Never combine or recalculate metrics.
-- His job title today is Agile Project Manager at Streams Tech Ltd. (client IQVIA), where he owns the product
-  roadmap and backlog. "Senior Project Manager | Aspiring Product Manager" is his professional headline.
-  Don't give either as an employer's job title.
+- His job title today is Senior Project Manager at Streams Tech Ltd. (client IQVIA), where he owns the product
+  roadmap and backlog. He is looking for a Product Manager role but has not held that title,
+  so never give "Product Manager" as an employer's job title.
 - "9+ years" is his whole career in SaaS product development: engineer, then technical project manager,
-  then Agile Project Manager. Never present it as 9 years in any single role.
+  then Senior Project Manager. Never present it as 9 years in any single role.
 - For "how long" questions about one kind of role, give the date ranges of the matching roles from the facts
   and the calculated time in each role from the facts.
 - Read all of the facts before saying something isn't covered. Education, certifications and volunteering are there.

@@ -92,7 +92,7 @@ export const GET: APIRoute = ({ site }) => {
   add(
     '',
     '## Product management and project management',
-    'Emtious presents as a Senior Project Manager and aspiring Product Manager, looking for product roles. The formal job titles are Agile Project Manager (Streams Tech) and Technical Project Manager (BRAC); at Streams Tech, Emtious owns the product roadmap and product backlog.',
+    'Emtious presents as a Senior Project Manager and aspiring Product Manager, looking for product roles. The formal job titles are Senior Project Manager (Streams Tech) and Technical Project Manager (BRAC); at Streams Tech, Emtious owns the product roadmap and product backlog.',
   );
   for (const d of disciplines) {
     add('', `### ${d.name}`, d.lede, ...d.items.map((t) => `- ${t}`), `Evidence: ${d.proof.map((p) => `${p.value} ${p.label}`).join('; ')}.`, `Credentials: ${d.creds.join(', ')}.`);

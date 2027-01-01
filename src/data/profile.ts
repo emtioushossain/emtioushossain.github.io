@@ -7,6 +7,8 @@ export const profile = {
   initials: 'EH',
   // Role title and focus areas, worded by Emtious. The formal job title is `currentRole`.
   headline: 'Senior Project Manager | Aspiring Product Manager',
+  // The résumé leads with product skills instead of "aspiring", which reads as no experience.
+  resumeHeadline: 'Senior Project Manager | Product Strategy and Roadmap | AI and Analytics SaaS',
   focusAreas: ['Product Strategy', 'Roadmap Ownership', 'User Research', 'Agile Delivery', 'Data-Driven Growth', 'Cross-Functional Leadership'],
   credentials: ['CSPO', 'CSM', 'PMP'],
   location: 'Dhaka, Bangladesh',
@@ -22,7 +24,7 @@ export const profile = {
   resumePdf: '/resume.pdf',
   // Roles Emtious is looking for. Given by Emtious directly; not in the résumé PDF.
   // Formal title, shown beside the headline so the two are never confused.
-  currentRole: 'Agile Project Manager, Streams Tech (client IQVIA)',
+  currentRole: 'Senior Project Manager, Streams Tech (client IQVIA)',
   openTo: ['Product Manager', 'Associate Product Manager', 'Business Analyst'],
   // Also from Emtious directly. Relocation, visa and salary are not stated.
   workMode: 'Remote work',
@@ -39,7 +41,7 @@ export const profile = {
 
   // The summary as printed on the résumé (PDF and /resume/).
   resumeSummary:
-    'Senior Project Manager and aspiring Product Manager with 9+ years of experience in SaaS product development, moving from full-stack software engineer to leading AI, data and analytics products for IQVIA and its global life sciences clients. Translates voice of the customer and user research into product strategy, product roadmaps, product requirements documents (PRDs), user stories and a prioritized product backlog, then delivers with Engineering, UX/UI design and Data/Analytics teams using Agile and Scrum. Uses KPIs, OKRs, A/B testing, adoption metrics and product health signals for data-driven decisions. Skilled in stakeholder management, cross-functional leadership and influence without direct authority; trained in go-to-market (GTM) strategy and B2C eCommerce product catalog concepts.',
+    'Senior Project Manager with 9+ years of experience in SaaS product development, seeking a Product Manager role. Moved from full-stack software engineer to leading AI, data and analytics products for IQVIA and its global life sciences clients. Translates voice of the customer and user research into product strategy, product roadmaps, product requirements documents (PRDs), user stories and a prioritized product backlog, then delivers with Engineering, UX/UI design and Data/Analytics teams using Agile and Scrum. Uses KPIs, OKRs, A/B testing, adoption metrics and product health signals for data-driven decisions. Skilled in stakeholder management, cross-functional leadership and influence without direct authority; trained in go-to-market (GTM) strategy and B2C eCommerce product catalog concepts.',
 
   focus: [
     {
@@ -185,7 +187,7 @@ export type Role = {
 export const roles: Role[] = [
   {
     id: 'streams',
-    title: 'Agile Project Manager',
+    title: 'Senior Project Manager',
     stage: 'Product and delivery',
     company: 'Streams Tech Ltd.',
     client: 'IQVIA',
@@ -396,7 +398,7 @@ export const products: Product[] = [
     kind: 'Property management SaaS',
     context: 'Streams Tech, non-IQVIA client',
     roleId: 'streams',
-    myRole: 'Agile Project Manager for a non-IQVIA client at Streams Tech.',
+    myRole: 'Senior Project Manager for a non-IQVIA client at Streams Tech.',
     text: 'Property management platform for rental and commercial buildings that automates routine operations and improves security.',
     problem: 'Running rental and commercial buildings involves routine operations that take manual work.',
     users: 'Teams running rental and commercial buildings.',
@@ -619,12 +621,12 @@ export const leadership = [
 // Questions the site's AI assistant answers straight from the résumé, without calling the model.
 // `suggest` shows the question as a chip in the hero and in an empty chat.
 export const askTopics: { q: string; a: string; suggest?: boolean }[] = [
-  { q: 'Is Emtious a product manager or a project manager?', suggest: true, a: 'By title, a project manager: Agile Project Manager at Streams Tech (client IQVIA). The work covers both.\n\nProduct side: owning the product roadmap and backlog with engineering, UX/UI and data leads, plus PRDs, user stories, user research and KPIs.\nDelivery side: leading 9 global Scrum teams (100+ people), sprint planning, releases and risk.\n\nEmtious is now looking for product roles and holds the CSPO, CSM and PMP.' },
+  { q: 'Is Emtious a product manager or a project manager?', suggest: true, a: 'By title, a project manager: Senior Project Manager at Streams Tech (client IQVIA). The work covers both.\n\nProduct side: owning the product roadmap and backlog with engineering, UX/UI and data leads, plus PRDs, user stories, user research and KPIs.\nDelivery side: leading 9 global Scrum teams (100+ people), sprint planning, releases and risk.\n\nEmtious is now looking for product roles and holds the CSPO, CSM and PMP.' },
   { q: 'What roles is Emtious open to?', suggest: true, a: `${profile.openTo.slice(0, -1).join(', ')} and ${profile.openTo.at(-1)} roles.\n\nFor product roles: Emtious owns the product roadmap and backlog for AI, data and analytics products at Streams Tech (client IQVIA), and holds the CSPO.\nFor business analysis: PRDs, user stories, acceptance criteria and user research, plus data analytics, dashboards, SQL and Power BI.\n\nThe fastest way to talk is email: ${profile.email}` },
   { q: 'Is Emtious open to remote work, and what is the notice period?', a: `Yes, Emtious is open to remote work. The notice period is ${profile.noticePeriod}.\n\nEmtious is based in ${profile.location} (${profile.tzLabel}). For relocation or salary, please email ${profile.email}` },
   { q: 'What does Emtious work on for IQVIA?', a: 'At Streams Tech, Emtious leads 9 global Scrum teams (100+ people) building AI, data and analytics SaaS products for IQVIA and its life sciences clients. They include Orchestrated Analytics, an AI Assistant, an AI Agent and a Data Service Product.' },
   { q: 'Tell me about Orchestrated Analytics', suggest: true, a: 'Orchestrated Analytics is an AI analytics platform that gives commercial and medical teams at 10+ global clients one view of market trends, production forecasts, health reporting and doctor collaboration. Emtious built AI into the reporting workflow, making reports 50%+ faster.' },
-  { q: 'How did Emtious move from engineering to product work?', suggest: true, a: 'In three steps:\n\n• Nov 2016 to Nov 2019: full-stack software engineer at mPower\n• Nov 2019 to Jul 2021: Technical Project Manager at BRAC, owning delivery of 3+ web and mobile applications\n• Dec 2022 to now: Agile Project Manager at Streams Tech, client IQVIA, owning the product roadmap and backlog' },
+  { q: 'How did Emtious move from engineering to product work?', suggest: true, a: 'In three steps:\n\n• Nov 2016 to Nov 2019: full-stack software engineer at mPower\n• Nov 2019 to Jul 2021: Technical Project Manager at BRAC, owning delivery of 3+ web and mobile applications\n• Dec 2022 to now: Senior Project Manager at Streams Tech, client IQVIA, owning the product roadmap and backlog' },
   { q: 'How does Emtious run product discovery?', a: 'By validating the problem before anything is built. At BRAC, Emtious validated problems through user research and user testing before development, then owned delivery from discovery to iteration.\n\nToday that research and the voice of the customer feed product strategy, roadmaps, PRDs, user stories and acceptance criteria for the AI and analytics products at Streams Tech.' },
   { q: 'How does Emtious prioritize a backlog?', a: 'Around high-impact features, with clear acceptance criteria and sprint readiness checks, balancing customer requests, technical debt and new investments. At Streams Tech this raised sprint success to 92% and delivery efficiency by 30%.' },
   { q: 'How can I get in touch with Emtious?', suggest: true, a: `Email is the fastest way: ${profile.email}\n\nPhone: ${profile.phone}\nLinkedIn: ${profile.linkedinLabel}\n\nEmtious is based in ${profile.location} (${profile.tzLabel}).` },
