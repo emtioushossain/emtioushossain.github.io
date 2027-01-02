@@ -13,9 +13,9 @@ const FILES = {
   'tinyasr-relaxed.wasm': { size: 1012675, sha: 'e153915b0398af07b7c86c4335186bb874a1e2923022d00ced53fc6175411074', hf: false },
   'tinyasr.wasm': { size: 1017517, sha: 'db364aff66b3dfee701b678f1e87f44bdf838897ad719aa4cbd183fc2509cbeb', hf: false },
 };
-// The site's copies drop the .gz from their names (they are still gzipped): download managers such as IDM take over
-// requests for .gz files, and some servers label them as compressed, so the browser would unpack them too early.
-const local = (name: string) => `/asr/${name.replace(/\.gz$/, '')}`;
+// The site's copies of the models are gzip files named .woff2. Ranges need a type that nothing on the way changes:
+// download managers such as IDM take over .gz requests, and GitHub Pages compresses types it doesn't know.
+const local = (name: string) => `/asr/${name.replace(/\.gz$/, '.woff2')}`;
 export type FileName = keyof typeof FILES;
 export const sizeOf = (name: FileName) => FILES[name].size;
 

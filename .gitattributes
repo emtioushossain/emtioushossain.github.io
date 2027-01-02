@@ -1,3 +1,2 @@
-*.tzf binary
-*.onnx binary
+*.woff2 binary
 *.wasm binary
