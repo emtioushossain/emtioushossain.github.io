@@ -27,11 +27,17 @@ const data = {
     </div>
     <div id="cw-msgs" role="log" aria-live="polite"></div>
     <div id="cw-sugg"></div>
+    <p id="cw-voice" role="status"></p>
     <form id="cw-form">
       <textarea id="cw-input" rows="1" aria-label="Your question"></textarea>
-      <button type="submit" id="cw-send">Send</button>
+      <button id="cw-lang" type="button" hidden></button>
+      <button id="cw-mic" type="button" aria-label="Speak your question" aria-pressed="false" hidden>
+        <svg class="cw-mic-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>
+        <svg class="cw-mic-off" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor"/></svg>
+      </button>
+      <button type="submit" id="cw-send" aria-label="Send"><span>Send</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg></button>
     </form>
-    <p id="cw-note">AI answers can be wrong. Questions are logged to improve them.</p>
+    <p id="cw-note">AI answers can be wrong. Questions are logged to improve them.<span id="cw-note-voice" hidden> Voice is turned into text on your device.</span></p>
   </section>
 </div>
 
@@ -65,7 +71,7 @@ const data = {
               height: 560px; max-height: calc(100dvh - 132px); background: var(--card-solid); color: var(--ink);
               border: 1px solid var(--line-2); border-radius: var(--radius);
               display: flex; flex-direction: column; box-shadow: 0 18px 44px -12px rgb(14 15 19 / .4); overflow: hidden; }
-  #cw-panel[hidden], #cw-sugg:empty { display: none; }
+  #cw-panel[hidden], #cw-sugg:empty, #cw-voice:empty, #cw-form [hidden] { display: none; }
   #cw-panel.full { position: fixed; inset: 0; width: auto; max-width: none; height: auto; max-height: none; border: 0; border-radius: 0; }
   #cw-panel.full > * { padding-inline: max(16px, calc(50% - 23rem)); }
   #cw-head { padding: 10px 10px 10px 16px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 2px; }
@@ -88,17 +94,41 @@ const data = {
   #cw-input { flex: 1; min-width: 0; max-height: 9rem; resize: none; padding: 9px 12px; border: 1px solid var(--line-2); border-radius: var(--radius-s);
               font: inherit; font-size: 14px; line-height: 1.4; background: var(--bg); color: var(--ink); }
   #cw-input::placeholder { color: var(--ink-3); opacity: 1; }
+  #cw-input:read-only { border-color: var(--accent); }
+  #cw-voice { margin: 0; padding: 0 14px 10px; font-size: 13px; line-height: 1.4; color: var(--ink-2); }
+  #cw-mic, #cw-lang { flex: none; display: grid; place-items: center; height: 40px; padding: 0; border: 1px solid var(--line-2); border-radius: var(--radius-s); background: none; color: var(--ink-2); }
+  #cw-mic { width: 40px; margin-left: -2px; }
+  #cw-lang { width: 36px; font-size: 12.5px; font-weight: 600; }
+  #cw-mic:hover, #cw-lang:hover:enabled { background: var(--accent-soft); color: var(--ink); }
+  #cw-lang:disabled { opacity: .5; cursor: default; }
+  #cw-mic .cw-mic-off, #cw-mic[aria-pressed='true'] .cw-mic-on { display: none; }
+  #cw-mic[aria-pressed='true'] { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+  #cw-mic[aria-pressed='true'] .cw-mic-off { display: block; }
+  @media (prefers-reduced-motion: no-preference) {
+    #cw-mic.live .cw-mic-off { animation: cw-live 1.4s ease-in-out infinite; }
+    @keyframes cw-live { 50% { transform: scale(.78); } }
+  }
   #cw-send { height: 40px; padding: 0 16px; border: none; border-radius: var(--radius-s); background: var(--accent);
              color: var(--accent-ink); font-size: 14px; font-weight: 600; }
+  #cw-send svg { display: none; }
   #cw-send:disabled { opacity: .6; cursor: default; }
   /* 16px stops iOS zooming into the field */
-  @media (max-width: 640px) { #cw-input { font-size: 16px; } }
+  @media (max-width: 640px) {
+    #cw-input { font-size: 16px; }
+    /* an arrow instead of the word leaves room for the text */
+    #cw-form { gap: 6px; }
+    #cw-send { display: grid; place-items: center; flex: none; width: 40px; padding: 0; }
+    #cw-send span { display: none; }
+    #cw-send svg { display: block; }
+  }
   @media (prefers-reduced-motion: reduce) { #cw-toggle, #cw-toggle > svg { transition: none; } #cw-toggle:hover { transform: none; } }
 </style>
 
 <script>
   // Open the chat from anywhere with [data-ask]: "" opens it, "fit" starts the role check,
   // anything else is asked as a question. Scripts can dispatch an "ask" event instead.
+  import type { Lang, State } from '../scripts/voice';
+
   type Msg = { role: 'user' | 'assistant'; content: string; src?: string; local?: boolean }; // local: shown, but not sent to the model
 
   const API = 'https://portfolio-agent.emtious16.workers.dev';
@@ -119,10 +149,105 @@ const data = {
     JSON.parse($('cw').dataset.cw!);
 
   let msgs: Msg[] = [];
-  let busy = false;
+  let busy = false; // waiting for a reply
   let fit = false;
   let chat = 0; // goes up on "New chat", so a late reply to the old one is dropped
   let opener: HTMLElement = toggleBtn;
+
+  // ---- Voice input: speech becomes text in the box, to be checked and sent by hand (src/scripts/voice.ts) ----
+  const mic = $<HTMLButtonElement>('cw-mic');
+  const langBtn = $<HTMLButtonElement>('cw-lang');
+  const voiceMsg = $('cw-voice');
+  const VOICE_LANG = 'cw-voice-lang';
+  const SIMD = [0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 10, 10, 1, 8, 0, 65, 0, 253, 15, 253, 98, 11];
+  const canSpeak = !!navigator.mediaDevices?.getUserMedia && 'AudioWorkletNode' in window && 'DecompressionStream' in window
+    && 'caches' in window && 'WebAssembly' in window && WebAssembly.validate(new Uint8Array(SIMD));
+  const VOICE_ERR: Record<string, string> = {
+    blocked: "The microphone is blocked. Allow it in your browser's site settings, or type your question.",
+    'no-mic': 'No microphone was found. You can type your question instead.',
+    silent: "I didn't hear any words. Tap the mic to try again.",
+    download: "Voice input couldn't be downloaded. Please try again later, or type your question.",
+    failed: "Voice input didn't work this time. Please try again, or type your question.",
+  };
+  const voice = () => import('../scripts/voice');
+  let lang: Lang = 'en';
+  let talk: { stop(): void; cancel(): void } | null = null; // the dictation under way
+  let take = 0; // goes up with each dictation, so a late one is dropped
+
+  const lockSend = () => { send.disabled = busy || mic.getAttribute('aria-pressed') === 'true'; };
+  function setTalking(on: boolean) {
+    mic.setAttribute('aria-pressed', String(on));
+    mic.setAttribute('aria-label', on ? 'Stop voice input' : 'Speak your question');
+    mic.classList.remove('live');
+    input.readOnly = langBtn.disabled = on;
+    if (!on) talk = null;
+    lockSend();
+  }
+  function setLang(l: Lang) {
+    lang = l;
+    langBtn.textContent = l === 'en' ? 'EN' : 'বাং';
+    langBtn.setAttribute('aria-label', l === 'en' ? 'Voice language: English. Change to Bangla' : 'Voice language: Bangla. Change to English');
+  }
+  function cancelVoice() {
+    take++;
+    talk?.cancel();
+    setTalking(false);
+    voiceMsg.textContent = '';
+  }
+  async function speak() {
+    const mine = ++take;
+    const before = input.value.trimEnd();
+    setTalking(true);
+    voiceMsg.textContent = 'Starting…';
+    const onText = (t: string) => {
+      input.value = (before && t ? `${before} ${t}` : before || t).slice(0, input.maxLength);
+      grow();
+      input.scrollTop = input.scrollHeight;
+    };
+    const onState = (s: State) => {
+      mic.classList.toggle('live', s.at === 'listening');
+      if (s.at === 'downloading') {
+        // once is enough for screen readers; the percentage is for the eye
+        if (!voiceMsg.firstElementChild) voiceMsg.replaceChildren('Downloading voice input, first time only… ', Object.assign(document.createElement('span'), { ariaHidden: 'true' }));
+        voiceMsg.firstElementChild!.textContent = `${s.percent}%`;
+      } else if (s.at === 'listening') voiceMsg.textContent = lang === 'en' ? 'Listening in English. Tap the square to stop.' : 'Listening in Bangla. Tap the square to stop.';
+      else if (s.at === 'finishing') voiceMsg.textContent = 'Finishing…';
+      else {
+        setTalking(false);
+        voiceMsg.textContent = s.at === 'error' ? VOICE_ERR[s.why] : '';
+        if (s.at === 'done') input.focus({ preventScroll: true });
+      }
+    };
+    try {
+      const { dictate } = await voice();
+      if (mine === take) talk = dictate(lang, onText, onState);
+    } catch { if (mine === take) onState({ at: 'error', why: 'download' }); }
+  }
+  // Downloads the model ahead of time, unless the visitor's data looks limited. Then it waits for the first tap.
+  function preloadVoice() {
+    const c = (navigator as any).connection;
+    if (c && (c.saveData || c.type === 'cellular' || (c.effectiveType && c.effectiveType !== '4g'))) return;
+    voice().then((v) => v.preload(lang)).catch(() => { /* the first tap tries again */ });
+  }
+  if (canSpeak) {
+    mic.hidden = langBtn.hidden = $('cw-note-voice').hidden = false;
+    mic.addEventListener('click', () => {
+      if (mic.getAttribute('aria-pressed') !== 'true') speak();
+      else if (talk) talk.stop();
+      else cancelVoice();
+    });
+    langBtn.addEventListener('click', () => {
+      setLang(lang === 'en' ? 'bn' : 'en');
+      try { localStorage.setItem(VOICE_LANG, lang); } catch { /* storage blocked */ }
+      voiceMsg.textContent = lang === 'en' ? 'Voice input is now in English.' : 'Voice input is now in Bangla.';
+      preloadVoice();
+    });
+    addEventListener('pagehide', cancelVoice);
+    const whenIdle = () => ('requestIdleCallback' in window ? requestIdleCallback(preloadVoice, { timeout: 5000 }) : setTimeout(preloadVoice, 2000));
+    const whenLoaded = () => (document.readyState === 'complete' ? whenIdle() : addEventListener('load', whenIdle, { once: true }));
+    if ((document as any).prerendering) document.addEventListener('prerenderingchange', whenLoaded, { once: true });
+    else whenLoaded();
+  }
 
   // The chat carries over between pages in the same tab.
   const OPEN = 'cw-open';
@@ -200,6 +325,7 @@ const data = {
     if (!panel.hidden) log.scrollTop = log.scrollHeight;
   }
   function close() {
+    cancelVoice();
     setFull(false);
     panel.hidden = true;
     toggleBtn.setAttribute('aria-expanded', 'false');
@@ -232,7 +358,8 @@ const data = {
 
   // Ask the Worker. Returns '' when there is no usable answer.
   async function model(messages: Pick<Msg, 'role' | 'content'>[], mode: 'chat' | 'fit') {
-    busy = send.disabled = true;
+    busy = true;
+    lockSend();
     const mine = chat;
     const thinking = bubble({ role: 'assistant', content: mode === 'fit' ? 'Comparing with the résumé…' : 'Thinking…' });
     thinking.classList.add('cw-typing');
@@ -251,7 +378,8 @@ const data = {
     } catch { /* the caller explains */ }
     if (mine !== chat) return null;
     thinking.remove();
-    busy = send.disabled = false;
+    busy = false;
+    lockSend();
     return { reply, limited };
   }
   const WAIT = 'Too many messages at once. Please wait a minute and try again.';
@@ -282,6 +410,7 @@ const data = {
   function start(q: string, from?: HTMLElement) {
     open(from);
     if (busy) return;
+    cancelVoice();
     if (q === 'fit') {
       setFit(true);
       sugg.replaceChildren();
@@ -300,7 +429,8 @@ const data = {
   $('cw-clear').addEventListener('click', () => {
     chat++;
     msgs = [];
-    busy = send.disabled = false;
+    busy = false;
+    cancelVoice();
     save();
     setFit(false);
     render();
@@ -314,8 +444,9 @@ const data = {
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const q = input.value.trim();
-    if (!q || busy) return;
+    if (!q || send.disabled) return;
     input.value = '';
+    voiceMsg.textContent = '';
     grow();
     if (fit) askFit(q);
     else ask(q);
@@ -324,8 +455,11 @@ const data = {
   // Show the saved chat, and stay open when the visitor moves to another page mid-conversation.
   function restore() {
     chat++; // drops a reply that was still on its way
-    busy = send.disabled = false;
-    let wasOpen = false;
+    busy = false;
+    cancelVoice();
+    let wasOpen = false, savedLang: string | null = null;
+    try { savedLang = localStorage.getItem(VOICE_LANG); } catch { /* storage blocked */ }
+    setLang(savedLang === 'bn' ? 'bn' : 'en');
     try {
       msgs = JSON.parse(sessionStorage.getItem(STORE) || '[]');
       wasOpen = !!sessionStorage.getItem(OPEN);
